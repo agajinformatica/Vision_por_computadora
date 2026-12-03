@@ -1,0 +1,18 @@
+{
+  "id": "agajarnold/epp-yolo-semilla-2026",
+  "title": "EPP YOLO semilla 2026",
+  "code_file": "epp-yolo-semilla-2026.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "agajarnold/epp-casco-chaleco-yolo26",
+    "agajarnold/epp-particiones-limpias"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
