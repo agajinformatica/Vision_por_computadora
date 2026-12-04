@@ -25,6 +25,9 @@ USUARIO = 'agajarnold'
 SEMILLAS = (42, 7, 123, 2026)
 SEMILLA_PRUEBA = 42
 DATASETS = [f'{USUARIO}/epp-casco-chaleco-yolo26', f'{USUARIO}/epp-particiones-limpias']
+# GPU fija: mismo hardware que 03. El CLI de Kaggle (2.2.4) lee 'machine_shape' de kernel-metadata.json
+# y kagglesdk documenta los valores NvidiaTeslaT4, NvidiaTeslaP100 y Tpu1VmV38.
+MAQUINA = 'NvidiaTeslaT4'
 
 PATRON_SEMILLA = re.compile(r'^SEMILLA(\s*)=\s*\d+', re.M)
 PATRON_PRUEBA = re.compile(r'^PRUEBA_RAPIDA(\s*)=\s*(True|False)', re.M)
@@ -60,6 +63,7 @@ def metadatos(slug, titulo, archivo):
         'enable_gpu': True,
         'enable_tpu': False,
         'enable_internet': True,
+        'machine_shape': MAQUINA,
         'dataset_sources': DATASETS,
         'competition_sources': [],
         'kernel_sources': [],
