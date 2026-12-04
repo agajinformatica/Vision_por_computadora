@@ -1,0 +1,207 @@
+{
+  "criterio_grupos": {
+    "md5": true,
+    "dhash_hamming_max": 8,
+    "rms_max": 0.1,
+    "coseno_min": 0.88,
+    "embedding": "ResNet50 ImageNet, TTA volteo (max de orig·orig, flip·orig, orig·flip)"
+  },
+  "semilla": 42,
+  "grupo_grande_a_train": 300,
+  "n_grupos": 6872,
+  "mayores_grupos": [
+    6697,
+    906,
+    97,
+    78,
+    41,
+    28,
+    27,
+    18
+  ],
+  "grupos_sueltos": 2614,
+  "distribucion_tamanos_grupo": {
+    "1-1": {
+      "grupos": 2614,
+      "imagenes": 2614
+    },
+    "2-2": {
+      "grupos": 3239,
+      "imagenes": 6478
+    },
+    "3-5": {
+      "grupos": 911,
+      "imagenes": 3172
+    },
+    "6-10": {
+      "grupos": 86,
+      "imagenes": 603
+    },
+    "11-50": {
+      "grupos": 18,
+      "imagenes": 299
+    },
+    "51-300": {
+      "grupos": 2,
+      "imagenes": 175
+    },
+    "301-max": {
+      "grupos": 2,
+      "imagenes": 7603
+    }
+  },
+  "por_split_y_fuente": {
+    "train": {
+      "total": {
+        "imagenes": 14660,
+        "casco": 33390,
+        "chaleco": 6895,
+        "imagenes_con_casco": 12406,
+        "imagenes_con_chaleco": 3352
+      },
+      "roboflow": {
+        "imagenes": 12964,
+        "casco": 29653,
+        "chaleco": 4651,
+        "imagenes_con_casco": 10767,
+        "imagenes_con_chaleco": 2197
+      },
+      "construction-ppe": {
+        "imagenes": 779,
+        "casco": 1240,
+        "chaleco": 1181,
+        "imagenes_con_casco": 736,
+        "imagenes_con_chaleco": 747
+      },
+      "chv": {
+        "imagenes": 917,
+        "casco": 2497,
+        "chaleco": 1063,
+        "imagenes_con_casco": 903,
+        "imagenes_con_chaleco": 408
+      }
+    },
+    "val": {
+      "total": {
+        "imagenes": 3142,
+        "casco": 7155,
+        "chaleco": 1478,
+        "imagenes_con_casco": 2709,
+        "imagenes_con_chaleco": 718
+      },
+      "roboflow": {
+        "imagenes": 2779,
+        "casco": 6429,
+        "chaleco": 908,
+        "imagenes_con_casco": 2359,
+        "imagenes_con_chaleco": 420
+      },
+      "construction-ppe": {
+        "imagenes": 167,
+        "casco": 226,
+        "chaleco": 223,
+        "imagenes_con_casco": 155,
+        "imagenes_con_chaleco": 153
+      },
+      "chv": {
+        "imagenes": 196,
+        "casco": 500,
+        "chaleco": 347,
+        "imagenes_con_casco": 195,
+        "imagenes_con_chaleco": 145
+      }
+    },
+    "test": {
+      "total": {
+        "imagenes": 3142,
+        "casco": 7155,
+        "chaleco": 1477,
+        "imagenes_con_casco": 2703,
+        "imagenes_con_chaleco": 718
+      },
+      "roboflow": {
+        "imagenes": 2778,
+        "casco": 6346,
+        "chaleco": 889,
+        "imagenes_con_casco": 2351,
+        "imagenes_con_chaleco": 427
+      },
+      "construction-ppe": {
+        "imagenes": 167,
+        "casco": 268,
+        "chaleco": 214,
+        "imagenes_con_casco": 156,
+        "imagenes_con_chaleco": 148
+      },
+      "chv": {
+        "imagenes": 197,
+        "casco": 541,
+        "chaleco": 374,
+        "imagenes_con_casco": 196,
+        "imagenes_con_chaleco": 143
+      }
+    }
+  },
+  "proporcion_de_cada_fuente_por_split": {
+    "train": {
+      "roboflow": 0.7,
+      "construction-ppe": 0.6999,
+      "chv": 0.7
+    },
+    "val": {
+      "roboflow": 0.15,
+      "construction-ppe": 0.15,
+      "chv": 0.1496
+    },
+    "test": {
+      "roboflow": 0.15,
+      "construction-ppe": 0.15,
+      "chv": 0.1504
+    }
+  },
+  "proporcion_imagenes": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "imagenes_que_cambian_de_split": 9552,
+  "movimientos": {
+    "train->test": 2156,
+    "train->val": 2153,
+    "val->test": 654,
+    "val->train": 2750,
+    "test->train": 1490,
+    "test->val": 349
+  },
+  "restricciones": {
+    "val_test_entre_14_y_16_pct": true,
+    "razon_casco_chaleco_global": 4.8426,
+    "razon_por_split": {
+      "train": 4.8426,
+      "val": 4.841,
+      "test": 4.8443
+    },
+    "desviacion_relativa_razon": {
+      "train": 0.0,
+      "val": -0.0003,
+      "test": 0.0003
+    },
+    "razon_dentro_de_10pct": true,
+    "tres_fuentes_en_val_y_test": true,
+    "train_mayor_igual_12801": true,
+    "ceros_aristas_entre_splits": true
+  },
+  "autoverificacion_aristas_entre_splits": {
+    "md5_identico": 0,
+    "dhash8_y_rms": 0,
+    "coseno_088": 0,
+    "aristas_coseno_totales": 1103375,
+    "aristas_dhash_rms_totales": 14724,
+    "total_aristas_entre_splits": 0
+  },
+  "coste_J": 2.1e-05,
+  "pico_rss_mb": [
+    2352,
+    0
+  ]
+}
