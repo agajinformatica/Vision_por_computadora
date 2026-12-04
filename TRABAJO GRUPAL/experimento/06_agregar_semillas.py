@@ -514,10 +514,14 @@ def lista_test(S, dataset, sha1_esperado):
     f = buscar_archivo(S['dir'], 'listas/test.txt')
     origen = 'listas/test.txt de la salida'
     if f is None:
-        f = AQUI / 'particiones_limpias' / 'test.txt'
-        origen = 'particiones_limpias/test.txt'
-        if not f.is_file() or hashlib.sha1(f.read_bytes()).hexdigest() != sha1_esperado:
-            return None, 'no hay listas/test.txt en la salida y particiones_limpias/test.txt no tiene el sha1 esperado'
+        # Sin listas en la salida: se busca la copia local con el mismo sha1 (partición por grupos o la estricta)
+        candidatas = [AQUI / d / 'test.txt' for d in ('particiones_grupos', 'particiones_limpias')]
+        f = next((c for c in candidatas
+                  if c.is_file() and hashlib.sha1(c.read_bytes()).hexdigest() == sha1_esperado), None)
+        if f is None:
+            return None, ('no hay listas/test.txt en la salida y ni particiones_grupos/test.txt ni '
+                          'particiones_limpias/test.txt tienen el sha1 esperado')
+        origen = f'{f.parent.name}/test.txt'
     rutas, nombres = [], set()
     for linea in f.read_text(encoding='utf-8').splitlines():
         linea = linea.strip()
