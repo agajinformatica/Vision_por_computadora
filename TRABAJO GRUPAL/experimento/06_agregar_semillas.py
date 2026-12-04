@@ -454,7 +454,7 @@ def diferencias_pareadas(df):
 
 
 # ═══════════════════════════════════════════════════════════════════════════════════════════════
-#  4 · Bootstrap pareado por imagen
+#  4 · Bootstrap pareado (por grupo de imágenes o por imagen)
 # ═══════════════════════════════════════════════════════════════════════════════════════════════
 def exif_size(img):
     """Igual que ultralytics.data.utils.exif_size, sin importar ultralytics (ni torch)."""
@@ -736,8 +736,45 @@ def _verificar_duplicadas(nombres, gts, clave, cats):
     return float(np.nanmax(np.abs(ap_tabla(cats, w) - ref)))
 
 
+def leer_grupos(ruta):
+    """{archivo: grupo} de particiones_grupos/grupos.csv (o {} si no existe)."""
+    ruta = Path(ruta)
+    if not ruta.is_file():
+        return {}
+    g = pd.read_csv(ruta, usecols=['archivo', 'grupo'], dtype=str)
+    return dict(zip(g.archivo, g.grupo))
+
+
+def unidades_de_remuestreo(nombres, grupos):
+    """Etiqueta de la unidad que se remuestrea para cada imagen: su grupo (escena/copias conectadas) si se conoce;
+    si no, la propia imagen. Devuelve (etiquetas, nº de imágenes sin grupo)."""
+    et = [grupos.get(n) for n in nombres]
+    sin = sum(e is None for e in et)
+    return np.array([e if e is not None else f'__img__{n}' for e, n in zip(et, nombres)]), sin
+
+
+def pesos_bootstrap(B, rng, n, unidades=None, indices=None):
+    """(B, n) pesos enteros por imagen para B remuestreos con reposición.
+
+    Sólo entran las imágenes de `indices` (por defecto todas). Si `unidades` (etiqueta por imagen) se da, se sortean
+    unidades completas —todas las imágenes de un grupo entran o salen juntas—, que es lo correcto cuando las imágenes
+    de un mismo grupo no son independientes (misma escena, copias aumentadas). Si no, se sortean imágenes."""
+    indices = np.arange(n) if indices is None else np.asarray(indices)
+    W = np.zeros((B, n), dtype=np.int64)
+    if unidades is None:
+        for b in range(B):
+            W[b] = np.bincount(indices[rng.integers(0, len(indices), size=len(indices))], minlength=n)
+        return W
+    _, inv = np.unique(np.asarray(unidades)[indices], return_inverse=True)
+    G = inv.max() + 1
+    for b in range(B):
+        c = np.bincount(rng.integers(0, G, size=G), minlength=G)
+        W[b, indices] = c[inv]
+    return W
+
+
 def bootstrap_pareado(semillas, df, args, C, log):
-    """Bootstrap pareado por imagen.
+    """Bootstrap pareado por grupo de imágenes (por defecto) o por imagen.
 
     Para b = 1…B se sortean n imágenes de test con reposición (los MISMOS índices para todas las semillas y todos
     los modelos: el test es el mismo conjunto y así la comparación es pareada). Para cada (semilla, modelo) se
@@ -802,8 +839,16 @@ def bootstrap_pareado(semillas, df, args, C, log):
     C.anadir('Bootstrap: predicciones de test presentes', True, f'{len(rutas)} archivos')
     B = args.bootstrap
     rng = np.random.default_rng(args.semilla_bootstrap)
-    idx = rng.integers(0, len(nombres), size=(B, len(nombres)))
-    W = np.stack([np.bincount(idx[b], minlength=len(nombres)) for b in range(B)]).astype(np.int64)
+    if args.remuestreo == 'grupos':
+        unidades, sin = unidades_de_remuestreo(nombres, leer_grupos(args.grupos))
+        n_unid = len(set(unidades))
+        C.anadir('Bootstrap: imágenes de test con grupo conocido', sin == 0,
+                 f'{len(nombres) - sin} de {len(nombres)} ({n_unid} unidades remuestreables)', 'AVISO')
+        log(f'Bootstrap por grupos: {n_unid} unidades para {len(nombres)} imágenes ({sin} sin grupo, cuentan solas)')
+    else:
+        unidades, n_unid = None, len(nombres)
+    W = pesos_bootstrap(B, rng, len(nombres), unidades)
+    resultado.update(remuestreo=args.remuestreo, n_unidades=n_unid)
     _CTX.update(nombres=nombres, gts=gts, W=W, rutas=rutas, verificar_duplicadas=not args.sin_verificar,
                 clave_verif=(sem[0], MODELOS[0]))
     tareas = [(s, m) for s in sem for m in MODELOS]
@@ -986,7 +1031,7 @@ def figura_bootstrap(boot, salida):
         ax.set_yticks(range(len(PARES)), [f'{NOMBRE[a]} − {NOMBRE[b]}' for a, b in PARES])
         ax.set_xlabel(tit + ' (IC 95 % bootstrap)')
         ax.invert_yaxis()
-    fig.suptitle('Bootstrap pareado por imagen; trazo grueso = combinado entre semillas, gris = cada semilla', fontsize=9.5, y=0.99)
+    fig.suptitle('Bootstrap pareado; trazo grueso = combinado entre semillas, gris = cada semilla', fontsize=9.5, y=0.99)
     fig.tight_layout()
     ruta = salida / 'fig4_bootstrap_diferencias.png'
     fig.savefig(ruta, dpi=150)
@@ -1123,11 +1168,18 @@ def escribir_informe(ruta, ctx):
                            for r in sub.itertuples()],
                           ['métrica', 'n', 'media', 'sd', 'mín', 'máx', 'signo constante']))
         L.append('')
-    L.append('## 5 · Bootstrap pareado por imagen\n')
+    L.append('## 5 · Bootstrap pareado (por grupo de imágenes)\n')
     if boot and boot.get('ok'):
         f = boot['filas']
-        L.append(f'B = {boot["B"]} remuestreos de las {boot["n_imagenes"]} imágenes de test con reposición, semilla del generador fija '
-                 f'({ctx["args"].semilla_bootstrap}); mismos índices de imagen en todas las semillas y modelos. AP recalculado con COCO '
+        if boot.get('remuestreo') == 'grupos':
+            L.append(f'**Unidad de remuestreo: el grupo.** Las {boot["n_imagenes"]} imágenes de test forman {boot["n_unidades"]} grupos '
+                     '(copias aumentadas y fotos de la misma escena, de `particiones_grupos/grupos.csv`); no son independientes, así que '
+                     'se sortean grupos completos. Remuestrear imágenes sueltas daría intervalos demasiado estrechos.\n')
+        else:
+            L.append('**Unidad de remuestreo: la imagen** (`--remuestreo imagenes`). Ojo: si las imágenes de un mismo grupo no son '
+                     'independientes, los intervalos salen demasiado estrechos.\n')
+        L.append(f'B = {boot["B"]} remuestreos con reposición, semilla del generador fija '
+                 f'({ctx["args"].semilla_bootstrap}); mismos índices en todas las semillas y modelos. AP recalculado con COCO '
                  f'(pycocotools, IoU 0,5:0,95, hasta 100 cajas por imagen) sobre las predicciones guardadas; tiempo de cálculo '
                  f'{boot["segundos"]:.0f} s con {ctx["args"].procesos} proceso(s).\n')
         L.append('**Método de combinación entre semillas.** En cada remuestreo b se promedian las diferencias de las S semillas, '
@@ -1185,6 +1237,10 @@ def main(argv=None):
     ap.add_argument('--bootstrap', type=int, default=1000, help='B: remuestreos del bootstrap (por defecto 1000)')
     ap.add_argument('--semilla-bootstrap', type=int, default=20260101, help='semilla del generador del bootstrap')
     ap.add_argument('--procesos', type=int, default=2, help='procesos para el bootstrap (como mucho 2 en esta máquina)')
+    ap.add_argument('--remuestreo', choices=('grupos', 'imagenes'), default='grupos',
+                    help='unidad del bootstrap: grupos completos (por defecto) o imágenes sueltas')
+    ap.add_argument('--grupos', default=str(AQUI / 'particiones_grupos' / 'grupos.csv'),
+                    help='CSV con archivo,grupo (salida de 04b_particion_por_grupos.py)')
     ap.add_argument('--sin-bootstrap', action='store_true')
     ap.add_argument('--sin-verificar', action='store_true', help='omite la comprobación con imágenes duplicadas (pycocotools)')
     args = ap.parse_args(argv)

@@ -84,6 +84,9 @@ def main(argv=None):
     ap.add_argument('--corte-lejano', type=float, default=0.75)
     ap.add_argument('--bootstrap', type=int, default=1000)
     ap.add_argument('--semilla-bootstrap', type=int, default=20260102)
+    ap.add_argument('--remuestreo', choices=('grupos', 'imagenes'), default='grupos',
+                    help='unidad del bootstrap: grupos completos (por defecto) o imágenes sueltas')
+    ap.add_argument('--grupos', default=str(AQUI / 'particiones_grupos' / 'grupos.csv'))
     args = ap.parse_args(argv)
     entrada = Path(args.entrada)
     salida = Path(args.salida) if args.salida else entrada / 'sensibilidad'
@@ -125,9 +128,13 @@ def main(argv=None):
     lejano = subs[1][1]
     idx_l = np.flatnonzero(lejano)
     rng = np.random.default_rng(args.semilla_bootstrap)
-    W = np.zeros((args.bootstrap, len(nombres)), dtype=np.int64)
-    for b in range(args.bootstrap):
-        np.add.at(W[b], rng.choice(idx_l, size=len(idx_l), replace=True), 1)
+    if args.remuestreo == 'grupos':
+        unidades, sin = A.unidades_de_remuestreo(nombres, A.leer_grupos(args.grupos))
+        n_unid = len(set(unidades[idx_l]))
+        log(f'bootstrap por grupos: {n_unid} grupos en el test lejano ({sin} imágenes de test sin grupo, cuentan solas)')
+    else:
+        unidades, n_unid = None, len(idx_l)
+    W = A.pesos_bootstrap(args.bootstrap, rng, len(nombres), unidades, idx_l)
 
     filas, boot = [], {}
     for s in sem:
@@ -181,8 +188,10 @@ def main(argv=None):
 
     # ── Bootstrap pareado en el test lejano
     L += [f'\n## IC 95 % bootstrap de la diferencia en el test lejano ({len(idx_l)} imágenes)\n',
-          'Se remuestrean las imágenes del test lejano (mismos índices para todas las semillas y modelos); en cada '
-          'remuestreo se promedia la diferencia entre semillas. Recoge sólo la variabilidad por las imágenes.\n',
+          (f'Se remuestrean los {n_unid} grupos (escena o copias conectadas) del test lejano con reposición'
+           if args.remuestreo == 'grupos' else f'Se remuestrean las {n_unid} imágenes del test lejano con reposición') +
+          ' (mismos índices para todas las semillas y modelos); en cada remuestreo se promedia la diferencia entre '
+          'semillas. Recoge sólo la variabilidad por las imágenes de test, no la de entrenamiento.\n',
           '| métrica | par | diferencia media | IC 95 % | P(dif > 0) |', '|---|---|---:|---|---:|']
     resumen_boot = {}
     for q in ('mAP50-95', 'AP50-95_chaleco', 'AP50-95_casco'):
