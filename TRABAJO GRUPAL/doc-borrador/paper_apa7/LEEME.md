@@ -1,5 +1,8 @@
 # Paper en formato APA 7
 
+> **Reemplazada por la v3** (`../paper_v3/`, `../Grupo_02_Paper_v3.docx`): la rúbrica del curso pide
+> la plantilla del curso con referencias IEEE. Esta versión se conserva como referencia.
+
 `../Grupo_02_Paper_APA7.docx` (y su PDF) es la v2 del paper con el formato de APA 7, acortada para
 caber en **20 páginas, referencias incluidas**. No cambia ninguna cifra; se quitaron repeticiones y
 detalles de segundo orden (lista completa más abajo). La v2 en IEEE (`../Grupo_02_Paper_v2.docx`)
