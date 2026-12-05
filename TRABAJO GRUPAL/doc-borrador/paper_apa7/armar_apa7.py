@@ -12,7 +12,8 @@ es-ES), exportada a referencias/bibliografia_zotero_apa.html. Aquí solo se ajus
 de Zotero deja en inglés o no aplica (ver ajustar_referencia).
 
 Uso:
-    python3 armar_apa7.py <dir_v2_descomprimido> <dir_salida>
+    python3 armar_apa7.py <dir_v2_descomprimido> <dir_salida> [--completo]
+Por defecto usa los párrafos acortados de recortes.py (20 páginas con referencias).
 Luego se comprime <dir_salida> como .docx.
 """
 import html
@@ -155,7 +156,17 @@ CAMBIOS = {
 }
 
 
+sys.path.insert(0, str(AQUI))
+from recortes import REESCRITOS  # noqa: E402  párrafos acortados para el límite de 20 páginas
+
+COMPLETO = "--completo" in sys.argv  # sin recortes: el texto íntegro de la v2 (24 páginas)
+
+
 def cuerpo_parrafo(k):
+    if k in REESCRITOS and not COMPLETO:
+        t = REESCRITOS[k]
+        assert not re.search(r"\[\d+\]", t), k
+        return t
     t = texto(ELS[k])
     for viejo, nuevo in CAMBIOS.get(k, []):
         assert t.count(viejo) == 1, (k, viejo)
@@ -210,9 +221,13 @@ def tabla_apa(e, sz=20, anchos=None):
 
 
 # ----------------------------------------------------------------------------- figuras
-def dibujo(k):
+def dibujo(k, escala=1.0):
     m = re.search(r"<w:r>(?:(?!</w:r>).)*?<w:drawing>.*?</w:drawing></w:r>", ELS[k], re.S)
-    return p(m.group(0), jc="center", sangria=0, seguir=False)
+    x = m.group(0)
+    if escala != 1.0:  # mismo factor en ancho y alto: la imagen no se deforma
+        x = re.sub(r'<(wp:extent|a:ext) cx="(\d+)" cy="(\d+)"/>',
+                   lambda g: f'<{g.group(1)} cx="{round(int(g.group(2)) * escala)}" cy="{round(int(g.group(3)) * escala)}"/>', x)
+    return p(x, jc="center", sangria=0, seguir=False)
 
 
 # ----------------------------------------------------------------------------- referencias
@@ -340,16 +355,18 @@ B.append(dibujo(52))
 B.append(nota("Prueba por grupos, semilla 42, con el umbral τ de cada modelo. Filas: clase real; columnas: "
               "predicción; entre paréntesis, proporción por fila. La columna «fondo» son objetos anotados no "
               "detectados y la fila «fondo», detecciones sin anotación correspondiente (IoU < 0,5)."))
-B.append(rotulo("Figura", 3, "Predicciones de YOLO26n frente a la anotación de referencia"))
-B.append(dibujo(54))
-B.append(nota("Semilla 42 y τ = 0,13, en dos imágenes de prueba de CHV: (a-b) casco y chaleco detectados en "
-              "ambos trabajadores; (c-d) chaleco anotado, cortado por el borde inferior, que el modelo no detecta. "
-              "Imágenes del conjunto CHV (Z. Wang et al., 2021)."))
-
 B.append(nivel2("Conteo por imagen"))
 B.append(normal(cuerpo_parrafo(56)))
 B.append(nivel2("Sensibilidad a la similitud con el entrenamiento"))
 B.append(normal(cuerpo_parrafo(58)))
+
+# La Figura 3 va al final de Resultados: tras la Figura 2 no cabía y dejaba media página en blanco
+B.append(rotulo("Figura", 3, "Predicciones de YOLO26n frente a la anotación de referencia"))
+B.append(dibujo(54, escala=0.8))  # al 80 %, para ahorrar espacio sin perder legibilidad
+B.append(nota("Semilla 42 y τ = 0,13, en dos imágenes de prueba de CHV: (a-b) casco y chaleco detectados en "
+              "ambos trabajadores; (c-d) chaleco anotado, cortado por el borde inferior, que el modelo no detecta. "
+              "Imágenes del conjunto CHV (Z. Wang et al., 2021)."))
+
 
 B.append(nivel1("Discusión y conclusiones"))
 for k in (60, 61, 62, 63, 64):
