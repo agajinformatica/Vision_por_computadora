@@ -1,3 +1,9 @@
+> ⚠️ **Desactualizado (5 dic 2026).** Las cifras de este documento son las de la corrida única del 9 de
+> octubre, cuyo test tenía **fuga** (el 82,8 % de las imágenes tenía una gemela en train o val). Además, el
+> optimizador real fue **MuSGD (lr0 0,01)**, no AdamW 0,001667. No copiar de aquí 2 171 imágenes, 0,5322,
+> 0,8592, 8.4.175, «semilla 42» ni «una única ejecución». Las cifras vigentes (cuatro semillas, partición por
+> grupos) están en `experimento/RESULTADOS.md`, y los párrafos de reemplazo, en `CORRECCIONES_PAPER.md`.
+
 > **Estado vigente (2026-10-27, tarde): 75 incluidos / 73 excluidos.** De los 23 casos
 > reincorporados por evidencia (C0 revocado), 5 quedaron sin PDF accesible — paywall
 > confirmado por el equipo, sin presupuesto — y se reclasificaron a E5. Son los mismos 148

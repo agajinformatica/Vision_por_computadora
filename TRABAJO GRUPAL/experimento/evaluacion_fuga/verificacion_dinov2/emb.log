@@ -1,0 +1,49 @@
+Running as unit: run-p110239-i110240.scope; invocation ID: c3e534d7625b4efd90ab451ae781eb05
+Using cache found in /home/ajag/.cache/torch/hub/facebookresearch_dinov2_main
+/home/ajag/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/ajag/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/ajag/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+0
+512
+1024
+1536
+2048
+2560
+3072
+3584
+4096
+4608
+5120
+5632
+6144
+6656
+7168
+7680
+8192
+8704
+9216
+9728
+10240
+10752
+11264
+11776
+12288
+12800
+13312
+13824
+14336
+14848
+15360
+15872
+16384
+16896
+17408
+17920
+18432
+18944
+19456
+19968
+20480

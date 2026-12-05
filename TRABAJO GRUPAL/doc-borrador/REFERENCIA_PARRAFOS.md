@@ -1,5 +1,11 @@
 # Párrafos de referencia — material de lectura
 
+> ⚠️ **Desactualizado (5 dic 2026).** Las cifras de este documento son las de la corrida única del 9 de
+> octubre, cuyo test tenía **fuga** (el 82,8 % de las imágenes tenía una gemela en train o val). Además, el
+> optimizador real fue **MuSGD (lr0 0,01)**, no AdamW 0,001667. No copiar de aquí 2 171 imágenes, 0,5322,
+> 0,8592, 8.4.175, «semilla 42» ni «una única ejecución». Las cifras vigentes (cuatro semillas, partición por
+> grupos) están en `experimento/RESULTADOS.md`, y los párrafos de reemplazo, en `CORRECCIONES_PAPER.md`.
+
 > **Renumeración (2026-11-02):** los `ref. NN` de este documento usan ya la numeración nueva de `referencias/` (01-75; `C##` = contexto no citado). Equivalencias en `referencias/MAPA_RENUMERACION.csv`.
 
 > **Qué es esto y qué no es.** Material de referencia para leer, evaluar e interpretar antes

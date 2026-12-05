@@ -1,0 +1,33 @@
+comprobacion,resultado,severidad,detalle
+Semillas esperadas presentes,OK,ERROR,"esperadas [42, 7, 123, 2026]; presentes [7, 42, 123, 2026]"
+Una carpeta por semilla (sin repetidas),OK,ERROR,sin repetidas
+Esquema del JSON,OK,ERROR,"esquema esperado epp-semillas/2; encontrado {123: 'epp-semillas/2', 2026: 'epp-semillas/2', 42: 'epp-semillas/2', 7: 'epp-semillas/2'}"
+prueba_rapida == False,OK,ERROR,"prueba_rapida por semilla: {123: False, 2026: False, 42: False, 7: False}"
+Sin errores registrados (`errores` vacío),OK,ERROR,"nº de errores por semilla: {123: 0, 2026: 0, 42: 0, 7: 0}"
+Los 3 modelos evaluados en cada semilla,OK,ERROR,modelos evaluados: 123: 3/3; 2026: 3/3; 42: 3/3; 7: 3/3
+Mismo sha1 de la lista train.txt,OK,ERROR,e31d3b48bb5555a54280d247636037c153a055ad en todas
+Mismo sha1 de la lista val.txt,OK,ERROR,09811c4e0c312fe55af60b2f0a96f5ea67767eeb en todas
+Mismo sha1 de la lista test.txt,OK,ERROR,befa363b9b2fd75de5449c38c045a1309c182542 en todas
+Misma versión de ultralytics,OK,ERROR,8.4.226 en todas
+Misma GPU,OK,ERROR,Tesla T4 en todas
+La GPU es una Tesla T4 (como 03),OK,AVISO,GPU: ['Tesla T4']
+Misma versión de torch,OK,AVISO,igual en todas
+Misma versión de cuda,OK,AVISO,igual en todas
+Misma versión de pycocotools,OK,AVISO,igual en todas
+Misma versión de python,OK,AVISO,igual en todas
+Mismo protocolo de entrenamiento (salvo la semilla),OK,ERROR,"{""epochs"": 50, ""imgsz"": 640, ""batch"": 32, ""optimizer"": ""auto"", ""patience"": 15, ""device"": 0, ""workers"": 4, ""val"": true, ""plots"": true, ""exist_ok"": true}"
+protocolo.seed coincide con la semilla del archivo,OK,ERROR,coincide en todas
+Misma configuración de evaluación,OK,ERROR,igual en todas
+Optimizador registrado en cada modelo y semilla,OK,ERROR,registrado
+Mismo optimizador y lr0 por modelo entre semillas,OK,ERROR,"{'yolov8n': 'MuSGD', 'yolo11n': 'MuSGD', 'yolo26n': 'MuSGD'}"
+metricas_semilla_<S>.csv coincide con el JSON,OK,AVISO,coincide
+AP50 propio ≈ AP50 de Ultralytics y mismas instancias (comprobaciones del notebook),OK,AVISO,coinciden
+Pesos entrenados en la propia sesión,OK,AVISO,todos entrenados en la sesión
+Bootstrap: misma lista de imágenes de test en todas las semillas,OK,ERROR,3142 imágenes
+Bootstrap: nº de imágenes de test = el del JSON,OK,ERROR,"lista 3142, JSON [3142]"
+Bootstrap: instancias de test leídas = las del JSON,OK,ERROR,"leídas {'casco': 7155, 'chaleco': 1477}; JSON {'casco': 7155, 'chaleco': 1477}"
+Bootstrap: predicciones de test presentes,OK,ERROR,12 archivos
+Bootstrap: imágenes de test con grupo conocido,OK,AVISO,3142 de 3142 (1178 unidades remuestreables)
+Bootstrap: AP propio con todas las imágenes = pycocotools,OK,ERROR,diferencia máxima 0.00e+00
+Bootstrap: AP ponderado de un remuestreo = pycocotools con imágenes duplicadas,OK,AVISO,diferencia máxima 0.00e+00 (sólo por el orden de empates de puntuación)
+AP COCO recalculado = map_por_tamano del JSON,OK,AVISO,coincide (±2e-4)
