@@ -1214,8 +1214,10 @@ def escribir_informe(ruta, ctx):
     L.append('\n**Reparto del primer puesto por semilla:**\n')
     L.extend([f'- {x}' for x in notas])
     L.append('\n**Cautelas.** Con ' + str(n) + ' semillas, la desviación estándar entre semillas es una estimación gruesa (n − 1 = ' + str(max(n - 1, 0)) +
-             ' grados de libertad) y el mínimo-máximo muestra todo el rango observado. Los IC bootstrap sólo recogen el muestreo de imágenes '
-             'del test, no la variabilidad del entrenamiento, y las imágenes de test no son independientes si hay escenas repetidas. '
+             ' grados de libertad) y el mínimo-máximo muestra todo el rango observado. Los IC bootstrap sólo recogen el muestreo del '
+             'test, no la variabilidad del entrenamiento. Se remuestrean grupos de imágenes (misma escena o copias) cuando se usa '
+             '`--remuestreo grupos`; aun así, fotos distintas de una misma sesión pueden caer en grupos distintos (ver '
+             '`08_sensibilidad_similitud.py`). '
              'La clase chaleco es minoritaria (pocas instancias en test), de modo que sus métricas son más inestables. '
              'Las comparaciones se hacen sobre muchas métricas y no se corrigen por comparaciones múltiples: una diferencia aislada '
              'debe leerse con prudencia.\n')
