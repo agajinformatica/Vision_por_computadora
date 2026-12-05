@@ -280,7 +280,7 @@ PAGINA = """<!doctype html>
       </div>
       <div class="deslizador">
         <div class="fila"><label for="umbral">Umbral de confianza</label><b id="umbralTxt">0.25</b></div>
-        <input type="range" id="umbral" min="5" max="90" value="25" step="5">
+        <input type="range" id="umbral" min="5" max="90" value="25" step="1">
       </div>
     </div>
 

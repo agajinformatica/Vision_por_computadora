@@ -11,9 +11,9 @@ defensa oral**, que vale 6 de los 20 puntos del examen final.
 | Ruta | `/opt/epp-yolo26` |
 | Puerto | **8090** |
 | Imagen | `epp-yolo26-epp-yolo26:latest` |
-| Desplegado | 2026-10-09 ✅ |
+| Desplegado | 2026-10-09 ✅ · pesos finales el 2026-12-05 ✅ |
 | Interfaz | v0.2 — visualización de cajas sobre la imagen |
-| Modelo | ✅ `yolo26n_best.pt` entrenado (RESULTADOS.md); estado del servidor según GUIA §3.C: `pesos_presentes: true` |
+| Modelo | ✅ YOLO26n semilla 42 (partición por grupos, sin fuga), τ = 0,13 |
 
 ## Endpoints
 
@@ -105,3 +105,14 @@ ssh root@213.136.69.236 "curl -s localhost:8090/salud"   # debe mostrar "umbral"
 ```
 
 `docker compose up -d` (no `restart`) es necesario para que tome el nuevo `UMBRAL` del compose.
+
+**Hecho el 5 dic 2026.** `/salud` responde `"umbral": 0.13` y el sha256 de `pesos/best.pt` en el servidor
+coincide con el local (`9fa2f262…496b`). Prueba externa de `POST /detectar` (campo `imagen`): la primera
+consulta tarda ≈ 12 s porque el modelo se carga en ese momento; las siguientes, ≈ 150 ms. **Antes de la
+defensa, abrir la página y enviar una foto** para que el modelo ya esté cargado.
+Lo anterior quedó en `/opt/epp-yolo26/respaldo_parcial/` (pesos y compose del parcial); para volver:
+copiarlos a su sitio y `docker compose up -d`.
+
+**Pendiente:** el deslizador de la página avanzaba de 5 en 5, así que τ = 0,13 se redondeaba a 0,15 aunque la
+etiqueta mostrara 0,13. Corregido en `app.py` (`step="1"`); como `app.py` va dentro de la imagen, hay que subirlo
+y reconstruir: `scp app.py root@213.136.69.236:/opt/epp-yolo26/` y luego `docker compose up -d --build`.
