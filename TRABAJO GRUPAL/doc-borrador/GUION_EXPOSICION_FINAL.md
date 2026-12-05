@@ -16,9 +16,9 @@
 | # | Tarea | Quién | Para cuándo | Estado |
 |---|---|---|---|---|
 | 1 | Terminar las semillas 123 y 2026 en Kaggle, validarlas y correr `06` y `08` con las 4 semillas | Claude | 5 dic | **hecho** |
-| 2 | Pasar las cifras finales a `CORRECCIONES_PAPER.md` (marcadores `{{…}}`) y a este guion | Claude | 5 dic | guion **hecho**; correcciones en curso |
-| 3 | Corregir el paper `.docx` a mano con `CORRECCIONES_PAPER.md` (§3 a §6): Resumen, Tabla 1, §2.2, §2.4, §2.5, Resultados, Tablas 2 y 3, Figura 2, Discusión, Limitaciones y Conclusión | equipo | 8 dic | pendiente |
-| 4 | Vigilar la extensión: el paper ya tiene 8 páginas y la guía pide 6–8. Al añadir la fuga hay que recortar en otro sitio (por ejemplo, condensar la revisión PRISMA) | equipo | 8 dic | pendiente |
+| 2 | Pasar las cifras finales a `CORRECCIONES_PAPER.md` (marcadores `{{…}}`) y a este guion | Claude | 5 dic | **hecho** |
+| 3 | Corregir el paper con `CORRECCIONES_PAPER.md`: aplicado en la copia `Grupo_02_Paper_v2.docx` (el original no se tocó). Falta que el equipo la revise y la adopte | Claude / equipo | 8 dic | copia **hecha**; revisión pendiente |
+| 4 | Vigilar la extensión: el límite es de 20 páginas; la copia v2 tiene 11 | equipo | 8 dic | **cumple** |
 | 5 | Nueva presentación de 11 diapositivas (`Presentacion_Final_EPP_YOLO26.pptx`, sin tocar la del parcial) | Claude | 9 dic | **hecho**; el equipo la revisa |
 | 6 | Demo: pesos de YOLO26n semilla 42 (mejor en val) y `UMBRAL` 0,13 ya preparados en `experimento/despliegue/`; falta subirlos al VPS (3 comandos en `despliegue/LEEME.md`) | quien administra el VPS | 9 dic | preparada; falta subir |
 | 7 | Actualizar los documentos del repositorio que aún dicen AdamW o 2 171 imágenes (`RESULTADOS.md`, `DATASET.md`, `REFERENCIA_PARRAFOS.md`, `CHECKLIST_PAPER.md`) | Claude | 9 dic | `DATASET.md` hecho; el resto, pendiente |

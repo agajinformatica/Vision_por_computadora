@@ -8,6 +8,12 @@
 > **Fecha:** 4 de diciembre de 2026 · rama `reentrenamiento-semillas` · **cifras de las cuatro semillas
 > rellenadas el 5 de diciembre de 2026**.
 >
+> **Aplicado el 5 de diciembre de 2026** en una copia, `Grupo_02_Paper_v2.docx` (y su `.pdf`, 11 páginas;
+> el límite es de 20). El original `Grupo_02_Paper.docx` no se tocó. La copia sigue el orden de resultados
+> de §4 y numera la tabla de la fuga como **Tabla 2**; la comparación pasa a Tabla 3 y la tabla por clase a
+> Tabla 4. Se rehicieron las Figuras 2 (matrices con τ, semilla 42) y 3 (las dos fotos de la Figura 3
+> original quedaron en entrenamiento con la partición por grupos). Cómo se generó: `paper_v2/LEEME.md`.
+>
 > **Convenciones.** Los marcadores entre dobles llaves que había en este archivo ya se sustituyeron por las
 > cifras de las corridas con cuatro semillas (42, 7, 123 y 2026). Junto a cada cifra se indica el archivo y la
 > sección de donde sale. Los valores se copian redondeados a tres decimales, como en los informes. Lo que
@@ -700,6 +706,8 @@ Preguntas de seguimiento probables:
 ---
 
 ## 9 · Marcadores que quedaron sin rellenar
+
+**Resuelto en la copia v2:** `N_TABLA_FUGA` = Tabla 2.
 
 | Marcador | Dónde | Motivo |
 |---|---|---|
