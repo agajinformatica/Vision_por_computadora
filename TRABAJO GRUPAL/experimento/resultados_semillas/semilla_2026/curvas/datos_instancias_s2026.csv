@@ -1,0 +1,7 @@
+split,clase,total,pequeno,mediano,grande
+train,casco,33390,5817,20870,6703
+train,chaleco,6895,110,1662,5123
+val,casco,7155,1604,4174,1377
+val,chaleco,1478,23,443,1012
+test,casco,7155,1590,4132,1433
+test,chaleco,1477,23,479,975

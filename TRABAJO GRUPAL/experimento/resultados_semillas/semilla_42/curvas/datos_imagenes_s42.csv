@@ -1,0 +1,4 @@
+split,imagenes,con_casco,con_chaleco,sin_etiquetas,fuente_roboflow,fuente_construction-ppe,fuente_chv
+train,14660,12406,3352,0,12964,779,917
+val,3142,2709,718,0,2779,167,196
+test,3142,2703,718,0,2778,167,197
