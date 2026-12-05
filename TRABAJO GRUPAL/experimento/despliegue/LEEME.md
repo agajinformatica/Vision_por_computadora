@@ -113,6 +113,8 @@ defensa, abrir la página y enviar una foto** para que el modelo ya esté cargad
 Lo anterior quedó en `/opt/epp-yolo26/respaldo_parcial/` (pesos y compose del parcial); para volver:
 copiarlos a su sitio y `docker compose up -d`.
 
-**Pendiente:** el deslizador de la página avanzaba de 5 en 5, así que τ = 0,13 se redondeaba a 0,15 aunque la
-etiqueta mostrara 0,13. Corregido en `app.py` (`step="1"`); como `app.py` va dentro de la imagen, hay que subirlo
-y reconstruir: `scp app.py root@213.136.69.236:/opt/epp-yolo26/` y luego `docker compose up -d --build`.
+**Deslizador corregido y reconstruido (5 dic 2026).** Iba de 5 en 5 y redondeaba τ = 0,13 a 0,15; ahora
+`step="1"`. La reconstrucción (`docker compose up -d --build`, ≈ 6 min) instaló Ultralytics 8.4.227 porque el
+Dockerfile no fija versiones. Se comprobó que da las mismas detecciones que 8.4.226 (la del entrenamiento) en
+local; la imagen de octubre, más antigua, añadía cajas de casco duplicadas de baja confianza. El `app.py`
+anterior quedó en `respaldo_parcial/`.
