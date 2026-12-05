@@ -52,6 +52,10 @@
   `04b_particion_por_grupos.py` impone `train ≥ 12 801` precisamente para no cambiar de optimizador
   (GRUPOS, restricción `train_mayor_igual_12801: True`). NB05 registra `optimizador.tipo` y `lr_inicial` por
   modelo y `06_agregar_semillas.py` comprueba que coincidan entre semillas.
+- **Por qué el JSON dice `lr_inicial: 0.03` si `lr0` es 0,01.** MuSGD trabaja con **dos grupos de
+  parámetros**: los JSON de las semillas registran `lr_grupos: [0.01, 0.03]` (y `train_args_lr0: 0.01`).
+  `lr_inicial` es la del grupo con la tasa más alta, no una contradicción. En el paper basta con escribir
+  «MuSGD (lr0 0,01; Ultralytics aplica 0,03 a un segundo grupo de parámetros)», o solo «lr0 0,01».
 
 ### 1.2 YOLO26n se evaluó con la cabeza one-to-many + NMS
 
