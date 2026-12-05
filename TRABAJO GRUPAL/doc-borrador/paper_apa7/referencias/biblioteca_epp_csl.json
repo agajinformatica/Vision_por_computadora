@@ -1,0 +1,1208 @@
+[
+ {
+  "id": "r01",
+  "type": "article-journal",
+  "title": "Deep learning-based automatic safety helmet detection system for construction safety",
+  "container-title": "Applied Sciences",
+  "author": [
+   {
+    "family": "Hayat",
+    "given": "Ahatsham"
+   },
+   {
+    "family": "Morgado-Dias",
+    "given": "Fernando"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.3390/app12168268",
+  "volume": "12",
+  "issue": "16",
+  "number": "8268",
+  "note": "number: 8268"
+ },
+ {
+  "id": "r02",
+  "type": "article-journal",
+  "title": "Deep learning-based workers safety helmet wearing detection on construction sites using multi-scale features",
+  "container-title": "IEEE Access",
+  "author": [
+   {
+    "family": "Han",
+    "given": "Kun"
+   },
+   {
+    "family": "Zeng",
+    "given": "Xiangdong"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.1109/access.2021.3138407",
+  "volume": "10",
+  "page": "718-729"
+ },
+ {
+  "id": "r03",
+  "type": "article-journal",
+  "title": "Personal protective equipment detection: A deep-learning-based sustainable approach",
+  "container-title": "Sustainability",
+  "author": [
+   {
+    "family": "Ahmed",
+    "given": "Mohammed Imran Basheer"
+   },
+   {
+    "family": "Saraireh",
+    "given": "Linah"
+   },
+   {
+    "family": "Rahman",
+    "given": "Atta"
+   },
+   {
+    "family": "Al-Qarawi",
+    "given": "Seba"
+   },
+   {
+    "family": "Mhran",
+    "given": "Afnan"
+   },
+   {
+    "family": "Al-Jalaoud",
+    "given": "Joud"
+   },
+   {
+    "family": "Al-Mudaifer",
+    "given": "Danah"
+   },
+   {
+    "family": "Al-Haidar",
+    "given": "Fayrouz"
+   },
+   {
+    "family": "AlKhulaifi",
+    "given": "Dania"
+   },
+   {
+    "family": "Youldash",
+    "given": "Mustafa"
+   },
+   {
+    "family": "Gollapalli",
+    "given": "Mohammed"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.3390/su151813990",
+  "volume": "15",
+  "issue": "18",
+  "number": "13990",
+  "note": "number: 13990"
+ },
+ {
+  "id": "r04",
+  "type": "article-journal",
+  "title": "Real-time personal protective equipment non-compliance recognition on AI edge cameras",
+  "container-title": "Electronics",
+  "author": [
+   {
+    "family": "Sanjeewani",
+    "given": "Pubudu"
+   },
+   {
+    "family": "Neuber",
+    "given": "Glenn"
+   },
+   {
+    "family": "Fitzgerald",
+    "given": "John"
+   },
+   {
+    "family": "Chandrasena",
+    "given": "Nadeesha"
+   },
+   {
+    "family": "Potums",
+    "given": "Stijn"
+   },
+   {
+    "family": "Alavi",
+    "given": "Azadeh"
+   },
+   {
+    "family": "Lane",
+    "given": "Christopher"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.3390/electronics13152990",
+  "volume": "13",
+  "issue": "15",
+  "number": "2990",
+  "note": "number: 2990"
+ },
+ {
+  "id": "r05",
+  "type": "article-journal",
+  "title": "SC-YOLO: A real-time CSP-based YOLOv11n variant optimized with Sophia for accurate PPE detection on construction sites",
+  "container-title": "Buildings",
+  "author": [
+   {
+    "family": "Saeheaw",
+    "given": "Teerapun"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3390/buildings15162854",
+  "volume": "15",
+  "issue": "16",
+  "number": "2854",
+  "note": "number: 2854"
+ },
+ {
+  "id": "r06",
+  "type": "article-journal",
+  "title": "Detecting safety helmet wearing on construction sites with bounding-box regression and deep transfer learning",
+  "container-title": "Computer-Aided Civil and Infrastructure Engineering",
+  "author": [
+   {
+    "family": "Shen",
+    "given": "Jie"
+   },
+   {
+    "family": "Xiong",
+    "given": "Xin"
+   },
+   {
+    "family": "Li",
+    "given": "Ying"
+   },
+   {
+    "family": "He",
+    "given": "Wei"
+   },
+   {
+    "family": "Li",
+    "given": "Peng"
+   },
+   {
+    "family": "Zheng",
+    "given": "Xiaoyu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1111/mice.12579",
+  "volume": "36",
+  "issue": "2",
+  "page": "180-196"
+ },
+ {
+  "id": "r07",
+  "type": "article-journal",
+  "title": "The PRISMA 2020 statement: An updated guideline for reporting systematic reviews",
+  "container-title": "BMJ",
+  "author": [
+   {
+    "family": "Page",
+    "given": "Matthew J"
+   },
+   {
+    "family": "McKenzie",
+    "given": "Joanne E"
+   },
+   {
+    "family": "Bossuyt",
+    "given": "Patrick M"
+   },
+   {
+    "family": "Boutron",
+    "given": "Isabelle"
+   },
+   {
+    "family": "Hoffmann",
+    "given": "Tammy C"
+   },
+   {
+    "family": "Mulrow",
+    "given": "Cynthia D"
+   },
+   {
+    "family": "Shamseer",
+    "given": "Larissa"
+   },
+   {
+    "family": "Tetzlaff",
+    "given": "Jennifer M"
+   },
+   {
+    "family": "Akl",
+    "given": "Elie A"
+   },
+   {
+    "family": "Brennan",
+    "given": "Sue E"
+   },
+   {
+    "family": "Chou",
+    "given": "Roger"
+   },
+   {
+    "family": "Glanville",
+    "given": "Julie"
+   },
+   {
+    "family": "Grimshaw",
+    "given": "Jeremy M"
+   },
+   {
+    "family": "Hróbjartsson",
+    "given": "Asbjørn"
+   },
+   {
+    "family": "Lalu",
+    "given": "Manoj M"
+   },
+   {
+    "family": "Li",
+    "given": "Tianjing"
+   },
+   {
+    "family": "Loder",
+    "given": "Elizabeth W"
+   },
+   {
+    "family": "Mayo-Wilson",
+    "given": "Evan"
+   },
+   {
+    "family": "McDonald",
+    "given": "Steve"
+   },
+   {
+    "family": "McGuinness",
+    "given": "Luke A"
+   },
+   {
+    "family": "Stewart",
+    "given": "Lesley A"
+   },
+   {
+    "family": "Thomas",
+    "given": "James"
+   },
+   {
+    "family": "Tricco",
+    "given": "Andrea C"
+   },
+   {
+    "family": "Welch",
+    "given": "Vivian A"
+   },
+   {
+    "family": "Whiting",
+    "given": "Penny"
+   },
+   {
+    "family": "Moher",
+    "given": "David"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1136/bmj.n71",
+  "volume": "372",
+  "number": "n71",
+  "note": "number: n71"
+ },
+ {
+  "id": "r08",
+  "type": "article-journal",
+  "title": "Fast personal protective equipment detection for real construction sites using deep learning approaches",
+  "container-title": "Sensors",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Zijian"
+   },
+   {
+    "family": "Wu",
+    "given": "Yimin"
+   },
+   {
+    "family": "Yang",
+    "given": "Lichao"
+   },
+   {
+    "family": "Thirunavukarasu",
+    "given": "Arjun"
+   },
+   {
+    "family": "Evison",
+    "given": "Colin"
+   },
+   {
+    "family": "Zhao",
+    "given": "Yifan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.3390/s21103478",
+  "volume": "21",
+  "issue": "10",
+  "number": "3478",
+  "note": "number: 3478"
+ },
+ {
+  "id": "r09",
+  "type": "article-journal",
+  "title": "Real-time personal protective equipment compliance detection based on deep learning algorithm",
+  "container-title": "Sustainability",
+  "author": [
+   {
+    "family": "Lo",
+    "given": "Jye-Hwang"
+   },
+   {
+    "family": "Lin",
+    "given": "Lee-Kuo"
+   },
+   {
+    "family": "Hung",
+    "given": "Chu-Chun"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "DOI": "10.3390/su15010391",
+  "volume": "15",
+  "issue": "1",
+  "number": "391",
+  "note": "number: 391"
+ },
+ {
+  "id": "r10",
+  "type": "article-journal",
+  "title": "A detailed comparative analysis of You Only Look Once-based architectures for the detection of personal protective equipment on construction sites",
+  "container-title": "Eng",
+  "author": [
+   {
+    "family": "Elesawy",
+    "given": "Abdelrahman"
+   },
+   {
+    "family": "Mohammed Abdelkader",
+    "given": "Eslam"
+   },
+   {
+    "family": "Osman",
+    "given": "Hesham"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.3390/eng5010019",
+  "volume": "5",
+  "issue": "1",
+  "page": "347-366"
+ },
+ {
+  "id": "r11",
+  "type": "article-journal",
+  "title": "SHEL5K: An extended dataset and benchmarking for safety helmet detection",
+  "container-title": "Sensors",
+  "author": [
+   {
+    "family": "Otgonbold",
+    "given": "Munkh-Erdene"
+   },
+   {
+    "family": "Gochoo",
+    "given": "Munkhjargal"
+   },
+   {
+    "family": "Alnajjar",
+    "given": "Fady"
+   },
+   {
+    "family": "Ali",
+    "given": "Luqman"
+   },
+   {
+    "family": "Tan",
+    "given": "Tan-Hsu"
+   },
+   {
+    "family": "Hsieh",
+    "given": "Jun-Wei"
+   },
+   {
+    "family": "Chen",
+    "given": "Ping-Yang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "DOI": "10.3390/s22062315",
+  "volume": "22",
+  "issue": "6",
+  "number": "2315",
+  "note": "number: 2315"
+ },
+ {
+  "id": "r12",
+  "type": "article-journal",
+  "title": "SH17: A dataset for human safety and personal protective equipment detection in manufacturing industry",
+  "container-title": "Journal of Safety Science and Resilience",
+  "author": [
+   {
+    "family": "Ahmad",
+    "given": "Hafiz Mughees"
+   },
+   {
+    "family": "Rahimi",
+    "given": "Afshin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.jnlssr.2024.09.002",
+  "volume": "6",
+  "issue": "2",
+  "page": "175-185"
+ },
+ {
+  "id": "r13",
+  "type": "article-journal",
+  "title": "CSOD-24: Construction site object detection dataset for safety monitoring at construction site using deep learning",
+  "container-title": "Journal of Innovative Image Processing",
+  "author": [
+   {
+    "family": "Shrigandhi",
+    "given": "Meenakshi N."
+   },
+   {
+    "family": "Gengaje",
+    "given": "Sachin R."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.36548/jiip.2025.1.009",
+  "volume": "7",
+  "issue": "1",
+  "page": "182-206"
+ },
+ {
+  "id": "r14",
+  "type": "article-journal",
+  "title": "SDCB-YOLO: A high-precision model for detecting safety helmets and reflective clothing in complex environments",
+  "container-title": "Applied Sciences",
+  "author": [
+   {
+    "family": "Yang",
+    "given": "Xiang"
+   },
+   {
+    "family": "Wang",
+    "given": "Jizhen"
+   },
+   {
+    "family": "Dong",
+    "given": "Minggang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.3390/app14167267",
+  "volume": "14",
+  "issue": "16",
+  "number": "7267",
+  "note": "number: 7267"
+ },
+ {
+  "id": "r15",
+  "type": "article-journal",
+  "title": "DST-DETR: Image dehazing RT-DETR for safety helmet detection in foggy weather",
+  "container-title": "Sensors",
+  "author": [
+   {
+    "family": "Liu",
+    "given": "Ziyuan"
+   },
+   {
+    "family": "Sun",
+    "given": "Chunxia"
+   },
+   {
+    "family": "Wang",
+    "given": "Xiaopeng"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.3390/s24144628",
+  "volume": "24",
+  "issue": "14",
+  "number": "4628",
+  "note": "number: 4628"
+ },
+ {
+  "id": "r16",
+  "type": "article-journal",
+  "title": "ESPCN-YOLO: A high-accuracy framework for personal protective equipment detection under low-light and small object conditions",
+  "container-title": "Buildings",
+  "author": [
+   {
+    "family": "Malaikrisanachalee",
+    "given": "Suphawut"
+   },
+   {
+    "family": "Wongwai",
+    "given": "Narongrit"
+   },
+   {
+    "family": "Kowcharoen",
+    "given": "Ekasith"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3390/buildings15101609",
+  "volume": "15",
+  "issue": "10",
+  "number": "1609",
+  "note": "number: 1609"
+ },
+ {
+  "id": "r17",
+  "type": "article-journal",
+  "title": "Enhanced YOLOv8n-based three-module lightweight helmet detection system",
+  "container-title": "Sensors",
+  "author": [
+   {
+    "family": "Zuo",
+    "given": "Xinyu"
+   },
+   {
+    "family": "Dai",
+    "given": "Yiqing"
+   },
+   {
+    "family": "Yu",
+    "given": "Chao"
+   },
+   {
+    "family": "Gang",
+    "given": "Wang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3390/s25247664",
+  "volume": "25",
+  "issue": "24",
+  "number": "7664",
+  "note": "number: 7664"
+ },
+ {
+  "id": "r18",
+  "type": "article-journal",
+  "title": "A deep learning-based algorithm for the detection of personal protective equipment",
+  "container-title": "PLOS ONE",
+  "author": [
+   {
+    "family": "Tong",
+    "given": "Bo"
+   },
+   {
+    "family": "Li",
+    "given": "Guan"
+   },
+   {
+    "family": "Bu",
+    "given": "Xiangli"
+   },
+   {
+    "family": "Wang",
+    "given": "Yang"
+   },
+   {
+    "family": "Yu",
+    "given": "Xingchen"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.1371/journal.pone.0322115",
+  "volume": "20",
+  "issue": "5",
+  "number": "e0322115",
+  "note": "number: e0322115"
+ },
+ {
+  "id": "r19",
+  "type": "article-journal",
+  "title": "Automated non-PPE detection on construction sites using YOLOv10 and transformer architectures for surveillance and body worn cameras with benchmark datasets",
+  "container-title": "Scientific Reports",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Seunghyeon"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41598-025-12468-8",
+  "volume": "15",
+  "issue": "1",
+  "number": "27043",
+  "note": "number: 27043"
+ },
+ {
+  "id": "r20",
+  "type": "article-journal",
+  "title": "YOLOv10-based multi-scale variant object detection for multi-category PPE non-compliance monitoring on construction sites",
+  "container-title": "Scientific Reports",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Seunghyeon"
+   },
+   {
+    "family": "Kim",
+    "given": "Hyuna"
+   },
+   {
+    "family": "Yeo",
+    "given": "Jiyoung"
+   },
+   {
+    "family": "Kim",
+    "given": "Juhyung"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41598-026-53052-y",
+  "volume": "16",
+  "issue": "1",
+  "number": "24591",
+  "note": "number: 24591"
+ },
+ {
+  "id": "r21",
+  "type": "article-journal",
+  "title": "Comparative evaluation of YOLOv11n neck-level modifications for precast component and PPE object detection in construction environments",
+  "container-title": "Buildings",
+  "author": [
+   {
+    "family": "Saeheaw",
+    "given": "Teerapun"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3390/buildings16091728",
+  "volume": "16",
+  "issue": "9",
+  "number": "1728",
+  "note": "number: 1728"
+ },
+ {
+  "id": "r22",
+  "type": "article-journal",
+  "title": "PPE-EYE: A deep learning approach to personal protective equipment compliance detection",
+  "container-title": "Computers",
+  "author": [
+   {
+    "family": "Rahman",
+    "given": "Atta"
+   },
+   {
+    "family": "Ahmed",
+    "given": "Mohammed Salih"
+   },
+   {
+    "family": "AlBugami",
+    "given": "Khaled Naif"
+   },
+   {
+    "family": "Alabbad",
+    "given": "Abdullah Yousef"
+   },
+   {
+    "family": "AlFantoukh",
+    "given": "Abdullah Abdulaziz"
+   },
+   {
+    "family": "Alshaikhahmed",
+    "given": "Yousef Hassan"
+   },
+   {
+    "family": "Alzahrani",
+    "given": "Ziyad Saleh"
+   },
+   {
+    "family": "Khan",
+    "given": "Mohammad Aftab Alam"
+   },
+   {
+    "family": "Youldash",
+    "given": "Mustafa"
+   },
+   {
+    "family": "Alshahrani",
+    "given": "Saeed Matar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.3390/computers15010045",
+  "volume": "15",
+  "issue": "1",
+  "number": "45",
+  "note": "number: 45"
+ },
+ {
+  "id": "r23",
+  "type": "article-journal",
+  "title": "Personal protective equipment detection for construction workers: A novel dataset and enhanced YOLOv5 approach",
+  "container-title": "IEEE Access",
+  "author": [
+   {
+    "family": "Liu",
+    "given": "Yipeng"
+   },
+   {
+    "family": "Wang",
+    "given": "Junwu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.1109/access.2024.3382817",
+  "volume": "12",
+  "page": "47338-47358"
+ },
+ {
+  "id": "r24",
+  "type": "webpage",
+  "title": "Ultralytics YOLO26",
+  "author": [
+   {
+    "literal": "Ultralytics"
+   }
+  ],
+  "container-title": "Ultralytics YOLO Docs",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     10,
+     9
+    ]
+   ]
+  },
+  "URL": "https://docs.ultralytics.com/models/yolo26/"
+ },
+ {
+  "id": "r25",
+  "type": "article-journal",
+  "title": "DAF-YOLO: Detection of unsafe behaviors on construction sites",
+  "container-title": "Sensors",
+  "author": [
+   {
+    "family": "Xu",
+    "given": "Qi"
+   },
+   {
+    "family": "Cheng",
+    "given": "Xiang"
+   },
+   {
+    "family": "Zhou",
+    "given": "Xiaoxiong"
+   },
+   {
+    "family": "Jia",
+    "given": "Xuejun"
+   },
+   {
+    "family": "Wang",
+    "given": "Xiaoxiao"
+   },
+   {
+    "family": "Shi",
+    "given": "Zhihan"
+   },
+   {
+    "family": "Huang",
+    "given": "Shanshan"
+   },
+   {
+    "family": "Zhang",
+    "given": "Guangming"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3390/s25237216",
+  "volume": "25",
+  "issue": "23",
+  "number": "7216",
+  "note": "number: 7216"
+ },
+ {
+  "id": "r26",
+  "type": "article-journal",
+  "title": "Utilizing YOLOv11 for real-time construction PPE compliance detection",
+  "container-title": "Engineering, Technology & Applied Science Research",
+  "author": [
+   {
+    "family": "Razan",
+    "given": "Ghatfan Emery"
+   },
+   {
+    "family": "Kurnianingtyas",
+    "given": "Diva"
+   },
+   {
+    "family": "Shodiq",
+    "given": "Mirza Hilmi"
+   },
+   {
+    "family": "Sitompul",
+    "given": "Simon Fernandes Martua Raja Pandopotan"
+   },
+   {
+    "family": "Lopulalan",
+    "given": "Azarya Stefanus"
+   },
+   {
+    "family": "Arai",
+    "given": "Kohei"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "DOI": "10.48084/etasr.15801",
+  "volume": "16",
+  "issue": "2",
+  "page": "33866-33873"
+ },
+ {
+  "id": "r27",
+  "type": "dataset",
+  "title": "Personal Protective Equipment - Combined Model",
+  "author": [
+   {
+    "literal": "Roboflow Universe Projects"
+   }
+  ],
+  "version": "8",
+  "publisher": "Roboflow Universe",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "URL": "https://universe.roboflow.com/roboflow-universe-projects/personal-protective-equipment-combined-model/dataset/8"
+ },
+ {
+  "id": "r28",
+  "type": "dataset",
+  "title": "Construction-PPE: Personal protective equipment detection dataset",
+  "author": [
+   {
+    "family": "Dalvi",
+    "given": "Mrunmayee"
+   },
+   {
+    "family": "Singh",
+    "given": "Niyati"
+   },
+   {
+    "family": "Bhingarde",
+    "given": "Sahil"
+   },
+   {
+    "family": "Chalke",
+    "given": "Ketaki"
+   }
+  ],
+  "version": "1.0.0",
+  "publisher": "Ultralytics",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "URL": "https://web.archive.org/web/20260727195003/https://docs.ultralytics.com/datasets/detect/construction-ppe/"
+ },
+ {
+  "id": "r29",
+  "type": "article-journal",
+  "title": "Deep learning for site safety: Real-time detection of personal protective equipment",
+  "container-title": "Automation in Construction",
+  "author": [
+   {
+    "family": "Nath",
+    "given": "Nipun D."
+   },
+   {
+    "family": "Behzadan",
+    "given": "Amir H."
+   },
+   {
+    "family": "Paal",
+    "given": "Stephanie G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.autcon.2020.103085",
+  "volume": "112",
+  "number": "103085",
+  "note": "number: 103085"
+ },
+ {
+  "id": "r30",
+  "type": "article-journal",
+  "title": "Effectiveness of image augmentation techniques on non-protective personal equipment detection using YOLOv8",
+  "container-title": "Applied Sciences",
+  "author": [
+   {
+    "family": "Park",
+    "given": "Sungman"
+   },
+   {
+    "family": "Kim",
+    "given": "Jaejun"
+   },
+   {
+    "family": "Wang",
+    "given": "Seunghyeon"
+   },
+   {
+    "family": "Kim",
+    "given": "Juhyung"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "DOI": "10.3390/app15052631",
+  "volume": "15",
+  "issue": "5",
+  "number": "2631",
+  "note": "number: 2631"
+ },
+ {
+  "id": "r31",
+  "type": "webpage",
+  "title": "Ultralytics YOLOv8",
+  "author": [
+   {
+    "literal": "Ultralytics"
+   }
+  ],
+  "container-title": "Ultralytics YOLO Docs",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     2
+    ]
+   ]
+  },
+  "URL": "https://docs.ultralytics.com/models/yolov8/"
+ },
+ {
+  "id": "r32",
+  "type": "webpage",
+  "title": "Ultralytics YOLO11",
+  "author": [
+   {
+    "literal": "Ultralytics"
+   }
+  ],
+  "container-title": "Ultralytics YOLO Docs",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     2
+    ]
+   ]
+  },
+  "URL": "https://docs.ultralytics.com/models/yolo11/"
+ }
+]

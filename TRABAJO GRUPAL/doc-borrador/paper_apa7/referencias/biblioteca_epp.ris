@@ -1,0 +1,466 @@
+TY  - JOUR
+TI  - Deep learning-based automatic safety helmet detection system for construction safety
+AU  - Hayat, Ahatsham
+AU  - Morgado-Dias, Fernando
+T2  - Applied Sciences
+DA  - 2022///
+PY  - 2022
+DO  - 10.3390/app12168268
+VL  - 12
+IS  - 16
+ER  - 
+
+TY  - JOUR
+TI  - Deep learning-based workers safety helmet wearing detection on construction sites using multi-scale features
+AU  - Han, Kun
+AU  - Zeng, Xiangdong
+T2  - IEEE Access
+DA  - 2022///
+PY  - 2022
+DO  - 10.1109/access.2021.3138407
+VL  - 10
+SP  - 718
+EP  - 729
+ER  - 
+
+TY  - JOUR
+TI  - Personal protective equipment detection: A deep-learning-based sustainable approach
+AU  - Ahmed, Mohammed Imran Basheer
+AU  - Saraireh, Linah
+AU  - Rahman, Atta
+AU  - Al-Qarawi, Seba
+AU  - Mhran, Afnan
+AU  - Al-Jalaoud, Joud
+AU  - Al-Mudaifer, Danah
+AU  - Al-Haidar, Fayrouz
+AU  - AlKhulaifi, Dania
+AU  - Youldash, Mustafa
+AU  - Gollapalli, Mohammed
+T2  - Sustainability
+DA  - 2023///
+PY  - 2023
+DO  - 10.3390/su151813990
+VL  - 15
+IS  - 18
+ER  - 
+
+TY  - JOUR
+TI  - Real-time personal protective equipment non-compliance recognition on AI edge cameras
+AU  - Sanjeewani, Pubudu
+AU  - Neuber, Glenn
+AU  - Fitzgerald, John
+AU  - Chandrasena, Nadeesha
+AU  - Potums, Stijn
+AU  - Alavi, Azadeh
+AU  - Lane, Christopher
+T2  - Electronics
+DA  - 2024///
+PY  - 2024
+DO  - 10.3390/electronics13152990
+VL  - 13
+IS  - 15
+ER  - 
+
+TY  - JOUR
+TI  - SC-YOLO: A real-time CSP-based YOLOv11n variant optimized with Sophia for accurate PPE detection on construction sites
+AU  - Saeheaw, Teerapun
+T2  - Buildings
+DA  - 2025///
+PY  - 2025
+DO  - 10.3390/buildings15162854
+VL  - 15
+IS  - 16
+ER  - 
+
+TY  - JOUR
+TI  - Detecting safety helmet wearing on construction sites with bounding-box regression and deep transfer learning
+AU  - Shen, Jie
+AU  - Xiong, Xin
+AU  - Li, Ying
+AU  - He, Wei
+AU  - Li, Peng
+AU  - Zheng, Xiaoyu
+T2  - Computer-Aided Civil and Infrastructure Engineering
+DA  - 2021///
+PY  - 2021
+DO  - 10.1111/mice.12579
+VL  - 36
+IS  - 2
+SP  - 180
+EP  - 196
+ER  - 
+
+TY  - JOUR
+TI  - The PRISMA 2020 statement: An updated guideline for reporting systematic reviews
+AU  - Page, Matthew J
+AU  - McKenzie, Joanne E
+AU  - Bossuyt, Patrick M
+AU  - Boutron, Isabelle
+AU  - Hoffmann, Tammy C
+AU  - Mulrow, Cynthia D
+AU  - Shamseer, Larissa
+AU  - Tetzlaff, Jennifer M
+AU  - Akl, Elie A
+AU  - Brennan, Sue E
+AU  - Chou, Roger
+AU  - Glanville, Julie
+AU  - Grimshaw, Jeremy M
+AU  - Hróbjartsson, Asbjørn
+AU  - Lalu, Manoj M
+AU  - Li, Tianjing
+AU  - Loder, Elizabeth W
+AU  - Mayo-Wilson, Evan
+AU  - McDonald, Steve
+AU  - McGuinness, Luke A
+AU  - Stewart, Lesley A
+AU  - Thomas, James
+AU  - Tricco, Andrea C
+AU  - Welch, Vivian A
+AU  - Whiting, Penny
+AU  - Moher, David
+T2  - BMJ
+DA  - 2021///
+PY  - 2021
+DO  - 10.1136/bmj.n71
+VL  - 372
+ER  - 
+
+TY  - JOUR
+TI  - Fast personal protective equipment detection for real construction sites using deep learning approaches
+AU  - Wang, Zijian
+AU  - Wu, Yimin
+AU  - Yang, Lichao
+AU  - Thirunavukarasu, Arjun
+AU  - Evison, Colin
+AU  - Zhao, Yifan
+T2  - Sensors
+DA  - 2021///
+PY  - 2021
+DO  - 10.3390/s21103478
+VL  - 21
+IS  - 10
+ER  - 
+
+TY  - JOUR
+TI  - Real-time personal protective equipment compliance detection based on deep learning algorithm
+AU  - Lo, Jye-Hwang
+AU  - Lin, Lee-Kuo
+AU  - Hung, Chu-Chun
+T2  - Sustainability
+DA  - 2023///
+PY  - 2023
+DO  - 10.3390/su15010391
+VL  - 15
+IS  - 1
+ER  - 
+
+TY  - JOUR
+TI  - A detailed comparative analysis of You Only Look Once-based architectures for the detection of personal protective equipment on construction sites
+AU  - Elesawy, Abdelrahman
+AU  - Mohammed Abdelkader, Eslam
+AU  - Osman, Hesham
+T2  - Eng
+DA  - 2024///
+PY  - 2024
+DO  - 10.3390/eng5010019
+VL  - 5
+IS  - 1
+SP  - 347
+EP  - 366
+ER  - 
+
+TY  - JOUR
+TI  - SHEL5K: An extended dataset and benchmarking for safety helmet detection
+AU  - Otgonbold, Munkh-Erdene
+AU  - Gochoo, Munkhjargal
+AU  - Alnajjar, Fady
+AU  - Ali, Luqman
+AU  - Tan, Tan-Hsu
+AU  - Hsieh, Jun-Wei
+AU  - Chen, Ping-Yang
+T2  - Sensors
+DA  - 2022///
+PY  - 2022
+DO  - 10.3390/s22062315
+VL  - 22
+IS  - 6
+ER  - 
+
+TY  - JOUR
+TI  - SH17: A dataset for human safety and personal protective equipment detection in manufacturing industry
+AU  - Ahmad, Hafiz Mughees
+AU  - Rahimi, Afshin
+T2  - Journal of Safety Science and Resilience
+DA  - 2025///
+PY  - 2025
+DO  - 10.1016/j.jnlssr.2024.09.002
+VL  - 6
+IS  - 2
+SP  - 175
+EP  - 185
+ER  - 
+
+TY  - JOUR
+TI  - CSOD-24: Construction site object detection dataset for safety monitoring at construction site using deep learning
+AU  - Shrigandhi, Meenakshi N.
+AU  - Gengaje, Sachin R.
+T2  - Journal of Innovative Image Processing
+DA  - 2025///
+PY  - 2025
+DO  - 10.36548/jiip.2025.1.009
+VL  - 7
+IS  - 1
+SP  - 182
+EP  - 206
+ER  - 
+
+TY  - JOUR
+TI  - SDCB-YOLO: A high-precision model for detecting safety helmets and reflective clothing in complex environments
+AU  - Yang, Xiang
+AU  - Wang, Jizhen
+AU  - Dong, Minggang
+T2  - Applied Sciences
+DA  - 2024///
+PY  - 2024
+DO  - 10.3390/app14167267
+VL  - 14
+IS  - 16
+ER  - 
+
+TY  - JOUR
+TI  - DST-DETR: Image dehazing RT-DETR for safety helmet detection in foggy weather
+AU  - Liu, Ziyuan
+AU  - Sun, Chunxia
+AU  - Wang, Xiaopeng
+T2  - Sensors
+DA  - 2024///
+PY  - 2024
+DO  - 10.3390/s24144628
+VL  - 24
+IS  - 14
+ER  - 
+
+TY  - JOUR
+TI  - ESPCN-YOLO: A high-accuracy framework for personal protective equipment detection under low-light and small object conditions
+AU  - Malaikrisanachalee, Suphawut
+AU  - Wongwai, Narongrit
+AU  - Kowcharoen, Ekasith
+T2  - Buildings
+DA  - 2025///
+PY  - 2025
+DO  - 10.3390/buildings15101609
+VL  - 15
+IS  - 10
+ER  - 
+
+TY  - JOUR
+TI  - Enhanced YOLOv8n-based three-module lightweight helmet detection system
+AU  - Zuo, Xinyu
+AU  - Dai, Yiqing
+AU  - Yu, Chao
+AU  - Gang, Wang
+T2  - Sensors
+DA  - 2025///
+PY  - 2025
+DO  - 10.3390/s25247664
+VL  - 25
+IS  - 24
+ER  - 
+
+TY  - JOUR
+TI  - A deep learning-based algorithm for the detection of personal protective equipment
+AU  - Tong, Bo
+AU  - Li, Guan
+AU  - Bu, Xiangli
+AU  - Wang, Yang
+AU  - Yu, Xingchen
+T2  - PLOS ONE
+DA  - 2025///
+PY  - 2025
+DO  - 10.1371/journal.pone.0322115
+VL  - 20
+IS  - 5
+ER  - 
+
+TY  - JOUR
+TI  - Automated non-PPE detection on construction sites using YOLOv10 and transformer architectures for surveillance and body worn cameras with benchmark datasets
+AU  - Wang, Seunghyeon
+T2  - Scientific Reports
+DA  - 2025///
+PY  - 2025
+DO  - 10.1038/s41598-025-12468-8
+VL  - 15
+IS  - 1
+ER  - 
+
+TY  - JOUR
+TI  - YOLOv10-based multi-scale variant object detection for multi-category PPE non-compliance monitoring on construction sites
+AU  - Wang, Seunghyeon
+AU  - Kim, Hyuna
+AU  - Yeo, Jiyoung
+AU  - Kim, Juhyung
+T2  - Scientific Reports
+DA  - 2026///
+PY  - 2026
+DO  - 10.1038/s41598-026-53052-y
+VL  - 16
+IS  - 1
+ER  - 
+
+TY  - JOUR
+TI  - Comparative evaluation of YOLOv11n neck-level modifications for precast component and PPE object detection in construction environments
+AU  - Saeheaw, Teerapun
+T2  - Buildings
+DA  - 2026///
+PY  - 2026
+DO  - 10.3390/buildings16091728
+VL  - 16
+IS  - 9
+ER  - 
+
+TY  - JOUR
+TI  - PPE-EYE: A deep learning approach to personal protective equipment compliance detection
+AU  - Rahman, Atta
+AU  - Ahmed, Mohammed Salih
+AU  - AlBugami, Khaled Naif
+AU  - Alabbad, Abdullah Yousef
+AU  - AlFantoukh, Abdullah Abdulaziz
+AU  - Alshaikhahmed, Yousef Hassan
+AU  - Alzahrani, Ziyad Saleh
+AU  - Khan, Mohammad Aftab Alam
+AU  - Youldash, Mustafa
+AU  - Alshahrani, Saeed Matar
+T2  - Computers
+DA  - 2026///
+PY  - 2026
+DO  - 10.3390/computers15010045
+VL  - 15
+IS  - 1
+ER  - 
+
+TY  - JOUR
+TI  - Personal protective equipment detection for construction workers: A novel dataset and enhanced YOLOv5 approach
+AU  - Liu, Yipeng
+AU  - Wang, Junwu
+T2  - IEEE Access
+DA  - 2024///
+PY  - 2024
+DO  - 10.1109/access.2024.3382817
+VL  - 12
+SP  - 47338
+EP  - 47358
+ER  - 
+
+TY  - ELEC
+TI  - Ultralytics YOLO26
+AU  - Ultralytics
+T2  - Ultralytics YOLO Docs
+DA  - 2026///
+PY  - 2026
+UR  - https://docs.ultralytics.com/models/yolo26/
+Y2  - 2026/10/09/
+ER  - 
+
+TY  - JOUR
+TI  - DAF-YOLO: Detection of unsafe behaviors on construction sites
+AU  - Xu, Qi
+AU  - Cheng, Xiang
+AU  - Zhou, Xiaoxiong
+AU  - Jia, Xuejun
+AU  - Wang, Xiaoxiao
+AU  - Shi, Zhihan
+AU  - Huang, Shanshan
+AU  - Zhang, Guangming
+T2  - Sensors
+DA  - 2025///
+PY  - 2025
+DO  - 10.3390/s25237216
+VL  - 25
+IS  - 23
+ER  - 
+
+TY  - JOUR
+TI  - Utilizing YOLOv11 for real-time construction PPE compliance detection
+AU  - Razan, Ghatfan Emery
+AU  - Kurnianingtyas, Diva
+AU  - Shodiq, Mirza Hilmi
+AU  - Sitompul, Simon Fernandes Martua Raja Pandopotan
+AU  - Lopulalan, Azarya Stefanus
+AU  - Arai, Kohei
+T2  - Engineering, Technology & Applied Science Research
+DA  - 2026///
+PY  - 2026
+DO  - 10.48084/etasr.15801
+VL  - 16
+IS  - 2
+SP  - 33866
+EP  - 33873
+ER  - 
+
+TY  - DATA
+TI  - Personal Protective Equipment - Combined Model
+AU  - Roboflow Universe Projects
+DA  - 2025///
+PY  - 2025
+PB  - Roboflow Universe
+UR  - https://universe.roboflow.com/roboflow-universe-projects/personal-protective-equipment-combined-model/dataset/8
+ER  - 
+
+TY  - DATA
+TI  - Construction-PPE: Personal protective equipment detection dataset
+AU  - Dalvi, Mrunmayee
+AU  - Singh, Niyati
+AU  - Bhingarde, Sahil
+AU  - Chalke, Ketaki
+DA  - 2025///
+PY  - 2025
+PB  - Ultralytics
+UR  - https://web.archive.org/web/20260727195003/https://docs.ultralytics.com/datasets/detect/construction-ppe/
+ER  - 
+
+TY  - JOUR
+TI  - Deep learning for site safety: Real-time detection of personal protective equipment
+AU  - Nath, Nipun D.
+AU  - Behzadan, Amir H.
+AU  - Paal, Stephanie G.
+T2  - Automation in Construction
+DA  - 2020///
+PY  - 2020
+DO  - 10.1016/j.autcon.2020.103085
+VL  - 112
+ER  - 
+
+TY  - JOUR
+TI  - Effectiveness of image augmentation techniques on non-protective personal equipment detection using YOLOv8
+AU  - Park, Sungman
+AU  - Kim, Jaejun
+AU  - Wang, Seunghyeon
+AU  - Kim, Juhyung
+T2  - Applied Sciences
+DA  - 2025///
+PY  - 2025
+DO  - 10.3390/app15052631
+VL  - 15
+IS  - 5
+ER  - 
+
+TY  - ELEC
+TI  - Ultralytics YOLOv8
+AU  - Ultralytics
+T2  - Ultralytics YOLO Docs
+DA  - 2023///
+PY  - 2023
+UR  - https://docs.ultralytics.com/models/yolov8/
+Y2  - 2026/11/02/
+ER  - 
+
+TY  - ELEC
+TI  - Ultralytics YOLO11
+AU  - Ultralytics
+T2  - Ultralytics YOLO Docs
+DA  - 2024///
+PY  - 2024
+UR  - https://docs.ultralytics.com/models/yolo11/
+Y2  - 2026/11/02/
+ER  - 
+
