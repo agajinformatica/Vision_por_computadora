@@ -43,8 +43,8 @@ python3 01_preparar_dataset.py          # unifica a 2 clases: 0=casco, 1=chaleco
 
 `01_preparar_dataset.py` remapea las clases de cada fuente, descarta las
 imágenes sin casco ni chaleco y **conserva las particiones originales** de cada
-dataset: no reparticiona, para no mezclar imágenes que los autores separaron a
-propósito. Crea enlaces simbólicos en vez de copiar, así que
+dataset: no reparticiona. Esa decisión resultó insuficiente: ver la nota de
+fuga más abajo. Crea enlaces simbólicos en vez de copiar, así que
 `dataset_unificado/` ocupa 23 MB en disco aunque su contenido real sea 1,6 GB —
 `02_empaquetar_para_kaggle.sh` sigue los enlaces al comprimir.
 
@@ -56,7 +56,7 @@ Deja en `dataset_unificado/` tres archivos de trazabilidad:
 
 ## Lo que debe salir
 
-| Partición | Imágenes |
+| Partición original | Imágenes |
 |---|---|
 | train | 14 729 |
 | val | 4 044 |
@@ -65,6 +65,26 @@ Deja en `dataset_unificado/` tres archivos de trazabilidad:
 
 47 700 cascos y 9 850 chalecos — razón 4,84:1. Ese desbalance entre las dos
 clases importa al leer los resultados por clase.
+
+> **Las particiones originales tienen fuga y ya no se usan para evaluar.** Roboflow
+> reparte entre train, val y test copias aumentadas de una misma foto: con train
+> intacto, el 82,8 % del test (1 797 de 2 171) y el 74,2 % de val tienen una
+> copia exacta, una copia aumentada o una foto de la misma escena en un
+> subconjunto anterior (`particiones_limpias/INFORME.md`, `evaluacion_fuga/LEEME.md`).
+> El protocolo vigente usa la **partición por grupos** de
+> `04b_particion_por_grupos.py`: une en un grupo las copias (md5, dHash/RMS y
+> coseno ResNet50 ≥ 0,88 con volteo) y reparte grupos enteros 70/15/15,
+> equilibrando clase y fuente. Las listas están en `particiones_grupos/`
+> (`train.txt`, `val.txt`, `test.txt`, `grupos.csv`).
+>
+> | Partición por grupos | Imágenes | Cascos | Chalecos |
+> |---|---|---|---|
+> | train | 14 660 | 33 390 | 6 895 |
+> | val | 3 142 | 7 155 | 1 478 |
+> | test | 3 142 | 7 155 | 1 477 |
+>
+> Se verificó con un modelo independiente (DINOv2): ver
+> `evaluacion_fuga/verificacion_dinov2/LEEME.md`.
 
 Si tus cifras no coinciden, revisa que las tres carpetas tengan los nombres
 exactos de la tabla; el script salta en silencio las fuentes que no encuentra.
