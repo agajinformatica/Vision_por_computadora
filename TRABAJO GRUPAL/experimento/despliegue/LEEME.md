@@ -86,3 +86,22 @@ ports:
 ```
 
 y acceder por túnel SSH: `ssh -L 8090:localhost:8090 root@213.136.69.236`.
+
+## Actualizar la demo a los pesos finales (5 dic 2026)
+
+La demo del servidor todavía sirve los pesos del parcial (partición con fuga) con τ = 0,25. Los finales:
+
+- **Pesos:** `resultados_semillas/semilla_42/yolo26n_best.pt`, ya copiado a `pesos/best.pt`. Entre las cuatro
+  semillas se eligió por **validación** (mAP50-95 en val: 0,508; las otras, 0,506, 0,507 y 0,502), nunca por
+  test. Los pesos antiguos quedan en `pesos/best_parcial_con_fuga.pt` (no se suben).
+- **Umbral:** `UMBRAL: "0.13"` en `docker-compose.yml`, el τ que maximiza el F2 medio en validación para esos
+  pesos. La barra de la página permite moverlo en vivo.
+
+```bash
+# desde experimento/despliegue
+scp pesos/best.pt docker-compose.yml root@213.136.69.236:/opt/epp-yolo26/
+ssh root@213.136.69.236 "cd /opt/epp-yolo26 && mv best.pt pesos/best.pt && docker compose up -d"
+ssh root@213.136.69.236 "curl -s localhost:8090/salud"   # debe mostrar "umbral": 0.13
+```
+
+`docker compose up -d` (no `restart`) es necesario para que tome el nuevo `UMBRAL` del compose.

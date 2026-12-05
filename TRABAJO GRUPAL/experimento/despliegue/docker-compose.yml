@@ -9,7 +9,9 @@ services:
       - ./pesos:/app/pesos:ro
     environment:
       PESOS: /app/pesos/best.pt
-      UMBRAL: "0.25"
+      # τ que maximiza el F2 medio en VAL para los pesos de YOLO26n semilla 42
+      # (resultados_semillas/semilla_42/resultados_semilla_42.json, modelos.yolo26n.umbral.tau_f2).
+      UMBRAL: "0.13"
     restart: unless-stopped
     # El stack existente del servidor no se toca: red propia, aislada.
     networks:
