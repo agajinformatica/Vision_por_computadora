@@ -100,6 +100,19 @@ def main():
         "bootstrap_lejano": json.load(open(sen / "resumen_bootstrap.json", encoding="utf-8")),
     }
 
+    # Errores con τ (matriz de confusión) y variante sin NMS, desde el JSON de cada semilla
+    # (06 no los agrega). Fila «chaleco» de la matriz: columna «fondo» = no detectados.
+    js = {s: json.load(open(EXP / f"resultados_semillas/semilla_{s}/resultados_semilla_{s}.json", encoding="utf-8"))
+          for s in semillas}
+    y26 = {s: js[s]["modelos"]["yolo26n"] for s in semillas}
+    out["errores"] = {
+        "matriz_s42": y26[42]["matriz_confusion_test"] if 42 in y26 else None,
+        "chaleco_no_detectado": {s: y26[s]["matriz_confusion_test"]["conteos"][1][2] for s in semillas},
+        "chaleco_como_casco": {s: y26[s]["matriz_confusion_test"]["conteos"][1][0] for s in semillas},
+        "chalecos_test": sum(y26[semillas[0]]["matriz_confusion_test"]["conteos"][1]),
+        "sin_nms_mAP50-95": [y26[s]["test_variante_nms_false"]["mAP50-95"] for s in semillas],
+    }
+
     # Fuga (pesos del parcial, test original)
     fuga = {}
     for r in csv.DictReader(open(a.fuga, encoding="utf-8")):

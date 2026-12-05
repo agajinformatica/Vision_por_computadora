@@ -132,7 +132,7 @@ const ejes = {
 // D3 · Datos
 {
   const s = nueva("Tres fuentes públicas, 20 944 imágenes y dos clases desbalanceadas",
-    "0:40 · Unimos tres datasets públicos en dos clases, casco y chaleco: 20 944 imágenes, 47 700 cascos y 9 850 chalecos. Hay casi cinco cascos por cada chaleco, así que el chaleco es la clase difícil. Descartamos Pictor-v3 porque tenía 39 cascos por cada chaleco.");
+    "0:30 · Unimos tres datasets públicos en dos clases: 20 944 imágenes, 47 700 cascos y 9 850 chalecos. Hay casi cinco cascos por cada chaleco, así que el chaleco es la clase difícil.");
   const cab = { bold: true, color: P.noche, fill: { color: P.tealClaro } };
   const filas = [
     [{ text: "Fuente", options: cab }, { text: "Imágenes", options: { ...cab, align: "right" } }, { text: "Cascos", options: { ...cab, align: "right" } }, { text: "Chalecos", options: { ...cab, align: "right" } }, { text: "Razón", options: { ...cab, align: "right" } }],
@@ -231,7 +231,7 @@ const ejes = {
 // D6 · Protocolo
 {
   const s = nueva("Tres modelos nano, un solo protocolo y " + nSemTxt + " semillas",
-    "0:50 · Los tres parten de pesos COCO y se entrenan con el mismo diccionario de parámetros: 50 épocas, 640 píxeles y lote 32, en una T4 de Kaggle. Ultralytics eligió el optimizador MuSGD. YOLOv8n es la línea base. Repetimos todo con " + nSemTxt + " semillas para separar la diferencia real del azar del entrenamiento. La métrica principal es mAP50-95, y los intervalos salen de un bootstrap que remuestrea grupos de imágenes, no imágenes sueltas, porque las fotos de un mismo grupo no son independientes.");
+    "0:50 · Los tres parten de pesos COCO y se entrenan con el mismo diccionario de parámetros: 50 épocas, 640 píxeles y lote 32, en una T4 de Kaggle. Ultralytics eligió el optimizador MuSGD. YOLOv8n es la línea base. Repetimos todo con " + nSemTxt + " semillas para separar la diferencia real del azar del entrenamiento. La métrica principal es mAP50-95, y los intervalos salen de un bootstrap que remuestrea grupos de imágenes, no imágenes sueltas, porque las fotos de un mismo grupo no son independientes. Los tres modelos se evalúan con el mismo NMS; YOLO26n sin NMS queda algo por debajo.");
   const mods = [["Línea base", "YOLOv8n", "3 138 246 parámetros"], ["Intermedio", "YOLO11n", "2 605 126 parámetros"], ["Modelo evaluado", "YOLO26n", "2 534 372 parámetros, 19 % menos que la base"]];
   const cw = 2.45;
   mods.forEach(([k, n, d], i) => {
@@ -268,11 +268,13 @@ const ejes = {
   ].join("\n");
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x0, y: 1.65, w: w0, h: 3.05, rectRadius: 0.06, fill: { color: P.noche }, line: { color: P.noche } });
   txt(s, codigo, { x: x0 + 0.25, y: 1.85, w: w0 - 0.5, h: 2.7, fontFace: "Courier New", fontSize: 11, color: "E6EDF0" });
-  tarjeta(s, x0, 4.9, w0, 1.5, { fill: P.ambarClaro, line: "E7CFA1" });
+  const sinNms = CIF.errores["sin_nms_mAP50-95"].reduce((a, b) => a + b, 0) / nSem;
+  tarjeta(s, x0, 4.9, w0, 1.8, { fill: P.ambarClaro, line: "E7CFA1" });
   txt(s, [
     { text: "Métrica principal: mAP50-95", options: { bold: true, color: P.noche, breakLine: true } },
-    { text: "IC 95 % por bootstrap pareado que remuestrea grupos de imágenes (1 178 grupos en test).", options: {} },
-  ], { x: x0 + 0.25, y: 5.05, w: w0 - 0.5, h: 1.25, fontSize: 12 });
+    { text: "IC 95 % por bootstrap pareado que remuestrea grupos de imágenes (1 178 grupos en test).", options: { breakLine: true } },
+    { text: "Mismo posprocesado para los tres: NMS con IoU 0,7. YOLO26n sin NMS: " + f(sinNms) + ".", options: {} },
+  ], { x: x0 + 0.25, y: 5.02, w: w0 - 0.5, h: 1.6, fontSize: 12 });
 }
 
 // =====================================================================
@@ -326,8 +328,8 @@ const ejes = {
   const dV = t.yolo26n["AP50-95_chaleco"][0] - t.yolov8n["AP50-95_chaleco"][0];
   const dC = t.yolo26n["AP50-95_casco"][0] - t.yolov8n["AP50-95_casco"][0];
   const vPeq = CIF.modelos.map((m) => T[m].chaleco_small);
-  const s = nueva("La mejora va sobre todo al chaleco; el chaleco pequeño sigue siendo el punto débil",
-    "0:50 · Por clase, YOLO26n mejora el chaleco en " + f(dV) + " de AP50-95 frente a la base, y el casco solo en " + f(dC) + ". Es decir, mejora justo en la clase minoritaria. La distancia entre mAP50, de " + f(t.yolo26n.mAP50[0], 2) + ", y mAP50-95, de " + f(t.yolo26n["mAP50-95"][0], 2) + ", nos dice que el modelo encuentra el objeto pero ajusta peor la caja. Donde más falla es en el chaleco pequeño, con entre " + f(Math.min(...vPeq), 2) + " y " + f(Math.max(...vPeq), 2) + " de AP50-95 en los tres modelos.");
+  const s = nueva("La mejora va sobre todo al chaleco; los objetos pequeños siguen siendo el punto débil",
+    "0:50 · Por clase, YOLO26n mejora el chaleco en " + f(dV) + " de AP50-95 frente a la base, y el casco solo en " + f(dC) + ". Es decir, mejora justo en la clase minoritaria. La distancia entre mAP50, de " + f(t.yolo26n.mAP50[0], 2) + ", y mAP50-95, de " + f(t.yolo26n["mAP50-95"][0], 2) + ", nos dice que el modelo encuentra el objeto pero ajusta peor la caja. Donde más fallan los tres es en los objetos pequeños: el casco pequeño se queda en " + f(T.yolo26n.casco_small, 2) + " frente a " + f(T.yolo26n.casco_large, 2) + " del grande. El chaleco pequeño sale aún más bajo, pero en test solo hay 23 y la cifra varía mucho entre semillas.");
   const cats = ["Casco pequeño", "Casco mediano", "Casco grande", "Chaleco pequeño", "Chaleco mediano", "Chaleco grande"];
   const keys = ["casco_small", "casco_medium", "casco_large", "chaleco_small", "chaleco_medium", "chaleco_large"];
   tarjeta(s, M, 1.65, 8.1, 4.8);
@@ -340,7 +342,7 @@ const ejes = {
   const callouts = [
     [fs_(dV), "AP50-95 del chaleco, YOLO26n frente a YOLOv8n", P.teal, P.tarjeta],
     [fs_(dC), "AP50-95 del casco: la mejora es unas " + Math.round(dV / dC) + " veces menor", P.suave, P.tarjeta],
-    [f(Math.max(...vPeq), 2), "AP50-95 máximo en chaleco pequeño: es el punto débil de los tres modelos", P.ambarOsc, P.ambarClaro],
+    [f(T.yolo26n.casco_small, 2), "AP50-95 del casco pequeño con YOLO26n (" + f(T.yolo26n.casco_large, 2) + " el grande). Chaleco pequeño: solo 23 en test", P.ambarOsc, P.ambarClaro],
   ];
   callouts.forEach(([n, d, col, fill], i) => {
     const y = 1.65 + i * 1.65;
@@ -355,7 +357,7 @@ const ejes = {
 {
   const U = CIF.umbral.yolo26n;
   const s = nueva("Elegimos el umbral en validación, priorizando no dejar pasar a nadie sin EPP",
-    "1:00 · No usamos el 0,25 por defecto. En validación, nunca en test, buscamos el umbral que maximiza F2, que pesa la exhaustividad cuatro veces más que la precisión, porque en obra un chaleco no detectado cuesta más que una falsa alarma. Para YOLO26n el umbral es " + f(U.tau_f2, 2) + ". Con él, la exhaustividad del chaleco sube de " + f(U.R_v_025, 2) + " a " + f(U.R_v_tau, 2) + ", a cambio de bajar la precisión de " + f(U.P_v_025, 2) + " a " + f(U.P_v_tau, 2) + ". Para contar, comparamos con las anotaciones: el error medio es de " + f(U.MAE_c_tau, 2) + " cascos por foto, frente a " + f(U.MAE_c_lb, 2) + " si siempre se predice la mediana. Para contar conviene un umbral más alto, porque F2 añade falsos positivos: con el umbral que minimiza el error en validación baja a " + f(U.MAE_c_min, 2) + ".");
+    "0:50 · No usamos el 0,25 por defecto. En validación, nunca en test, buscamos el umbral que maximiza F2, que pesa la exhaustividad cuatro veces más que la precisión, porque en obra un chaleco no detectado cuesta más que una falsa alarma. Para YOLO26n el umbral es " + f(U.tau_f2, 2) + ". Con él, la exhaustividad del chaleco sube de " + f(U.R_v_025, 2) + " a " + f(U.R_v_tau, 2) + ", a cambio de bajar la precisión de " + f(U.P_v_025, 2) + " a " + f(U.P_v_tau, 2) + ". Para contar, comparamos con las anotaciones: el error medio es de " + f(U.MAE_c_tau, 2) + " cascos por foto, frente a " + f(U.MAE_c_lb, 2) + " si siempre se predice la mediana. En conteo, los tres modelos no se distinguen de forma estable entre semillas.");
   tarjeta(s, M, 1.65, 6.0, 4.8);
   txt(s, "YOLO26n · chaleco en test, según el umbral", { x: M + 0.3, y: 1.8, w: 5.4, h: 0.35, fontSize: 13, bold: true, color: P.noche });
   s.addChart(pres.charts.BAR, [
@@ -380,7 +382,42 @@ const ejes = {
     valAxisMinVal: 0, valAxisMaxVal: 1.8, valAxisMajorUnit: 0.3, valAxisLabelFormatCode: "0.0",
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", showLegend: true, legendPos: "b", ...ejes,
   });
-  txt(s, "Contar pide otro umbral que alertar: F2 añade falsos positivos que inflan el conteo.", { x: x0 + 0.3, y: 5.6, w: w0 - 0.6, h: 0.75, fontSize: 12, color: P.ambarOsc, bold: true });
+  txt(s, "En conteo los tres modelos no se distinguen de forma estable; contar pide un umbral más alto que alertar.", { x: x0 + 0.3, y: 5.6, w: w0 - 0.6, h: 0.75, fontSize: 12, color: P.ambarOsc, bold: true });
+}
+
+// =====================================================================
+// D9b · Errores con τ: matriz y ejemplos del test nuevo
+{
+  const E = CIF.errores, mz = E.matriz_s42;
+  const nd = Object.values(E.chaleco_no_detectado);
+  const ndMed = nd.reduce((a, b) => a + b, 0) / nd.length;
+  const pct = Math.round((100 * ndMed) / E.chalecos_test);
+  const tauTxt = f(mz.tau, 2);
+  const s = nueva("Con τ sobran falsas alarmas, y aún se escapan unos " + Math.round(ndMed) + " de " + E.chalecos_test.toString().replace(/\B(?=(\d{3})+(?!\d))/g, nb) + " chalecos",
+    "0:40 · Así se ven los errores con el umbral elegido. En la matriz de YOLO26n, semilla 42, casco y chaleco casi no se confunden. Los errores son de dos tipos: falsas alarmas, que son muchas porque F2 prioriza no perder objetos, y objetos sin detectar: unos " + Math.round(ndMed) + " de " + E.chalecos_test + " chalecos de media, el " + pct + " %. A la derecha, dos fotos del test nuevo: un acierto y un fallo típico, un chaleco cortado por el borde de la imagen.");
+  const x0 = M, w0 = 5.55;
+  tarjeta(s, x0, 1.65, w0, 4.8);
+  txt(s, "YOLO26n · semilla 42 · τ = " + tauTxt + " · test (filas: real)", { x: x0 + 0.3, y: 1.8, w: w0 - 0.6, h: 0.35, fontSize: 13, bold: true, color: P.noche });
+  const et = ["casco", "chaleco", "fondo"];
+  const cab = { bold: true, color: P.noche, fill: { color: P.tealClaro }, align: "center" };
+  const filas = [[{ text: "Real \\ Predicho", options: { ...cab, align: "left", fontSize: 11 } }, ...et.map((e) => ({ text: e, options: cab }))]];
+  mz.conteos.forEach((fila, i) => {
+    const tot = fila.reduce((a, b) => a + b, 0);
+    filas.push([{ text: et[i], options: { ...cab, align: "left" } }, ...fila.map((v, j) => {
+      if (i === 2 && j === 2) return { text: "—", options: { align: "center", color: P.gris, fill: { color: P.tarjeta } } };
+      const p = v / tot, diag = i === j, fn = i === 1 && j === 2;
+      const fill = diag ? P.teal : fn ? P.ambar : p > 0.15 ? P.ambarClaro : P.tarjeta;
+      return { text: v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, nb) + "  (" + f(p, 2) + ")", options: { align: "center", bold: diag || fn, color: diag || fn ? "FFFFFF" : P.texto, fill: { color: fill } } };
+    })]);
+  });
+  s.addTable(filas, { x: x0 + 0.3, y: 2.3, w: w0 - 0.6, colW: [1.35, 1.2, 1.2, 1.2], fontFace: "Calibri", fontSize: 13, border: { type: "solid", pt: 0.75, color: P.borde }, rowH: 0.55, margin: [0, 0.06, 0, 0.06], valign: "middle" });
+  txt(s, String(Math.round(ndMed)), { x: x0 + 0.3, y: 4.65, w: 1.5, h: 0.75, fontFace: "Cambria", fontSize: 40, color: P.ambarOsc });
+  txt(s, "chalecos sin detectar de " + String(E.chalecos_test).replace(/\B(?=(\d{3})+(?!\d))/g, nb) + " (" + pct + " %), media de " + nSemTxt + " semillas; entre " + Math.min(...nd) + " y " + Math.max(...nd) + ".", { x: x0 + 1.85, y: 4.72, w: w0 - 2.15, h: 0.7, fontSize: 12 });
+  txt(s, "La fila «fondo» son falsas alarmas: superan a las omisiones, el precio de priorizar la exhaustividad.", { x: x0 + 0.3, y: 5.55, w: w0 - 0.6, h: 0.75, fontSize: 12, color: P.teal, bold: true });
+
+  const xi = x0 + w0 + 0.3, wi = W - M - xi, hi = wi * 1417 / 1978;
+  s.addImage({ path: IMG("ejemplos_test_s42.png"), x: xi, y: 1.65, w: wi, h: hi, altText: "Acierto y fallo de YOLO26n en dos imágenes del test nuevo" });
+  txt(s, "Dos imágenes del test por grupos (CHV). Arriba, acierto; abajo, chaleco cortado por el borde que el modelo no detecta.", { x: xi, y: 1.65 + hi + 0.08, w: wi, h: 0.5, fontSize: 11, color: P.suave });
 }
 
 // =====================================================================
@@ -447,7 +484,7 @@ const ejes = {
     { text: "Añadir clases de ausencia de EPP (sin casco, sin chaleco).", options: { bullet: true, breakLine: true } },
     { text: "Contar en video con seguimiento (ByteTrack o BoT-SORT).", options: { bullet: true } },
   ], { x: M + colw + 0.6, y: 4.35, w: colw, h: 1.5, fontSize: 14, color: "FFFFFF", paraSpaceAfter: 6 });
-  txt(s, "Demo: http://213.136.69.236:8090/", { x: M, y: 6.2, w: 6, h: 0.35, fontSize: 13, color: "D5E0E4" });
+  txt(s, "Demo en vivo (YOLO26n final, τ = " + f(CIF.errores.matriz_s42.tau, 2) + "): http://213.136.69.236:8090/", { x: M, y: 6.2, w: 9, h: 0.35, fontSize: 13, color: "D5E0E4" });
 }
 
 pres.writeFile({ fileName: SALIDA }).then((n) => console.log("escrito", n));
