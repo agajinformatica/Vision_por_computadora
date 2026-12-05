@@ -5,9 +5,9 @@
 > responder (3,6). Las preguntas pesan más que la exposición: aquí hay un guion de 9 min y, al final, las
 > respuestas preparadas.
 >
-> **Cifras.** Las marcadas con ⟨2s⟩ salen de las semillas 42 y 7 (informe provisional). Se sustituyen por las
-> de las cuatro semillas (42, 7, 123, 2026) en cuanto terminen. Con dos semillas la desviación entre semillas
-> fue de ≈0,001, así que no se esperan cambios de orden.
+> **Cifras.** Definitivas, de las cuatro semillas (42, 7, 123, 2026), tomadas de
+> `experimento/resultados_semillas/agregado/INFORME_AGREGADO.md` y `sensibilidad/INFORME_SENSIBILIDAD.md`.
+> La presentación `Presentacion_Final_EPP_YOLO26.pptx` usa las mismas cifras y las lleva en sus notas.
 
 ---
 
@@ -15,13 +15,13 @@
 
 | # | Tarea | Quién | Para cuándo | Estado |
 |---|---|---|---|---|
-| 1 | Terminar las semillas 123 y 2026 en Kaggle, validarlas y correr `06` y `08` con las 4 semillas | Claude | 5 dic | en curso |
-| 2 | Pasar las cifras finales a `CORRECCIONES_PAPER.md` (marcadores `{{…}}`) y a este guion | Claude | 5 dic | pendiente de 1 |
+| 1 | Terminar las semillas 123 y 2026 en Kaggle, validarlas y correr `06` y `08` con las 4 semillas | Claude | 5 dic | **hecho** |
+| 2 | Pasar las cifras finales a `CORRECCIONES_PAPER.md` (marcadores `{{…}}`) y a este guion | Claude | 5 dic | guion **hecho**; correcciones en curso |
 | 3 | Corregir el paper `.docx` a mano con `CORRECCIONES_PAPER.md` (§3 a §6): Resumen, Tabla 1, §2.2, §2.4, §2.5, Resultados, Tablas 2 y 3, Figura 2, Discusión, Limitaciones y Conclusión | equipo | 8 dic | pendiente |
 | 4 | Vigilar la extensión: el paper ya tiene 8 páginas y la guía pide 6–8. Al añadir la fuga hay que recortar en otro sitio (por ejemplo, condensar la revisión PRISMA) | equipo | 8 dic | pendiente |
-| 5 | Nueva presentación de 11 diapositivas, siguiendo la §2 de este guion (copia aparte, sin tocar la del parcial) | equipo / Claude | 9 dic | pendiente |
+| 5 | Nueva presentación de 11 diapositivas (`Presentacion_Final_EPP_YOLO26.pptx`, sin tocar la del parcial) | Claude | 9 dic | **hecho**; el equipo la revisa |
 | 6 | Demo: cambiar los pesos por los de la partición nueva y el umbral por τ elegido en validación; redesplegar en el VPS | quien administra el VPS | 9 dic | pendiente |
-| 7 | Actualizar los documentos del repositorio que aún dicen AdamW o 2 171 imágenes (`RESULTADOS.md`, `DATASET.md`, `REFERENCIA_PARRAFOS.md`, `CHECKLIST_PAPER.md`) | Claude | 9 dic | pendiente |
+| 7 | Actualizar los documentos del repositorio que aún dicen AdamW o 2 171 imágenes (`RESULTADOS.md`, `DATASET.md`, `REFERENCIA_PARRAFOS.md`, `CHECKLIST_PAPER.md`) | Claude | 9 dic | `DATASET.md` hecho; el resto, pendiente |
 | 8 | Unir la rama `reentrenamiento-semillas` a `main` y subirla a GitHub (la rúbrica evalúa reproducibilidad y código: 3 puntos) | equipo decide | 10 dic | pendiente |
 | 9 | Dos ensayos cronometrados con todo el equipo; el segundo, con preguntas del §3 hechas por otro integrante | equipo | 10–11 dic | pendiente |
 
@@ -129,57 +129,59 @@ En pantalla: el bloque de código `PROTOCOLO = dict(...)` con `seed ∈ {42, 7, 
 
 ### D7 · Resultado principal · 1:10
 
-**Título:** *YOLO26n gana en las cuatro semillas, por +0,017 de mAP50-95 frente a la línea base* ⟨2s⟩
+**Título:** *YOLO26n gana en todas las semillas: +0,019 de mAP50-95 frente a la línea base*
 
 En pantalla: una tabla de 3 filas (media ± sd) y, a la derecha, `fig4_bootstrap_diferencias.png` o una
 versión simplificada.
 
 | Modelo | mAP50-95 | mAP50 | AP50-95 chaleco |
 |---|---|---|---|
-| YOLOv8n (base) | 0,487 ± 0,000 | 0,812 ± 0,001 | 0,459 ± 0,000 |
-| YOLO11n | 0,494 ± 0,001 | 0,817 ± 0,000 | 0,470 ± 0,001 |
-| YOLO26n | **0,504 ± 0,001** | **0,829 ± 0,004** | **0,485 ± 0,001** |
+| YOLOv8n (base) | 0,486 ± 0,001 | 0,810 ± 0,002 | 0,459 ± 0,001 |
+| YOLO11n | 0,493 ± 0,002 | 0,815 ± 0,004 | 0,466 ± 0,005 |
+| YOLO26n | **0,505 ± 0,002** | **0,830 ± 0,003** | **0,488 ± 0,004** |
 
-> «YOLO26n queda primero en todas las semillas. Frente a la línea base gana 0,017 de mAP50-95, con un
-> intervalo del 95 % de 0,011 a 0,023. Frente a YOLO11n gana 0,009, con un intervalo de 0,004 a 0,014.
-> Ninguno de los intervalos toca el cero. La variación entre semillas es de una milésima, mucho menor que las
-> diferencias. Es una mejora real pero modesta, de unas dos centésimas, y con un 19 % menos de parámetros que
+> «YOLO26n queda primero en las cuatro semillas. Frente a la línea base gana 0,019 de mAP50-95, con un
+> intervalo del 95 % de 0,014 a 0,024. Frente a YOLO11n gana 0,012, con un intervalo de 0,008 a 0,017.
+> Ninguno de los intervalos toca el cero. La desviación entre semillas no pasa de 0,002, de seis a diez veces
+> menor que las diferencias. Es una mejora real pero modesta, de unas dos centésimas, y con un 19 % menos de parámetros que
 > YOLOv8n.»
 
 ### D8 · Por clase y por tamaño · 0:50
 
-**Título:** *La mejora va sobre todo al chaleco; el chaleco pequeño sigue siendo el punto débil* ⟨2s⟩
+**Título:** *La mejora va sobre todo al chaleco; el chaleco pequeño sigue siendo el punto débil*
 
 En pantalla: barras de AP50-95 por clase y tamaño (pequeño / mediano / grande) para los tres modelos.
 
-> «Por clase, YOLO26n mejora el chaleco en 0,025 de AP50-95 frente a la base, y el casco solo en 0,008. Es
-> decir, mejora justo en la clase minoritaria. La distancia entre mAP50, de 0,83, y mAP50-95, de 0,50, nos dice
-> que el modelo encuentra el objeto pero ajusta peor la caja. Donde más falla es en el chaleco pequeño, con
-> apenas 0,11 de AP50-95 en los tres modelos.»
+> «Por clase, YOLO26n mejora el chaleco en 0,029 de AP50-95 frente a la base, y el casco solo en 0,009. Es
+> decir, mejora justo en la clase minoritaria; frente a YOLO11n la ventaja en chaleco es de 0,021, con un
+> intervalo de 0,013 a 0,029. La distancia entre mAP50, de 0,83, y mAP50-95, de 0,50, nos dice que el modelo
+> encuentra el objeto pero ajusta peor la caja. Donde más falla es en el chaleco pequeño, entre 0,08 y 0,13 de
+> AP50-95 según el modelo, con mucha variación entre semillas porque hay pocos ejemplos.»
 
 ### D9 · Umbral de operación y conteo · 1:00
 
-**Título:** *Elegimos el umbral en validación, priorizando no dejar pasar a nadie sin EPP* ⟨2s⟩
+**Título:** *Elegimos el umbral en validación, priorizando no dejar pasar a nadie sin EPP*
 
 En pantalla: `fig2_antes_despues_umbral.png` (recall y precisión del chaleco con 0,25 frente a τ) y, a un lado,
 el error de conteo frente a la línea base.
 
 > «No usamos el 0,25 por defecto. En validación, nunca en test, buscamos el umbral que maximiza F2, que pesa la
 > exhaustividad cuatro veces más que la precisión, porque en obra un chaleco no detectado cuesta más que una
-> falsa alarma. Para YOLO26n el umbral es 0,13. Con él, la exhaustividad del chaleco sube de 0,75 a 0,81, a
-> cambio de bajar la precisión de 0,67 a 0,59. Para contar, comparamos con las anotaciones: el error medio es
-> de 0,67 cascos por foto, frente a 1,56 si siempre se predice la mediana. Para contar conviene un umbral más
-> alto, porque F2 añade falsos positivos.»
+> falsa alarma. Para YOLO26n el umbral es 0,14, de media entre semillas. Con él, la exhaustividad del chaleco
+> sube de 0,76 a 0,82, a cambio de bajar la precisión de 0,67 a 0,58. Para contar, comparamos con las
+> anotaciones: el error medio es de 0,67 cascos por foto, frente a 1,56 si siempre se predice la mediana. Para
+> contar conviene un umbral más alto, porque F2 añade falsos positivos: con el umbral que minimiza el error en
+> validación baja a 0,46.»
 
 ### D10 · Robustez y limitaciones · 0:50
 
-**Título:** *El orden se mantiene en el test más alejado de train; estas son nuestras limitaciones* ⟨2s⟩
+**Título:** *El orden se mantiene en el test más alejado de train; estas son nuestras limitaciones*
 
 En pantalla: `sensibilidad_bandas.png` a la izquierda y la lista de limitaciones a la derecha.
 
 > «DINOv2 todavía muestra fotos distintas de una misma sesión entre train y test. Por eso repetimos la
-> evaluación solo con las 2 554 imágenes de test menos parecidas a train. Todos bajan una centésima, pero el
-> orden se mantiene: YOLO26n supera a YOLO11n por 0,008, con un intervalo de 0,003 a 0,013. Nuestras
+> evaluación solo con las 2 554 imágenes de test menos parecidas a train. Todos bajan casi una centésima, pero
+> el orden se mantiene: YOLO26n supera a YOLO11n por 0,012, con un intervalo de 0,007 a 0,017. Nuestras
 > limitaciones: solo evaluamos la escala nano y dos clases, no detectamos la ausencia de EPP, no evaluamos
 > video, y los grupos gigantes de Roboflow quedaron en train.»
 
@@ -206,15 +208,16 @@ Se responde primero con el número y después con el porqué. Las versiones larg
 
 **Las cuatro preguntas que anunció el docente (láminas del 2 dic):**
 
-1. **¿Qué umbral usan y por qué?** El τ que maximiza el F2 medio de las dos clases, elegido en validación: 0,13
-   para YOLO26n ⟨2s⟩. Usamos F2 porque un EPP no detectado cuesta más que una falsa alarma, y el promedio por
+1. **¿Qué umbral usan y por qué?** El τ que maximiza el F2 medio de las dos clases, elegido en validación: 0,14
+   para YOLO26n (media de las cuatro semillas; de 0,13 a 0,145). Usamos F2 porque un EPP no detectado cuesta más que una falsa alarma, y el promedio por
    clase hace que el chaleco pese igual que el casco. El NMS usa IoU 0,7, igual en los tres modelos.
 2. **¿mAP50 o mAP50-95? ¿Por clase y por tamaño?** La métrica principal es mAP50-95, y damos mAP50 para
    comparar con la literatura. Mostramos ambas por clase y por tamaño (D8). La distancia entre las dos indica
    que la caja se ajusta mal, sobre todo en el chaleco pequeño.
 3. **¿Contra qué cuentan?** Contra las anotaciones de test, foto por foto. Error medio de 0,67 cascos y 0,32
-   chalecos por foto, frente a 1,56 y 0,47 de la línea base de la mediana ⟨2s⟩. Reconocemos que no hicimos un
-   recuento manual independiente.
+   chalecos por foto con τ F2, frente a 1,56 y 0,47 de la línea base de la mediana; con el umbral que minimiza
+   el error en validación, 0,46 y 0,25. En conteo los tres modelos **no se distinguen**: el orden cambia entre
+   semillas. Reconocemos que no hicimos un recuento manual independiente.
 4. **¿En video siguen antes de contar?** No evaluamos video. Si lo hiciéramos, no sumaríamos cuadros: usaríamos
    ByteTrack o BoT-SORT y contaríamos identidades únicas. Queda como trabajo futuro, sin números.
 
@@ -228,8 +231,9 @@ Se responde primero con el número y después con el porqué. Las versiones larg
    similitud: por encima de 0,88 dominan las copias y por debajo, las fotos distintas.
 7. **¿Por qué los grupos gigantes van a train?** Un grupo de 6 697 imágenes no cabe en el 15 % de test o val
    sin romper las proporciones. Lo declaramos como limitación.
-8. **¿Cuatro semillas bastan?** La desviación entre semillas es de unas 0,001 y las diferencias son de 0,009 a
-   0,017, es decir, entre 9 y 17 veces mayores. Además, el orden es el mismo en todas las semillas.
+8. **¿Cuatro semillas bastan?** La desviación entre semillas no pasa de 0,002 en mAP50-95 y las diferencias
+   son de 0,012 y 0,019, entre seis y diez veces mayores. Además, YOLO26n queda primero en las cuatro
+   semillas, tanto en mAP50-95 como en AP50-95 del chaleco.
 9. **¿Por qué el intervalo se calcula por grupos?** Las 3 142 imágenes de test forman 1 178 grupos. Si se
    remuestrean imágenes sueltas, se trata como independiente lo que no lo es y el intervalo sale demasiado
    estrecho.
