@@ -5,17 +5,20 @@
 > la partición original y el optimizador real del entrenamiento. Ni el `.docx` ni el `.pptx` se han tocado: los
 > cambios los hace el equipo a mano.
 >
-> **Fecha:** 4 de diciembre de 2026 · rama `reentrenamiento-semillas`.
+> **Fecha:** 4 de diciembre de 2026 · rama `reentrenamiento-semillas` · **cifras de las cuatro semillas
+> rellenadas el 5 de diciembre de 2026**.
 >
-> **Convenciones.** `{{NOMBRE}}` marca un número que **todavía no existe** y saldrá de las corridas con cuatro
-> semillas. Junto a cada marcador se indica el archivo y la sección de donde sale. **No hay que inventar ni
-> redondear a mano**: se copia el valor del informe. Cuando todos los informes existan, se buscan `{{` en el
-> docx y no debe quedar ninguno. Los números que **ya existen** (fuga, partición, optimizador) se citan con su
-> archivo de origen.
+> **Convenciones.** Los marcadores entre dobles llaves que había en este archivo ya se sustituyeron por las
+> cifras de las corridas con cuatro semillas (42, 7, 123 y 2026). Junto a cada cifra se indica el archivo y la
+> sección de donde sale. Los valores se copian redondeados a tres decimales, como en los informes. Lo que
+> no está agregado en AGR (tiempos, variante sin NMS, matriz de confusión) es la **media de las cuatro
+> semillas** calculada a partir de JSON_S, y así se indica. Al pasar las cifras al docx, buscar dobles llaves de
+> apertura y comprobar que no queda ninguna (la §9 lista el único marcador que sigue abierto). Los números de la fuga,
+> la partición y el optimizador se citan con su archivo de origen.
 >
-> Rutas relativas a `TRABAJO GRUPAL/`. Las de `experimento/resultados_semillas/` aún no existen: las crean
-> `06_agregar_semillas.py` (→ `agregado/INFORME_AGREGADO.md`) y `08_sensibilidad_similitud.py`
-> (→ `sensibilidad/INFORME_SENSIBILIDAD.md`) cuando se descarguen las salidas de Kaggle.
+> Rutas relativas a `TRABAJO GRUPAL/`. Los informes de `experimento/resultados_semillas/` ya existen:
+> `06_agregar_semillas.py` generó `agregado/INFORME_AGREGADO.md` y `08_sensibilidad_similitud.py`,
+> `sensibilidad/INFORME_SENSIBILIDAD.md` (ambos del 5 de diciembre de 2026, con las cuatro semillas).
 
 ---
 
@@ -31,9 +34,9 @@
 | GRUPOS | `experimento/particiones_grupos/INFORME.md` + `informe.json` + `grupos.csv` | Nueva partición por grupos 70/15/15 |
 | DINO | `experimento/evaluacion_fuga/similitud_dinov2_test.csv` | Similitud máxima DINOv2 de cada imagen del test nuevo con train+val |
 | NB05 | `experimento/05_entrenamiento_semillas.ipynb` | Protocolo con semillas y evaluación ampliada |
-| AGR | `experimento/resultados_semillas/agregado/INFORME_AGREGADO.md` (pendiente) | Media ± sd, diferencias pareadas, bootstrap |
-| SENS | `experimento/resultados_semillas/sensibilidad/INFORME_SENSIBILIDAD.md` (pendiente) | Test «lejano» (DINOv2 < 0,75) y bandas |
-| JSON_S | `experimento/resultados_semillas/semilla_<S>/resultados_semilla_<S>.json` (pendiente) | Entorno, NMS, variante `nms=False`, τ por modelo |
+| AGR | `experimento/resultados_semillas/agregado/INFORME_AGREGADO.md` (disponible) | Media ± sd, diferencias pareadas, bootstrap |
+| SENS | `experimento/resultados_semillas/sensibilidad/INFORME_SENSIBILIDAD.md` (disponible) | Test «lejano» (DINOv2 < 0,75) y bandas |
+| JSON_S | `experimento/resultados_semillas/semilla_<S>/resultados_semilla_<S>.json` (disponible) | Entorno, NMS, variante `nms=False`, τ por modelo |
 
 ---
 
@@ -157,8 +160,9 @@ máximo **F2 macro**; además τ = 0,25, τ por clase (máximo F2 de cada clase)
 de conteo como referencias; matriz de confusión propia con «fondo» a τ; AP por tamaño COCO (pycocotools, áreas
 en píxeles originales); error de conteo por foto frente a las etiquetas y frente a la línea base «mediana de
 train»; desglose por fuente; peores casos. Agregación (`06`): media ± sd (n − 1) [mín–máx], diferencias
-pareadas por semilla y **bootstrap pareado por imagen** (B = 1 000, mismos índices para todas las semillas y
-modelos, IC 95 % por percentiles).
+pareadas por semilla y **bootstrap pareado por grupo de imágenes** (B = 1 000; se remuestrean los 1 178 grupos del test de
+`particiones_grupos/grupos.csv`, con los mismos índices para todas las semillas y modelos; IC 95 % por
+percentiles).
 
 ---
 
@@ -174,9 +178,9 @@ modelos, IC 95 % por percentiles).
 | 6 | Tabla 1, última columna | 12795/3800/1926 · 886/113/114 · 1048/131/131 · 14729/4044/2171 | 12 964/2 779/2 778 · 779/167/167 · 917/196/197 · **14 660/3 142/3 142** | Partición nueva | GRUPOS |
 | 7 | 2.3 Preprocesamiento | «la evaluación utiliza los pesos best.pt de cada modelo sobre la partición de prueba» | «… sobre la partición de prueba por grupos (§2.2), con cada semilla» | Partición nueva | NB05 |
 | 8 | 2.4 Modelos y protocolo | «semilla 42 y AdamW con una tasa de aprendizaje inicial de 0,001667 (elegida automáticamente por la librería)» | «`optimizer='auto'`, que con más de 10 000 iteraciones selecciona MuSGD con lr0 = 0,01; cuatro semillas (42, 7, 123, 2026)» | El optimizador real es MuSGD en los tres modelos | PESOS |
-| 9 | 2.4 | «Ultralytics 8.4.175, PyTorch 2.11.0, CUDA 12.8 y Python 3.13.15» | «Ultralytics 8.4.226 (versión fijada), PyTorch {{TORCH}}, CUDA {{CUDA}}, Python {{PYTHON}}» | Las corridas nuevas usan otra versión | NB05, JSON_S `entorno` |
-| 10 | 2.4 | «El entrenamiento tomó 120,4 … 121,9 … 132,9 minutos» | Tiempos medios por modelo `{{T_ENTR_*}}` | Otro train y otra versión | AGR (`tabla_por_modelo.csv`, `min_entrenamiento`) |
-| 11 | 2.4 | «Se configuró una detención temprana … que no llegó a activarse» | «Épocas entrenadas por semilla: {{EPOCAS_*}}» | Puede activarse con el train nuevo | AGR §1 |
+| 9 | 2.4 | «Ultralytics 8.4.175, PyTorch 2.11.0, CUDA 12.8 y Python 3.13.15» | «Ultralytics 8.4.226 (versión fijada), PyTorch 2.11.0, CUDA 13.0, Python 3.13.16» | Las corridas nuevas usan otra versión | NB05, JSON_S `entorno` (igual en las cuatro semillas; torch registrado como `2.11.0+cu130`) |
+| 10 | 2.4 | «El entrenamiento tomó 120,4 … 121,9 … 132,9 minutos» | Tiempos medios por semilla: 115,5 (YOLOv8n), 116,0 (YOLO11n) y 138,0 min (YOLO26n) | Otro train y otra versión | JSON_S `tiempos_s.entrenamiento`, media de cuatro semillas (AGR no agrega tiempos) |
+| 11 | 2.4 | «Se configuró una detención temprana … que no llegó a activarse» | Se mantiene: las doce corridas completaron 50 épocas; la detención temprana no se activó | Podía activarse con el train nuevo, pero no ocurrió | AGR §1 |
 | 12 | 2.4 | «Mantener el mismo corpus, aumentos, semilla e hiperparámetros permite comparar las arquitecturas» | La misma semilla no iguala el azar entre arquitecturas: por eso cuatro semillas y diferencias pareadas | Corrección de razonamiento | NB05 |
 | 13 | 2.5 Métricas | Solo mAP50-95, mAP50, P y R; «conjunto de prueba de 2171 imágenes no utilizadas para entrenar» | Párrafo §3.3: τ en val por F2 macro, punto 0,25, τ por clase, NMS IoU 0,7, AP por tamaño, conteo, fuente, bootstrap | Preguntas del docente; P y R de Ultralytics se toman en el F1 máximo **del propio test** | NB05 celdas 15 y 19 |
 | 14 | 2.5 (nuevo) | — | Declarar que YOLO26n se evalúa con one-to-many + NMS (IoU 0,7) como los otros dos; variante `nms=False` como información | Comparación con el mismo posprocesado | PESOS, NB05 |
@@ -230,7 +234,9 @@ modelos, IC 95 % por percentiles).
 > descriptor, DINOv2 ViT-S/14: la similitud máxima de cada imagen de prueba con entrenamiento y validación
 > tiene una mediana de 0,675, y 105 imágenes de prueba (3,3 %) superan 0,82, en su mayoría copias muy
 > aumentadas que el primer criterio no enlazó. Su efecto se acota con el análisis de sensibilidad de la
-> sección 3.{{N_SECCION_SENS}}.
+> sección 3.6.
+
+(Número de sección según el orden propuesto en §4: 3.6 = sensibilidad. Ajustarlo si el equipo cambia el orden.)
 
 **Tabla 1 — cambiar la última columna** a «Entren. / valid. / prueba (partición por grupos)»:
 PPE Combined 12 964 / 2 779 / 2 778 · Construction-PPE 779 / 167 / 167 · CHV 917 / 196 / 197 · Corpus
@@ -249,17 +255,19 @@ cada fuente.»
 > por semilla, de modo que cada combinación de modelo y semilla comparte datos, hiperparámetros y hardware.
 >
 > Se usó una GPU NVIDIA Tesla T4 en Kaggle con Ultralytics 8.4.226, versión fijada para todas las ejecuciones,
-> PyTorch {{TORCH}}, CUDA {{CUDA}} y Python {{PYTHON}}. El entrenamiento tomó en promedio {{T_ENTR_V8}},
-> {{T_ENTR_11}} y {{T_ENTR_26}} minutos por semilla para YOLOv8n, YOLO11n y YOLO26n, respectivamente, y se
-> completaron {{EPOCAS_RESUMEN}} épocas. Fijar la semilla no hace que el azar del entrenamiento sea equivalente
+> PyTorch 2.11.0, CUDA 13.0 y Python 3.13.16. El entrenamiento tomó en promedio 115,5,
+> 116,0 y 138,0 minutos por semilla para YOLOv8n, YOLO11n y YOLO26n, respectivamente, y las doce ejecuciones
+> completaron las 50 épocas, sin que llegara a activarse la detención temprana. Fijar la semilla no hace que el azar del entrenamiento sea equivalente
 > entre arquitecturas; por eso las diferencias se estiman con varias semillas y se comparan de forma pareada,
 > semilla a semilla, sobre el mismo conjunto de prueba.
 
-Fuentes de los marcadores: `{{TORCH}}`, `{{CUDA}}`, `{{PYTHON}}` → `entorno` de JSON_S (deben coincidir en
-las cuatro semillas); `{{T_ENTR_*}}` → AGR, `tabla_por_modelo.csv`, métrica `min_entrenamiento` (media);
-`{{EPOCAS_RESUMEN}}` → AGR §1, línea «Épocas entrenadas por semilla» (si alguna corrida paró antes de 50,
-decirlo: «entre {{MIN}} y 50 épocas»). Confirmar en AGR §1 la comprobación «Mismo optimizador y lr0 por
-modelo entre semillas» antes de escribir «MuSGD con 0,01». Si se quiere describir MuSGD (híbrido de SGD y
+Fuentes de las cifras: PyTorch, CUDA y Python → `entorno` de JSON_S, iguales en las cuatro semillas (torch
+`2.11.0+cu130`, cuda `13.0`, python `3.13.16`; AGR §1 lo comprueba). Tiempos → JSON_S
+`tiempos_s.entrenamiento`, **media de cuatro semillas** convertida a minutos (`tabla_por_modelo.csv` no
+incluye una métrica de tiempo); desviación entre semillas 3,8 / 4,6 / 6,3 min y rango 110,8–120,0 /
+110,6–121,6 / 129,3–143,9 min para YOLOv8n / YOLO11n / YOLO26n. Épocas → AGR §1, «Épocas entrenadas por
+semilla»: 50 en las doce corridas. Comprobado en AGR §1: «Mismo optimizador y lr0 por modelo entre semillas»
+= OK (MuSGD en los tres modelos), así que «MuSGD con 0,01» puede escribirse. Si se quiere describir MuSGD (híbrido de SGD y
 Muon), citarlo con la documentación de YOLO26 [24] y comprobar la frase allí.
 
 ### 3.3 · §2.5 Métricas y protocolo de evaluación (sustituye el párrafo de 2.5)
@@ -284,8 +292,9 @@ Muon), citarlo con la documentación de YOLO26 [24] y comprobar la frase allí.
 >
 > Cada métrica se resume con la media y la desviación estándar de las cuatro semillas. Las diferencias entre
 > modelos se calculan semilla a semilla y su incertidumbre por el muestreo del conjunto de prueba se estima con
-> un bootstrap pareado por imagen (1 000 remuestreos con los mismos índices para todos los modelos y semillas;
-> intervalo del 95 % por percentiles). Una diferencia se considera sostenida si conserva el signo en las cuatro
+> un bootstrap pareado que remuestrea grupos completos de imágenes, no imágenes sueltas, porque la prueba
+> contiene copias aumentadas y fotos de una misma escena (1 178 grupos; 1 000 remuestreos con los mismos
+> índices para todos los modelos y semillas; intervalo del 95 % por percentiles). Una diferencia se considera sostenida si conserva el signo en las cuatro
 > semillas, supera la desviación entre semillas y su intervalo no incluye el cero.
 
 Nota para el equipo: la precisión y la exhaustividad que imprime Ultralytics (las de la Tabla 2 actual) se
@@ -299,8 +308,9 @@ umbral en prueba (NB05, celda 15). No volver a usarlas como punto de operación.
 > descriptor distinto (DINOv2) aún sitúa el 3,3 % de las imágenes de prueba por encima de 0,82 de similitud con
 > el entrenamiento, y ese residuo se trató con un análisis de sensibilidad posterior, no con una nueva
 > partición. Además, la prueba contiene grupos de imágenes casi iguales entre sí (3 142 imágenes en 1 178
-> grupos), de modo que sus imágenes no son independientes y el bootstrap por imagen subestima la
-> incertidumbre. Los dos grupos más grandes (7 603 imágenes) se asignaron obligatoriamente a entrenamiento, lo
+> grupos), de modo que sus imágenes no son independientes; por eso el bootstrap remuestrea grupos completos.
+> Aun así, fotos distintas de una misma sesión pueden caer en grupos distintos, y el intervalo puede ser algo
+> estrecho. Los dos grupos más grandes (7 603 imágenes) se asignaron obligatoriamente a entrenamiento, lo
 > que puede hacer que la prueba represente peor ese tipo de escenas. Cuatro semillas permiten estimar la
 > variabilidad de forma gruesa (tres grados de libertad) y las comparaciones abarcan varias métricas sin
 > corrección por comparaciones múltiples. En cuanto a la validez de constructo, el conteo se compara con las
@@ -343,27 +353,34 @@ dependen de la semilla; deben seguir siendo 3 138 246 / 2 605 126 / 2 534 372).
 
 | Modelo | Papel | mAP50-95 | mAP50 | macro-F1 (τ F2) | Parámetros | Tiempo (min) |
 |---|---|---:|---:|---:|---:|---:|
-| YOLOv8n | Línea base | {{MAP5095_V8}} | {{MAP50_V8}} | {{MF1_TAU_V8}} | {{PARAM_V8}} | {{T_ENTR_V8}} |
-| YOLO11n | Comparador | {{MAP5095_11}} | {{MAP50_11}} | {{MF1_TAU_11}} | {{PARAM_11}} | {{T_ENTR_11}} |
-| YOLO26n | Propuesto | {{MAP5095_26}} | {{MAP50_26}} | {{MF1_TAU_26}} | {{PARAM_26}} | {{T_ENTR_26}} |
+| YOLOv8n | Línea base | 0,486 ± 0,001 | 0,810 ± 0,002 | 0,744 ± 0,005 | 3 138 246 | 115,5 |
+| YOLO11n | Comparador | 0,493 ± 0,002 | 0,815 ± 0,004 | 0,752 ± 0,004 | 2 605 126 | 116,0 |
+| YOLO26n | Propuesto | 0,505 ± 0,002 | 0,830 ± 0,003 | 0,755 ± 0,003 | 2 534 372 | 138,0 |
 
 Pie: «Media ± desviación estándar de cuatro semillas (42, 7, 123, 2026) sobre la prueba por grupos (3 142
-imágenes, 7 155 cascos y 1 477 chalecos). macro-F1 con el umbral τ elegido en validación.»
+imágenes, 7 155 cascos y 1 477 chalecos). macro-F1 con el umbral τ elegido en validación. Tiempo: media de
+las cuatro semillas en una GPU Tesla T4.»
+
+(mAP y macro-F1: AGR §2, secciones A y B. Parámetros: `parametros` de JSON_S, iguales en las cuatro semillas
+y en los pesos del paper. Tiempo: JSON_S `tiempos_s.entrenamiento`, media de cuatro semillas.)
 
 Texto:
 
-> La Tabla 2 resume el desempeño en la prueba por grupos. El mAP50-95 medio fue de {{MAP5095_V8}} para
-> YOLOv8n, {{MAP5095_11}} para YOLO11n y {{MAP5095_26}} para YOLO26n. La diferencia pareada de YOLO26n frente
-> a YOLOv8n fue de {{DIF_26_V8_MAP5095}} (desviación entre semillas {{SD_DIF_26_V8}}; positiva en
-> {{SIGNO_26_V8}} de las 4 semillas; IC 95 % bootstrap {{IC_26_V8_MAP5095}}) y frente a YOLO11n, de
-> {{DIF_26_11_MAP5095}} (IC 95 % {{IC_26_11_MAP5095}}). YOLO26n tiene un 19 % menos de parámetros que YOLOv8n.
+> La Tabla 2 resume el desempeño en la prueba por grupos. El mAP50-95 medio fue de 0,486 ± 0,001 para
+> YOLOv8n, 0,493 ± 0,002 para YOLO11n y 0,505 ± 0,002 para YOLO26n. La diferencia pareada de YOLO26n frente
+> a YOLOv8n fue de 0,019 (desviación entre semillas 0,003; positiva en
+> 4 de las 4 semillas; IC 95 % bootstrap [0,014; 0,024]) y frente a YOLO11n, de
+> 0,012 (IC 95 % [0,008; 0,017]). YOLO26n fue el primero en mAP50-95 en las 4 semillas. YOLO26n tiene un
+> 19 % menos de parámetros que YOLOv8n.
 
-- `{{DIF_*}}`, `{{SD_DIF_*}}`, `{{SIGNO_*}}` → AGR §4 («YOLO26n − YOLOv8n», fila mAP50-95: media, sd, signo
-  constante).
-- `{{IC_*}}` → AGR §5, tabla mAP50-95, ámbito **«combinado»**. Ojo: en §5 el mAP50-95 es el de pycocotools y
-  puede diferir en milésimas del de §2; decir cuál se usa.
-- El orden por semilla y las victorias (AGR §3) pueden citarse en una frase: «YOLO26n fue primero en
-  {{VICT_26}} de 4 semillas».
+- Diferencias, desviación y signo → AGR §4, filas mAP50-95: YOLO26n − YOLOv8n 0,0191 (sd 0,0026, «sí (todas
+  +)»); YOLO26n − YOLO11n 0,0122 (sd 0,0038, «sí (todas +)»). Son diferencias del mAP50-95 de Ultralytics.
+- IC → AGR §5, tabla mAP50-95, ámbito **«combinado»** (bootstrap por **grupo** de imágenes, 1 178 grupos,
+  B = 1 000): YOLO26n − YOLOv8n [0,0141; 0,0238] con diferencia COCO 0,0189; YOLO26n − YOLO11n [0,0079;
+  0,0167] con diferencia COCO 0,0121. Los IC se calculan con el mAP50-95 de **pycocotools**; las diferencias
+  puntuales del texto son las de Ultralytics (AGR §4). Redondeadas a tres decimales coinciden. Si el texto lo
+  pide, decir en el pie: «IC 95 % por bootstrap pareado por grupos de imágenes, calculado con pycocotools».
+- Victorias → AGR §3: YOLO26n 4/4 en mAP50-95 y 4/4 en AP50-95 del chaleco; YOLOv8n y YOLO11n, 0/4.
 
 ### 4.3 · Por clase y por tamaño (sustituye la Tabla 3)
 
@@ -372,41 +389,66 @@ tamaño: `datos.por_split.test.instancias` en JSON_S.
 
 | Modelo | AP50 casco | AP50-95 casco | AP50 chaleco | AP50-95 chaleco | AP50-95 casco peq. / med. / gr. | AP50-95 chaleco peq. / med. / gr. |
 |---|---:|---:|---:|---:|---|---|
-| YOLOv8n | {{AP50_C_V8}} | {{AP5095_C_V8}} | {{AP50_V_V8}} | {{AP5095_V_V8}} | {{TAM_C_V8}} | {{TAM_V_V8}} |
-| YOLO11n | {{AP50_C_11}} | {{AP5095_C_11}} | {{AP50_V_11}} | {{AP5095_V_11}} | {{TAM_C_11}} | {{TAM_V_11}} |
-| YOLO26n | {{AP50_C_26}} | {{AP5095_C_26}} | {{AP50_V_26}} | {{AP5095_V_26}} | {{TAM_C_26}} | {{TAM_V_26}} |
+| YOLOv8n | 0,883 | 0,513 | 0,738 | 0,459 | 0,340 / 0,533 / 0,628 | 0,115 / 0,355 / 0,518 |
+| YOLO11n | 0,888 | 0,519 | 0,742 | 0,466 | 0,346 / 0,537 / 0,640 | 0,083 / 0,357 / 0,530 |
+| YOLO26n | 0,894 | 0,522 | 0,766 | 0,488 | 0,347 / 0,542 / 0,643 | 0,125 / 0,382 / 0,550 |
 
-> El chaleco obtuvo {{AP5095_V_26}} de AP50-95 con YOLO26n frente a {{AP5095_C_26}} del casco. La diferencia
-> entre mAP50 y mAP50-95 fue mayor en {{CLASE_MAYOR_BRECHA}}, lo que indica que el error dominante en esa
-> clase es de localización y no de detección. Por tamaño, los cascos pequeños ({{N_CASCO_PEQ}} instancias)
-> obtuvieron {{AP5095_C_PEQ_26}} frente a {{AP5095_C_GR_26}} en los grandes. La diferencia YOLO26n − YOLOv8n
-> en AP50-95 del chaleco fue de {{DIF_26_V8_AP5095_V}} (IC 95 % {{IC_26_V8_AP5095_V}}).
+Pie: «Media de cuatro semillas. AP por clase con Ultralytics (conf 0,001); AP por tamaño con pycocotools
+(pequeño < 32² px², mediano < 96² px², grande ≥ 96² px²). Instancias de prueba: casco 1 590 / 4 132 / 1 433,
+chaleco 23 / 479 / 975 (pequeño / mediano / grande).» La celda del chaleco pequeño se apoya en solo 23
+instancias y varía mucho entre semillas (sd 0,024 / 0,033 / 0,036; AGR §2 E): no sirve para ordenar modelos.
 
-`{{IC_26_V8_AP5095_V}}` → AGR §5, tabla «AP50-95 del chaleco», ámbito «combinado». Si una celda de tamaño sale
-«—», es que no hay instancias de ese tamaño: decirlo, no rellenar.
+> El chaleco obtuvo 0,488 de AP50-95 con YOLO26n frente a 0,522 del casco. La diferencia
+> entre mAP50 y mAP50-95 fue mayor en el casco (0,894 − 0,522 = 0,372, frente a 0,766 − 0,488 = 0,278 en el
+> chaleco), lo que indica que el error dominante en esa
+> clase es de localización y no de detección. Por tamaño, los cascos pequeños (1 590 instancias)
+> obtuvieron 0,347 frente a 0,643 en los grandes. La diferencia YOLO26n − YOLOv8n
+> en AP50-95 del chaleco fue de 0,029 (IC 95 % [0,020; 0,036]), frente a 0,009 en el casco: la mejora de
+> YOLO26n se concentra en el chaleco.
+
+Fuentes: AP por clase → AGR §2 A; por tamaño → AGR §2 E; instancias por tamaño →
+`datos.por_split.test.instancias` de JSON_S (iguales en las cuatro semillas). Diferencias → AGR §4
+(«YOLO26n − YOLOv8n»: AP50-95 del chaleco 0,0289, AP50-95 del casco 0,0094, ambas con signo constante).
+IC del chaleco → AGR §5, tabla «AP50-95 del chaleco», ámbito «combinado» ([0,0202; 0,0364], diferencia COCO
+0,0286). Ninguna celda de tamaño quedó vacía.
 
 ### 4.4 · Umbral de operación y matriz de confusión (sustituye Figura 2 y su texto)
 
 Fuente: AGR §2, secciones B y C; figura `agregado/figuras/fig2_antes_despues_umbral.png`; matriz y curva PR:
 `umbral_y_confusion_<modelo>_*.png` de la semilla que se elija (decir cuál).
 
-> El umbral elegido en validación fue τ = {{TAU_F2_26}} para YOLO26n ({{TAU_F2_V8}} y {{TAU_F2_11}} para
-> YOLOv8n y YOLO11n). Frente al umbral por defecto de 0,25, el macro-F1 en prueba pasó de {{MF1_025_26}} a
-> {{MF1_TAU_26}}, y la exhaustividad del chaleco de {{R_V_025_26}} a {{R_V_TAU_26}}, con una precisión que
-> pasó de {{P_V_025_26}} a {{P_V_TAU_26}}. Con un umbral por clase (casco {{TAU_C_26}}, chaleco
-> {{TAU_V_26}}) el macro-F1 fue {{MF1_TCLASE_26}}. En la matriz de confusión al umbral τ (Figura 2),
-> {{FN_V_26}} de los {{N_V_TEST}} chalecos quedaron sin detectar y {{CONF_CV_26}} se confundieron con casco.
+> El umbral elegido en validación fue τ = 0,136 para YOLO26n (0,163 y 0,159 para
+> YOLOv8n y YOLO11n; medias de cuatro semillas). Frente al umbral por defecto de 0,25, el macro-F1 en prueba
+> pasó de 0,783 a 0,755 (τ maximiza el F2, no el F1), y la exhaustividad del chaleco de 0,756 a 0,821, con una
+> precisión que pasó de 0,667 a 0,584. Con un umbral por clase (casco 0,174, chaleco
+> 0,119) el macro-F1 fue 0,757. En la matriz de confusión al umbral τ (Figura 2),
+> 260 de los 1 477 chalecos quedaron sin detectar (media de cuatro semillas; entre 242 y 273) y entre 3 y 8
+> (media 4,8) se confundieron con casco.
 
-Si se informa la variante end-to-end: «Sin NMS (rama one-to-one), YOLO26n obtuvo {{MAP5095_26_E2E}} de
-mAP50-95» → `test_variante_nms_false.mAP50-95` de cada JSON_S (media de las cuatro a mano, indicándolo).
+Fuentes: τ, macro-F1, exhaustividad y precisión → AGR §2 B y C (medias; τ F2 de YOLO26n entre 0,130 y 0,145
+según la semilla). Matriz → `matriz_confusion_test` de YOLO26n en cada JSON_S (fila «chaleco»: columna
+«fondo» = no detectados, columna «casco» = confundidos), con el τ de cada semilla (0,130 / 0,130 / 0,145 /
+0,140 para 42 / 7 / 123 / 2026); no detectados 273 / 263 / 262 / 242 (media 260, sd 13); confundidos con
+casco 8 / 4 / 3 / 4. Si la Figura 2 muestra una sola semilla, citar las cifras de esa semilla.
+
+Variante end-to-end (se informa): «Sin NMS (rama one-to-one), YOLO26n obtuvo 0,498 ± 0,002 de
+mAP50-95 (media de cuatro semillas), frente a 0,505 ± 0,002 con NMS» → `test_variante_nms_false.mAP50-95`
+de cada JSON_S: 0,495 / 0,497 / 0,498 / 0,500; por debajo de la evaluación con NMS en las cuatro semillas
+(diferencia media −0,007). mAP50 sin NMS: 0,821 ± 0,004.
 
 ### 4.5 · Conteo por imagen
 
 Fuente: AGR §2, sección D, y `figuras/fig3_mae_conteo.png`.
 
-> Con el umbral τ, el error absoluto medio del conteo por imagen de YOLO26n fue de {{MAE_C_26}} cascos y
-> {{MAE_V_26}} chalecos, con un sesgo de {{SESGO_C_26}} y {{SESGO_V_26}} (positivo = sobreconteo), frente a
-> {{MAE_C_LB}} y {{MAE_V_LB}} de la línea base que predice la mediana del entrenamiento.
+> Con el umbral τ, el error absoluto medio del conteo por imagen de YOLO26n fue de 0,674 cascos y
+> 0,321 chalecos, con un sesgo de +0,541 y +0,191 (positivo = sobreconteo), frente a
+> 1,557 y 0,470 de la línea base que predice la mediana del entrenamiento. En el error de conteo los tres
+> modelos no se distinguen de forma estable: ninguna diferencia de MAE entre pares mantiene el signo en las
+> cuatro semillas.
+
+(AGR §2 D, fila «τ F2 global», medias de cuatro semillas; la línea base es igual para los tres modelos. La
+última frase sale de AGR §4 y §6, «Lo que no se sostiene»: MAE de casco y de chaleco con signo variable en
+los tres pares.)
 
 ### 4.6 · Sensibilidad a la similitud con entrenamiento
 
@@ -415,10 +457,15 @@ Tamaño ya conocido: test lejano = 2 554 imágenes, 5 874 cascos, 1 207 chalecos
 
 > Para acotar el efecto de las imágenes de prueba que aún se parecen a alguna de entrenamiento, se repitió la
 > evaluación sobre el subconjunto «lejano» (similitud DINOv2 < 0,75 con entrenamiento y validación; 2 554
-> imágenes). El mAP50-95 medio fue de {{LEJ_V8}}, {{LEJ_11}} y {{LEJ_26}} para YOLOv8n, YOLO11n y YOLO26n,
-> frente a {{COMP_V8}}, {{COMP_11}} y {{COMP_26}} en la prueba completa; el orden de los modelos
-> {{SE_MANTIENE_O_CAMBIA}}. La diferencia YOLO26n − YOLOv8n en el subconjunto lejano fue de {{DIF_LEJ_26_V8}}
-> (IC 95 % {{IC_LEJ_26_V8}}).
+> imágenes). El mAP50-95 medio fue de 0,477, 0,485 y 0,497 para YOLOv8n, YOLO11n y YOLO26n,
+> frente a 0,486, 0,493 y 0,505 en la prueba completa; el orden de los modelos
+> se mantiene (YOLO26n > YOLO11n > YOLOv8n). La diferencia YOLO26n − YOLOv8n en el subconjunto lejano fue de
+> 0,020 (IC 95 % [0,015; 0,026]), y frente a YOLO11n, de 0,012 (IC 95 % [0,007; 0,017]).
+
+(SENS, tabla «mAP50-95», filas `completo` y `lejano (<0.75)`, medias de cuatro semillas; sd 0,001 / 0,002 /
+0,003 en el lejano. IC → SENS, «IC 95 % bootstrap de la diferencia en el test lejano» (1 054 grupos):
+YOLO26n − YOLOv8n +0,0202 [+0,0149; +0,0262]; YOLO26n − YOLO11n +0,0122 [+0,0073; +0,0173]. Los tres
+modelos bajan unas 0,008–0,009 en el lejano y la ventaja de YOLO26n no se reduce.)
 
 ### 4.7 · Por fuente (opcional)
 
@@ -435,34 +482,38 @@ Discusión (validez externa). Cuidado: la prueba de CHV tiene 197 imágenes y la
 > la partición distribuida mezclaba copias aumentadas y escenas repetidas entre entrenamiento y prueba (82,8 %
 > de las imágenes de prueba); se construyó una partición por grupos sin relaciones entre subconjuntos. Se
 > comparó YOLO26n con YOLOv8n (línea base) y YOLO11n con cuatro semillas por modelo. En la prueba (3 142
-> imágenes), YOLO26n obtuvo un mAP50-95 de {{MAP5095_26}}, frente a {{MAP5095_V8}} de YOLOv8n
-> ({{FRASE_IC_RESUMEN}}), con 19 % menos parámetros.
+> imágenes), YOLO26n obtuvo un mAP50-95 de 0,505 ± 0,002, frente a 0,486 ± 0,001 de YOLOv8n
+> (diferencia de 0,019, IC 95 % [0,014; 0,024]), con 19 % menos parámetros.
 
-`{{FRASE_IC_RESUMEN}}`: «diferencia de {{DIF}}, IC 95 % {{IC}}» si el IC excluye 0; «diferencia no
-distinguible del cero, IC 95 % {{IC}}» si lo incluye. Mantener 150–200 palabras.
+Frase del IC: se usa la forma «diferencia de …, IC 95 % …» porque el IC excluye 0 (AGR §5, mAP50-95,
+YOLO26n − YOLOv8n, ámbito «combinado»). Mantener 150–200 palabras.
 
-### 5.2 · Discusión: elegir la rama según AGR §6 («Lo que se sostiene»)
+### 5.2 · Discusión (rama elegida según AGR §6, «Lo que se sostiene»)
 
-**Rama A — la ventaja de YOLO26n se sostiene** (signo constante, |media| > sd y IC sin el 0):
+**Rama A (elegida) — la ventaja de YOLO26n se sostiene.** Motivo: en mAP50-95, YOLO26n − YOLOv8n tiene signo
+positivo en las 4 semillas, media 0,019 > sd 0,003 e IC 95 % [0,014; 0,024] sin el 0 (AGR §4–§6); lo mismo
+frente a YOLO11n (0,012 ± 0,004, IC [0,008; 0,017]). La rama B («no se sostiene») se retiró.
 
-> Con cuatro semillas y una prueba sin fuga, YOLO26n mantiene una ventaja de {{DIF_26_V8_MAP5095}} en
-> mAP50-95 sobre la línea base con menos parámetros. Es menor que la medida con la partición original
-> (0,0107), lo que indica que parte de esa diferencia procedía de imágenes repetidas. {{LECTURA_POR_CLASE}}
+> Con cuatro semillas y una prueba sin fuga, YOLO26n mantiene una ventaja de 0,019 en
+> mAP50-95 sobre la línea base (IC 95 % [0,014; 0,024]) con menos parámetros, y de 0,012 sobre YOLO11n
+> (IC 95 % [0,008; 0,017]); fue el primero en las cuatro semillas. Esta diferencia no es menor que la medida
+> con la partición original (0,0107), pero las dos no son comparables directamente: aquella procedía de una
+> sola ejecución con otro entrenamiento y otra prueba, y en su subconjunto estricto se reducía a 0,003. La
+> mejora se concentra en el chaleco: 0,029 de AP50-95 sobre YOLOv8n (IC 95 % [0,020; 0,036]) y 0,021 sobre
+> YOLO11n (IC 95 % [0,013; 0,029]), frente a 0,009 y 0,003 en el casco. En cambio, en el error de conteo por
+> imagen los tres modelos no se distinguen de forma estable, y en el subconjunto de prueba más alejado del
+> entrenamiento el orden se mantiene.
 
-**Rama B — no se sostiene** (IC incluye 0 o signo variable):
+Nota: la plantilla original de la rama A decía que la ventaja «es menor que la medida con la partición
+original (0,0107)»; con estos resultados es al revés (0,019 > 0,0107), así que esa frase se reescribió.
+Cifras por clase → AGR §4 (AP50-95 del chaleco 0,0289 y 0,0215; del casco 0,0094 y 0,0030) y §5 (IC del
+chaleco, ámbito «combinado»).
 
-> Con cuatro semillas y una prueba sin fuga, la diferencia entre YOLO26n y la línea base
-> ({{DIF_26_V8_MAP5095}}, IC 95 % {{IC_26_V8_MAP5095}}) no se distingue de la variabilidad entre semillas y
-> entre imágenes. La ventaja de 0,0107 observada con la partición original se explica, al menos en parte,
-> por la fuga: en la prueba estricta de aquella partición la diferencia ya se reducía a 0,003. En estas
-> condiciones, el argumento a favor de YOLO26n es de eficiencia (19 % menos parámetros con un desempeño
-> equivalente), no de precisión.
-
-Párrafos fijos (valen en ambas ramas):
+Párrafos fijos:
 
 > **Sobre el umbral.** El umbral por defecto de 0,25 no es neutro: con τ elegido en validación por F2, la
-> exhaustividad del chaleco pasó de {{R_V_025_26}} a {{R_V_TAU_26}} a costa de la precisión
-> ({{P_V_025_26}} → {{P_V_TAU_26}}). Elegir el umbral según el coste del error es una decisión de uso, y debe
+> exhaustividad del chaleco de YOLO26n pasó de 0,756 a 0,821 a costa de la precisión
+> (0,667 → 0,584). Elegir el umbral según el coste del error es una decisión de uso, y debe
 > fijarse con datos de validación.
 >
 > **Sobre la fuga.** Las particiones públicas de conjuntos reempaquetados no garantizan la separación entre
@@ -479,14 +530,15 @@ Retirar de la Discusión actual: «sugiere una mayor eficiencia estructural y no
 ### 5.3 · Conclusión (sustituye el último párrafo)
 
 > En una partición sin relaciones entre entrenamiento y prueba y con cuatro semillas por modelo,
-> {{CONCLUSION_PRINCIPAL}}. La brecha entre casco y chaleco ({{BRECHA_AP5095_26}} de AP50-95 con YOLO26n)
+> YOLO26n supera a YOLOv8n en 0,019 de mAP50-95 (IC 95 % [0,014; 0,024]) y a YOLO11n en 0,012
+> (IC 95 % [0,008; 0,017]) con un 19 % menos de parámetros que la línea base, y la mejora se concentra en el
+> chaleco. La brecha entre casco y chaleco (0,034 de AP50-95 con YOLO26n: 0,522 frente a 0,488)
 > sigue siendo el principal obstáculo. Como trabajo futuro se propone evaluar la generalización reservando una
 > fuente completa para la prueba, medir el conteo con seguimiento de identidades en video e incorporar
 > etiquetas de ausencia de EPP para auditar el cumplimiento.
 
-`{{CONCLUSION_PRINCIPAL}}`: rama A → «YOLO26n supera a YOLOv8n en {{DIF}} de mAP50-95 con un 19 % menos de
-parámetros»; rama B → «los tres detectores nano obtienen un desempeño equivalente y YOLO26n lo logra con un
-19 % menos de parámetros que la línea base».
+Conclusión principal: se usó la rama A (ver §5.2). Brecha casco − chaleco = 0,5222 − 0,4879 de AP50-95
+(AGR §2 A, YOLO26n); en AP50 la brecha es mayor (0,894 − 0,766 = 0,128).
 
 ---
 
@@ -501,7 +553,7 @@ parámetros»; rama B → «los tres detectores nano obtienen un desempeño equi
 | Tabla 1 | 12795/3800/1926 · 886/113/114 · 1048/131/131 · 14729/4044/2171 | 12 964/2 779/2 778 · 779/167/167 · 917/196/197 · 14 660/3 142/3 142 |
 | §2.4 | «semilla 42 y AdamW con una tasa de aprendizaje inicial de 0,001667» | MuSGD, lr0 0,01, cuatro semillas |
 | §2.4 | «Ultralytics 8.4.175» (para las corridas nuevas) | 8.4.226 |
-| §2.4 | «120,4 … 121,9 … 132,9 minutos»; «no llegó a activarse» | `{{T_ENTR_*}}`, `{{EPOCAS_RESUMEN}}` |
+| §2.4 | «120,4 … 121,9 … 132,9 minutos»; «no llegó a activarse» | 115,5 / 116,0 / 138,0 min (media de cuatro semillas); 50 épocas en las doce corridas, la detención temprana tampoco se activó (§3.2) |
 | §2.5 | «conjunto de prueba de 2171 imágenes no utilizadas para entrenar» | 3 142 imágenes de la partición por grupos |
 | §3 texto | 0,5322 · 0,5223 · 0,5215 · 0,8592 · 0,8473 · 0,8415 · 0,0107 · 0,0177 · 2,1 % · 132,9 frente a 120,4 · 0,9251 · 0,7933 · +0,0081 · +0,0272 | §4.2–4.3 |
 | Tabla 2 | Toda la tabla (mAP, P 0,7586/0,7647/0,7505, R 0,8253/0,8316/0,8526, tiempos) | §4.2. Los parámetros (3 138 246 / 2 605 126 / 2 534 372) se conservan |
@@ -552,31 +604,34 @@ salvo la última columna, Pictor-v3 39,2 : 1, parámetros de los tres modelos (�
 > 0,005 a 0,995 y quedándonos con el que maximiza el **F2 medio de las dos clases**. Usamos F2 porque en obra
 > un casco o chaleco no detectado cuesta más que una falsa alarma: F2 pesa la exhaustividad cuatro veces más
 > que la precisión, y el promedio por clase hace que el chaleco, minoritario, pese lo mismo que el casco. Para
-> YOLO26n, τ = {{TAU_F2_26}}; con un umbral por clase, casco {{TAU_C_26}} y chaleco {{TAU_V_26}}. Pasar de
-> 0,25 a τ cambia la exhaustividad del chaleco de {{R_V_025_26}} a {{R_V_TAU_26}} y la precisión de
-> {{P_V_025_26}} a {{P_V_TAU_26}} (curva precisión-exhaustividad en validación con el punto τ marcado:
+> YOLO26n, τ = 0,136 de media en las cuatro semillas (entre 0,130 y 0,145); con un umbral por clase, casco
+> 0,174 y chaleco 0,119. Pasar de
+> 0,25 a τ cambia la exhaustividad del chaleco de 0,756 a 0,821 y la precisión de
+> 0,667 a 0,584 (curva precisión-exhaustividad en validación con el punto τ marcado:
 > `umbral_y_confusion_yolo26n_*.png`). **Umbral de NMS**: IoU 0,7, el de validación de Ultralytics, igual
 > para los tres modelos; YOLO26n se evaluó con su rama one-to-many más NMS, y su modo sin NMS se informa
-> aparte ({{MAP5095_26_E2E}}).
+> aparte (0,498 ± 0,002 de mAP50-95 sin NMS frente a 0,505 ± 0,002 con NMS, media de cuatro semillas).
 
-Si pregunta «¿y la demo?»: hoy usa τ = 0,25 y los pesos antiguos; hay que cambiarla a τ = {{TAU_F2_26}} con
-los pesos nuevos o decirlo.
+Si pregunta «¿y la demo?»: hoy usa τ = 0,25 y los pesos antiguos; hay que cambiarla a los pesos nuevos con
+el τ de esa misma semilla (0,130 / 0,130 / 0,145 / 0,140 para 42 / 7 / 123 / 2026; media 0,136) o decirlo.
 
 ### P2 · ¿Qué mAP reportas?
 
-> La principal es **mAP50-95** (COCO), y damos también mAP50. YOLO26n: {{MAP5095_26}} de mAP50-95 y
-> {{MAP50_26}} de mAP50 (media ± sd de cuatro semillas). Por clase: casco {{AP50_C_26}} / {{AP5095_C_26}},
-> chaleco {{AP50_V_26}} / {{AP5095_V_26}} (AP50 / AP50-95). Por tamaño, en casco: pequeño
-> {{AP5095_C_PEQ_26}}, mediano {{AP5095_C_MED_26}}, grande {{AP5095_C_GR_26}}. La distancia entre mAP50 y
-> mAP50-95 dice que el modelo encuentra el objeto pero ajusta peor la caja, sobre todo en {{CLASE_MAYOR_BRECHA}}
-> y en objetos pequeños.
+> La principal es **mAP50-95** (COCO), y damos también mAP50. YOLO26n: 0,505 ± 0,002 de mAP50-95 y
+> 0,830 ± 0,003 de mAP50 (media ± sd de cuatro semillas). Por clase: casco 0,894 / 0,522,
+> chaleco 0,766 / 0,488 (AP50 / AP50-95). Por tamaño, en casco: pequeño
+> 0,347, mediano 0,542, grande 0,643. La distancia entre mAP50 y
+> mAP50-95 dice que el modelo encuentra el objeto pero ajusta peor la caja, sobre todo en el casco
+> (0,372 frente a 0,278 en el chaleco) y en objetos pequeños (casco pequeño: 0,797 de AP50 frente a 0,347 de
+> AP50-95).
 
 ### P3 · ¿Contra qué cuentas?
 
 > Contra las **anotaciones**, que hacen de conteo manual: para cada foto de prueba comparamos cuántas cajas
 > predice el modelo con τ y cuántas hay anotadas, por clase. La métrica es el error absoluto medio por foto:
-> {{MAE_C_26}} cascos y {{MAE_V_26}} chalecos con YOLO26n, con sesgo {{SESGO_C_26}} / {{SESGO_V_26}}. La línea
-> base es predecir siempre la mediana de objetos por foto del entrenamiento: {{MAE_C_LB}} y {{MAE_V_LB}}.
+> 0,674 cascos y 0,321 chalecos con YOLO26n, con sesgo +0,541 / +0,191 (sobrecuenta). La línea
+> base es predecir siempre la mediana de objetos por foto del entrenamiento: 1,557 y 0,470. En conteo los
+> tres modelos no se distinguen de forma estable entre semillas.
 
 Honestidad: no hicimos un recuento manual independiente de las anotaciones; si hay tiempo, contar a mano unas
 50 fotos de prueba y comparar.
@@ -598,15 +653,17 @@ Honestidad: no hicimos un recuento manual independiente de las anotaciones; si h
 > ResNet50, con volteo), y repartimos grupos enteros 70/15/15, equilibrando clase y fuente. Resultado:
 > 14 660 / 3 142 / 3 142 imágenes, razón 4,84 : 1 en los tres, **0 relaciones entre subconjuntos**. Lo
 > comprobamos con otro modelo, DINOv2: el 3,3 % del test sigue por encima de 0,82 de similitud; por eso
-> repetimos la evaluación en el test «lejano» (< 0,75, 2 554 imágenes) y el orden {{SE_MANTIENE_O_CAMBIA}}.
+> repetimos la evaluación en el test «lejano» (< 0,75, 2 554 imágenes) y el orden se mantiene: YOLO26n >
+> YOLO11n > YOLOv8n, con YOLO26n − YOLOv8n = 0,020 (IC 95 % [0,015; 0,026]).
 
 Preguntas de seguimiento probables:
 - *¿Por qué 0,88?* Calibrado mirando mosaicos de pares por banda: por encima de 0,88 dominan las copias, por
   debajo las fotos distintas (DEDUP, «Calibración visual»).
 - *¿Por qué los grupos gigantes van a train?* Un grupo de 6 697 imágenes no cabe en un 15 %; mandarlo a test
   o val rompería las proporciones. Es una limitación declarada.
-- *¿Las imágenes de test son independientes?* No del todo: las 3 142 están en 1 178 grupos, así que el
-  bootstrap por imagen da un intervalo algo optimista.
+- *¿Las imágenes de test son independientes?* No del todo: las 3 142 están en 1 178 grupos. Por eso el
+  bootstrap remuestrea grupos completos, no imágenes; fotos de una misma sesión que quedaron en grupos
+  distintos se tratan con el test «lejano».
 
 ---
 
@@ -632,10 +689,22 @@ Preguntas de seguimiento probables:
    que la versión publicada en Kaggle es esa antes de lanzar las semillas (`06` comprueba el sha1 de
    `test.txt`).
 6. **Independencia del test**: las 3 142 imágenes de prueba están en 1 178 grupos (2 923 en grupos de más de
-   una imagen). El bootstrap de `06` y `08` remuestrea imágenes, no grupos, así que los IC serán algo
-   estrechos. `grupos.csv` permitiría un bootstrap por grupo.
+   una imagen). **Resuelto:** `06` y `08` remuestrean grupos de `grupos.csv`
+   (opción `--remuestreo grupos`, la predeterminada); el informe agregado lo declara en su §5.
 7. **Recall de YOLO26n en el test estricto**: en FUGA, YOLO26n tiene la exhaustividad más baja (0,7312 frente
    a 0,7624 y 0,7473), lo contrario de lo que dice el paper («la mayor exhaustividad»). Son P y R de
    Ultralytics, tomados en el F1 máximo del propio conjunto, así que no son un punto de operación; refuerza
    que hay que retirar esa afirmación.
 8. **Demo desplegada**: sirve `yolo26n_best.pt` de la partición con fuga con τ = 0,25 (`despliegue/app.py`).
+
+---
+
+## 9 · Marcadores que quedaron sin rellenar
+
+| Marcador | Dónde | Motivo |
+|---|---|---|
+| `N_TABLA_FUGA` (2 apariciones) | §4.1, texto y título de la tabla de la fuga | No es una cifra de los informes, sino el número que tendrá la tabla en el paper. Depende de la numeración final que decida el equipo: la §4.2 llama «Tabla 2» a la comparación con cuatro semillas, pero la subsección de la fuga (3.1) va antes que ella, así que habría que renumerar. |
+
+Los demás marcadores se rellenaron con AGR, SENS y JSON_S. Los que no están agregados en AGR (tiempos de
+entrenamiento, variante sin NMS, matriz de confusión con τ) son medias de las cuatro semillas calculadas desde
+JSON_S, y el texto lo indica.
