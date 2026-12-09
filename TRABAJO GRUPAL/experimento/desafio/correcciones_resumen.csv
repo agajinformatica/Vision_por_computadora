@@ -1,0 +1,211 @@
+archivo,revisada,propuestas,borradas,cambiadas,anadidas,final,descartada,nota
+d000.jpg,True,1,0,1,0,1,False,#1 estaba sobre el torso/arnés: movida al casco verde. La sudadera verde con arnés no es prenda reflectante: sin chaleco.
+d001.jpg,True,12,2,1,0,10,False,#3 estaba sobre la espalda: movida al casco blanco del inclinado de la derecha; #10 y #12 duplicaban los chalecos #6 y #9. #11 es una chaqueta reflectante de una persona cortada arriba (se deja). La cabeza del que está detrás del trabajador de delante está tapada en más de la mitad (no se anota).
+d002.jpg,True,14,0,4,3,17,False,#5 y #7 estaban sobre la espalda de inclinados: movidos a sus cascos blancos (cabeza abajo); #6 era el chaleco del inclinado de la derecha (pasa a chaleco) y se añade su casco blanco; #8 ajustado; añadido chaleco del trabajador del casco #4 y del inclinado de abajo a la izquierda.
+d003.jpg,True,4,1,0,1,4,False,"Añadido el casco blanco de la persona de espaldas (izquierda); borrado #4, que estaba sobre pantalón reflectante y arnés."
+d004.jpg,True,3,1,1,3,5,False,Añadidos los dos cascos blancos; #1 duplicaba a #3 (se borra); #2 ampliado hacia la izquierda para cubrir todo el torso. Derecha: chaqueta naranja visible añadida; su casco naranja queda casi todo tapado por el tubo azul y los cables (no se anota).
+d005.jpg,True,3,2,0,3,4,False,"Borrados #2 (arnés) y #3 (guante/mano). Añadidos chaleco de la persona de la izquierda y casco naranja + chaqueta de la del centro (tras las barras azules). La persona de la derecha está casi toda tapada por la estructura: sin cabeza visible, no se anota."
+d006.jpg,True,3,0,1,1,4,False,Añadida la chaqueta reflectante de la persona de la izquierda (de espaldas); #3 ampliado para cubrir todo el torso de la chaqueta.
+d007.jpg,True,1,0,1,1,2,False,Añadido el casco blanco del trabajador inclinado; #1 ampliado hasta cubrir todo el torso de la chaqueta reflectante (hasta la cintura del arnés). Las piernas de arriba no tienen cabeza visible.
+d008.jpg,True,2,0,0,2,4,False,Añadidos el casco blanco de la persona de la derecha y la chaqueta reflectante (torso) de la persona de la izquierda.
+d009.jpg,True,4,0,2,0,4,False,#1 ajustado al casco blanco (incluía la cara); #3 ampliado al torso completo de la chaqueta. Resto bien.
+d010.jpg,True,1,0,0,3,4,False,"Añadida la chaqueta reflectante del trabajador de la derecha. Dentro de la cabina, tras el cristal, hay otra persona con gorro/capucha naranja (cabeza descubierta) y chaqueta reflectante: añadidas."
+d011.jpg,True,5,0,2,1,6,False,Añadida la chaqueta reflectante del trabajador del centro (de espaldas); #2 ajustado (incluía la cara) y #3 ampliado al casco entero. El casco negro #1 es casco de obra.
+d012.jpg,True,6,1,1,1,6,False,Borrado #4 (arnés/argolla tomado por casco). Añadida la chaqueta reflectante del trabajador del centro (de espaldas). #1 ajustado al casco naranja (la caja bajaba hasta la cara).
+d013.jpg,True,2,0,1,0,2,False,#2 cubría todo el torso: ajustado al casco del trabajador inclinado (parcialmente tapado por su brazo). Persona de abajo a la derecha solo muestra el brazo (no se anota).
+d014.jpg,True,14,1,4,3,16,False,#14 duplicaba a #12; #4 estaba sobre la espalda naranja: movido al casco rojo y añadido ese chaleco; #6 es una cabeza de pelo oscuro sin casco (pasa a clase 2); añadidos los cascos rojos de los dos inclinados (centro-derecha y derecha) y ampliado #10.
+d015.jpg,True,4,0,1,1,5,False,"Añadido el casco verde de la quinta persona (detrás del de la izquierda, parcialmente tapado); #2 ajustado. Nadie lleva chaleco reflectante."
+d016.jpg,True,2,1,1,0,1,False,Borrado #2 (sobre la protección de la sierra); #1 ajustado al casco amarillo.
+d017.jpg,True,9,0,0,5,14,False,"Añadidos el chaleco del de casco #5, el casco y chaleco del de su derecha, y dos cascos blancos de personas del fondo parcialmente tapadas (tras #5 y tras #1). Resto bien."
+d018.jpg,True,4,0,0,0,4,False,sin cambios (el operador de la excavadora no se distingue tras el cristal)
+d019.jpg,True,6,1,0,0,5,False,"Borrado #3: caja de casco sobre el chaleco naranja de la persona de la derecha, cuya cabeza queda fuera de la foto."
+d020.jpg,True,8,1,0,0,7,False,Borrado #5: caja de casco sobre el borde del chaleco naranja del de la izquierda. Resto bien (el de rojo de la derecha no lleva chaleco reflectante).
+d021.jpg,True,4,0,0,0,4,False,"sin cambios (el de la derecha lleva chaleco amarillo sobre camiseta roja, visto de lado)"
+d022.jpg,True,7,0,1,1,8,False,#3 estaba sobre la espalda/chaleco del inclinado: movido a su casco verde; añadido el chaleco del trabajador de arriba a la derecha (parcialmente tapado por el de delante).
+d023.jpg,True,2,0,1,0,2,False,#2 ensanchado: el chaleco llega más a la izquierda y derecha en la parte baja. Casco bien.
+d024.jpg,True,3,0,1,1,4,False,"#2 (casco de bombero, rígido) ampliado hasta el ala completa; añadido el chaleco azul claro con bandas reflectantes del de la derecha."
+d025.jpg,True,8,0,1,3,11,False,"#5 ajustado al casco (incluía el chaleco); añadidos los chalecos del trabajador de espaldas del centro y del que habla por teléfono (casco rojo #4). Las personas tapadas por la cara del primer plano no se anotan. Verificación humana (usuario, 9 dic 2026): añadido el casco blanco pequeño de la persona detrás a la izquierda."
+d026.jpg,True,3,2,0,1,2,False,Borrados #2 y #3 (capuchas de trajes colgados). Añadido el chaleco naranja con bandas reflectantes que lleva puesto el hombre (es chaleco salvavidas de trabajo); el chaleco colgado de la izquierda no cuenta.
+d027.jpg,True,7,2,1,2,7,False,"Borrado #3 (sobre el brazo/torso de una persona cortada arriba, sin cabeza visible); #5 duplicaba a #6 (ampliado a todo el chaleco). Añadidos casco verde y chaleco naranja del trabajador agachado del centro."
+d028.jpg,True,34,2,0,5,37,False,"#17 duplicaba a #5 y #18 a #9. Faltaban 5 cascos rojos: los de los trabajadores de los chalecos #22, #29 y #33, y dos de la fila de atrás parcialmente tapados (tras #29 y tras #8)."
+d029.jpg,True,12,2,7,0,10,False,"Los peatones y el chico de la sudadera no llevan casco: #2, #4, #5, #6, #7 y #8 pasan a cabeza descubierta (clase 2) y se ajustan; #9 y #10 borrados (cabezas del fondo irreconocibles). #3 ajustado al casco blanco del de la escalera (el objeto amarillo de al lado no es un casco)."
+d030.jpg,True,1,0,1,1,2,False,Añadida la camisa de alta visibilidad con bandas reflectantes (torso); #1 ajustado incluyendo el ala blanca del casco.
+d031.jpg,True,4,0,0,0,4,False,sin cambios (la cabina de la excavadora no muestra operador visible)
+d032.jpg,True,2,0,0,0,2,False,sin cambios
+d033.jpg,True,1,0,1,0,1,False,"#1 solo cubría la parte alta de la cabeza: ampliado a la cabeza entera (de oreja a oreja, hasta la barbilla)."
+d034.jpg,True,1,0,0,0,1,False,sin cambios
+d035.jpg,True,1,0,1,0,1,False,#1 cortaba la cabeza (sin barbilla ni lado izquierdo): ampliado a la cabeza entera.
+d036.jpg,True,1,0,1,0,1,False,#1 cubría solo la calva hasta las cejas: ampliada a la cabeza entera (orejas y barbilla).
+d037.jpg,True,1,0,1,0,1,False,#1 cubría solo la calva hasta las cejas: ampliada a la cabeza entera (orejas y barbilla).
+d038.jpg,True,1,0,1,0,1,False,Cabeza de espaldas: #1 ampliada para incluir la oreja izquierda y recortada por abajo a la altura de la barbilla.
+d039.jpg,True,6,3,1,0,3,False,"#3, #4 y #6 eran manchas del público del fondo, demasiado borrosas/cortadas para reconocer una cabeza: borradas. #5 ajustada. La persona en la pantalla del escenario no se anota."
+d040.jpg,True,2,1,1,0,1,False,#1 ampliada a la cabeza entera hasta la barbilla (barba incluida); #2 era un trapo de cocina colgado del horno: borrada.
+d041.jpg,True,4,0,3,1,5,False,#1 ajustada a la cabeza (estaba con hombros); #2 ampliada a la cabeza entera; #3 estaba sobre el fondo oscuro: movida a la nuca rubia del de espaldas; añadida la cabeza desenfocada detrás del hombre central.
+d042.jpg,True,1,0,1,0,1,False,"Perfil: #1 cubría solo la parte alta; ampliada a la cabeza entera (nuca, nariz y barba hasta la barbilla)."
+d043.jpg,True,1,0,1,0,1,False,Cabeza de espaldas: #1 cubría solo la coronilla; ampliada de oreja a oreja y hasta la altura de la barbilla (nuca).
+d044.jpg,True,1,0,1,0,1,False,#1 cortaba en la nariz y dejaba fuera las orejas: ampliada a la cabeza entera hasta la barbilla.
+d045.jpg,True,2,0,2,0,2,False,Ajustadas las dos cabezas: #1 hasta la barbilla; #2 (boca arriba) ampliada para incluir oreja y el cráneo con el pelo pegado (sin la melena flotante).
+d046.jpg,True,3,0,3,0,3,False,Tres cabezas ajustadas: #3 bajaba hasta el jersey (recortada a la barbilla); #1 y #2 ampliadas para incluir el pelo lateral.
+d047.jpg,True,7,4,3,2,5,False,"#2 y #6 abarcaban medio cuerpo: ajustadas a la cabeza; #4 ajustada. #1, #3 y #5 eran cuellos/torsos del público con la cabeza fuera de la foto y #7 una cara tapada por las manos: borradas. Añadidas la cabeza del hombre detrás del brazo levantado y la cara borrosa arriba a la izquierda."
+d048.jpg,True,1,0,1,0,1,False,#1 ajustada: arriba sobraba fondo y por abajo incluía el cuello; ahora de lo alto de la calva a la barbilla.
+d049.jpg,True,1,0,1,0,1,False,Cabeza de espaldas: #1 cubría solo la coronilla; ampliada de oreja a oreja y hasta el final del pelo de la nuca.
+d050.jpg,True,2,0,2,0,2,False,#2 cortaba en la boca y dejaba fuera el pelo derecho: ampliada hasta la barbilla; #1 recortada ligeramente a la cabeza.
+d051.jpg,True,3,1,2,0,2,False,Solo hay dos cabezas: #1 (niño) estaba desplazada a la izquierda y se ajusta; #3 era una caja grande entre ambos (duplicado): borrada; #2 (anciano) ajustada incluyendo la barba.
+d052.jpg,True,0,0,0,1,1,False,"No había ninguna caja: añadida la cabeza (rastas, sin casco) desde lo alto del pelo hasta la barbilla, sin las rastas colgantes."
+d053.jpg,True,4,0,4,0,4,False,"#1 abarcaba la espalda del trabajador agachado: ajustada a su cabeza; #2 y el chaleco #4 ajustados (el chaleco baja hasta ~345). #3 es una persona muy pequeña y oscura del fondo, junto al coche: se deja ajustada. El pantalón naranja del segundo trabajador no es chaleco."
+d054.jpg,True,4,0,2,1,5,False,"#1 ajustada a la nuca (bajaba hasta el chaleco); #2 ampliada para incluir los rizos y la cara inclinada. Añadida la cabeza de la mujer del fondo (parcialmente tapada por el chaleco, más de la mitad visible). Chalecos correctos."
+d055.jpg,True,10,1,7,20,29,False,"Manifestación con caras pixeladas (siguen siendo cabezas sin casco). Faltaban casi todas las cabezas de la fila de la pancarta (9) y varias del público de la izquierda y de la derecha: añadidas, más 6 chalecos visibles. Cajas existentes ajustadas (#3 y #4 estaban desplazadas). #8 parece un chaleco sobre una mochila en el suelo, sin persona visible: borrada."
+d056.jpg,True,10,0,7,0,10,False,#4 estaba sobre una lámpara azul: movida a la cabeza de la chica; #5 estaba sobre la cortina: movida a la cabeza con gorra del de la derecha; #3 ampliada (barba incluida); resto de cabezas ajustadas. #8 incluía el traje del hombre de al lado: recortada al chaleco.
+d057.jpg,True,2,0,2,0,2,False,"Gorra (no casco): #1 bajada hasta la barbilla. #2 cubría solo la parte alta de la chaqueta reflectante: ampliada a todo el torso (hasta el bajo de la chaqueta, ~595)."
+d058.jpg,True,4,0,3,0,4,False,Gorras de espaldas: #1 y #2 cubrían solo la gorra; ampliadas a la cabeza entera hasta la altura de la barbilla. #4 (chaqueta alta visibilidad) recortada para dejar fuera las mangas.
+d059.jpg,True,2,0,2,0,2,False,Gorra de espaldas: #1 ampliada de la gorra a toda la cabeza (hasta la nuca). #2 incluía la manga derecha y cortaba el bajo: ajustada al torso de la chaqueta reflectante.
+d060.jpg,True,4,0,4,1,5,False,"#2 abarcaba media espalda: ajustada a la cabeza con gorra; #1 ajustada; #3 cubría solo la gorra: bajada hasta la barbilla. Chaquetas naranjas con banda reflectante: #4 recortada sin mangas y añadido el chaleco/chaqueta del ciclista del centro, que faltaba."
+d061.jpg,True,1,0,1,0,1,False,Gorra (no casco): #1 cubría solo la gorra; ampliada a la cabeza entera hasta la barbilla (sin la parte larga de la barba).
+d062.jpg,True,3,2,1,0,1,False,Una sola persona con gorra: #2 ampliada de la gorra a la cabeza entera hasta la barbilla; #1 (sobre el pecho) y #3 (duplicado desplazado) borradas.
+d063.jpg,True,1,0,1,0,1,False,Gorra (no casco): #1 cortaba en los ojos; ampliada hasta la barbilla.
+d064.jpg,True,1,0,1,0,1,False,Gorra (no casco): #1 cubría solo la gorra; ampliada hasta la barbilla.
+d065.jpg,True,1,0,1,0,1,False,"Gorra de rejilla (no casco), perfil: #1 cubría solo la gorra; ampliada a la cabeza hasta la barbilla (tapada en parte por la mano), sin la melena colgante."
+d066.jpg,True,2,1,1,0,1,False,Dos cajas sobre la misma cabeza con gorra: #1 borrada; #2 ampliada a la cabeza entera (cortada arriba por el borde) hasta la barbilla con barba.
+d067.jpg,True,1,0,1,0,1,False,Gorra (no casco): #1 cortaba en los ojos y dejaba fuera la visera; ampliada a la cabeza entera hasta la barbilla.
+d068.jpg,True,1,0,1,0,1,False,Gorra con gafas encima (no casco): #1 cubría solo la gorra; ampliada hasta la barbilla.
+d069.jpg,True,3,2,1,0,1,False,Una sola cabeza con gorra del revés: #3 ajustada a la cabeza entera hasta la barbilla; #1 y #2 eran cajas desplazadas/duplicadas: borradas.
+d070.jpg,True,1,0,1,0,1,False,Gorra (no casco): #1 cortaba en los ojos; ampliada a la cabeza entera (orejas) hasta la barbilla.
+d071.jpg,True,3,0,3,1,4,False,"#1 (gorra) cubría solo la gorra y #2 incluía hombros: ajustadas a la cabeza hasta la barbilla. #3 estaba solo sobre el pelo: ampliada a la cabeza de la mujer (cortada por el borde). Añadida la cabeza del hombre de gafas, parcialmente tapada por el de la gorra."
+d072.jpg,True,7,6,1,0,1,False,"#2 solo cubría la gorra: ampliada a toda la cabeza hasta la barbilla. #7 es la camisa naranja del uniforme del vendedor, no un chaleco reflectante. #3-#6 son jugadores de ~6 px imposibles de juzgar; #1 es una figura inclinada sin cabeza visible."
+d073.jpg,True,4,0,4,0,4,False,"Las 4 cajas de cabeza solo cubrían la gorra/visera: ampliadas a la cabeza entera hasta la barbilla. El chaleco amarillo del hombre de morado lo lleva colgado del brazo, no puesto (sin caja)."
+d074.jpg,True,1,0,1,0,1,False,"#1 solo cubría la gorra: ampliada a la cabeza entera hasta la barbilla. Las cabezas del fondo están desenfocadas y cortadas (no se anotan); la mancha amarilla de la izquierda es una prenda desenfocada, sin torso reconocible (sin caja de chaleco)."
+d075.jpg,True,19,3,9,1,17,False,"Reajustadas varias cabezas (vendedor #1 demasiado grande, #4 desplazada a la derecha, #7, #12, #16 solo cubrían la parte alta). Borradas #5 (estaba sobre un chaleco), #13 (una mano) y #17 (mancha oscura sin cabeza reconocible). Añadido el chaleco de la persona del borde derecho (cabeza tapada por la bandera). El chaleco del hombre de gorra de Wisconsin queda tapado por el vendedor en más de la mitad (sin caja)."
+d076.jpg,True,17,6,7,0,11,False,"Reajustadas cabezas (vendedor #1, chica rizada #3, rubia #11, barbudo #5 que bajaba a la camiseta, #4, #13) y el chaleco #17 que se quedaba corto a la derecha. Borradas #2 (mano; la cabeza queda fuera del encuadre), #12 (duplicado de #10), #8, #9, #14, #15 (manchas desenfocadas sin cabeza reconocible)."
+d077.jpg,True,1,0,1,0,1,False,"#1 (gorra roja, de espaldas e inclinado) cortaba la nuca y el ala de la gorra: ampliada a toda la cabeza visible."
+d078.jpg,True,3,0,3,0,3,False,Las 3 cabezas (gorras) se cortaban por encima de la barbilla: ampliadas a la cabeza entera. El hombre detrás del de la derecha y el que está detrás del del centro están tapados en más de la mitad (no se anotan).
+d079.jpg,True,6,2,4,0,4,False,"#1 abarcaba dos personas: ajustada a la del gorro de lana de delante (la chica de detrás queda tapada en más de la mitad). #2 solo cubría la gorra: ampliada hasta la barbilla. Borradas #3 (una mano) y #5 (pelo junto a un maniquí, no reconocible como persona)."
+d080.jpg,True,2,1,1,0,1,False,"#2 es un cráneo del enterramiento, no una persona: borrada. #1 solo cubría la gorra: ampliada hasta la barbilla y la oreja."
+d081.jpg,True,4,1,3,0,3,False,"#1 solo cubría la gorra: ampliada hasta la barbilla. #2 (ciclista del fondo) solo tocaba lo alto de la cabeza: ajustada. Chaleco #4 alargado hasta el borde inferior. Borrada #3 (zona oscura bajo el paraguas, sin cabeza distinguible)."
+d082.jpg,True,10,0,6,2,12,False,"Gorras de los de delante (#7 CBP y #3 aviador) ampliadas hasta la barbilla; reajustadas las cabezas pequeñas del fondo (#2, #4, #5, #9). Añadidas dos cabezas que faltaban: la cara junto al agente inclinado y el hombre mayor de gorra militar agachado."
+d083.jpg,True,4,0,3,0,4,False,"#2 (gorra de policía, de espaldas) ajustada a la cabeza: llegaba hasta el chaleco. #1 (calvo con gafas) ampliada hasta la barbilla; chaleco #4 subido hasta los hombros."
+d084.jpg,True,5,0,4,0,5,False,"Cabezas reajustadas: #1 (barbudo con gorra y cascos de audio) solo cubría la cara, #2 solo la gorra, #3 estaba desplazada a la izquierda sobre la puerta. Chaleco #5 empezaba en la cara: bajado a los hombros."
+d085.jpg,True,1,0,1,0,1,False,#1 solo cubría la gorra: ampliada hasta la barbilla.
+d086.jpg,True,1,0,1,0,1,False,#1 solo cubría la gorra: ampliada a la cabeza entera hasta la barbilla (pelo de la nuca incluido).
+d087.jpg,True,1,0,1,0,1,False,#1 solo cubría la gorra (puesta del revés): ampliada a toda la cabeza con el ala y hasta la barbilla. La persona del fondo derecho sale cortada sin cabeza.
+d088.jpg,True,2,0,2,0,2,False,#1 era demasiado grande (bajaba hasta el pecho) y no incluía el ala de la gorra: ajustada a la cabeza. #2 cortaba la cara y la barbilla de la cocinera: ampliada a la cabeza entera.
+d089.jpg,True,3,1,2,0,2,False,#1 solo cubría la gorra y #2 solo la parte trasera del pelo: ampliadas a la cabeza entera hasta la barbilla. #3 era fondo desenfocado sin persona: borrada. La persona de rosa de la derecha sale sin cabeza.
+d090.jpg,True,1,0,1,0,1,False,#1 solo cubría la gorra: ampliada hasta la barbilla.
+d091.jpg,True,1,0,1,0,1,False,#1 solo cubría parte del ala del sombrero: ampliada a la cabeza entera con el ala completa y hasta la barbilla.
+d092.jpg,True,1,0,1,0,1,False,"#1 (sombrero, de espaldas) ampliada un poco hacia abajo para incluir la nuca. Las figuras del espigón miden ~5 px y no se pueden juzgar."
+d093.jpg,True,1,0,1,0,1,False,"#1 solo cubría la cara: ampliada para incluir el sombrero cónico con toda el ala, hasta la barbilla. Foto antigua coloreada a mano, pero es una persona real."
+d094.jpg,True,2,1,1,0,1,False,#1 solo cubría la parte alta del sombrero cónico: ampliada a toda el ala y hasta la barbilla. #2 estaba sobre ropa colgada: borrada.
+d095.jpg,True,1,0,1,0,1,False,"#1 solo cubría el sombrero: ampliada hasta la barbilla. Foto antigua de estudio con arañazos, pero la cabeza se ve bien."
+d096.jpg,True,1,0,1,0,1,False,#1 cortaba la cabeza a la altura del bigote: ampliada hasta la barbilla con barba.
+d097.jpg,True,1,0,1,0,1,False,#1 cortaba la cabeza a la altura de la nariz: ampliada hasta la barbilla.
+d098.jpg,True,1,0,1,0,1,False,#1 cortaba la cabeza a la altura de los ojos: ampliada hasta la barbilla con el ala del sombrero.
+d099.jpg,True,1,0,1,0,1,False,#1 solo cubría el sombrero: ampliada hasta la barbilla.
+d100.jpg,True,0,0,0,1,1,False,"No había ninguna caja: añadida la cabeza con sombrero (ala incluida, hasta la barbilla)."
+d101.jpg,True,0,0,0,1,1,False,No había ninguna caja: añadida la cabeza con sombrero de paja (mira hacia arriba; ala incluida).
+d102.jpg,True,6,3,3,0,3,False,"#2 (sombrero) solo llegaba a los ojos y #1 (gorra) bajaba hasta el pecho: ajustadas a la cabeza hasta la barbilla. #3 ampliada hasta la barbilla. #4-#6 son figuras del fondo de ~7 px, imposibles de juzgar: borradas. La persona detrás del anciano tiene la cabeza tapada."
+d103.jpg,True,3,1,2,0,2,False,#3 estaba sobre la cúpula del Capitolio: borrada. #1 (sombrero) ampliada hasta la barbilla; #2 era enorme y abarcaba fondo: ajustada a la cabeza de la mujer con sombrerito.
+d104.jpg,True,1,0,1,0,1,False,#1 ajustada: dejaba fuera el ala izquierda del sombrero y bajaba hasta el pañuelo del cuello.
+d105.jpg,True,2,1,1,0,1,False,#1 y #2 eran casi iguales sobre la misma cabeza: borrada #1; #2 ampliada para incluir el ala izquierda del sombrero y la barbilla.
+d106.jpg,True,4,2,2,1,3,False,"#1 solo cubría el ala del sombrero vaquero: ampliada a la cabeza entera hasta la barbilla. #2 (gorro de pescador, de espaldas) ampliada hasta la nuca. Borradas #3 (un ventilador) y #4 (mancha roja del fondo). Añadida la cabeza de pelo oscuro, de espaldas, detrás del sombrero vaquero (parcialmente tapada). Las cabecitas de la izquierda son maniquíes de la tienda."
+d107.jpg,True,1,0,1,0,1,False,"#1 dejaba fuera la copa y el ala izquierda del sombrero y la cara de perfil, y bajaba hasta el cuello de la camisa: ajustada a la cabeza con sombrero hasta la barbilla."
+d108.jpg,True,2,1,1,0,1,False,#1 cubria solo el sombrero: ampliada a la cabeza entera (ala incluida) hasta la barbilla; #2 era una caja parcial sobre oreja/cuello (borrada).
+d109.jpg,True,1,0,1,0,1,False,#1 cubria solo el sombrero: ampliada hasta la barbilla.
+d110.jpg,True,1,0,1,0,1,False,"#1 cubria solo el sombrero: ampliada hasta la barba/barbilla del jinete. Criterio unificado: caja hasta la barbilla, sin la barba larga."
+d111.jpg,True,0,0,0,1,1,False,"No habia ninguna caja: anadida la cabeza con sombrero vaquero (de espaldas, ala incluida, hasta la nuca/mandibula). La figura borrosa de abajo a la izquierda no es reconocible (no se anota)."
+d112.jpg,True,6,1,5,0,5,False,#1-#4 cubrian solo sombrero/gorra o parte de la cabeza: ampliadas a la cabeza entera hasta la barbilla (ala incluida). #5 ajustada al nino rubio cortado abajo (se ve hasta el ojo). #6 es solo la coronilla de una cabeza cortada por el borde (mas de la mitad fuera): borrada. La camiseta amarilla fluorescente del de la izquierda no muestra bandas reflectantes: no se anota como chaleco.
+d113.jpg,True,14,7,6,5,12,False,"Charro: caja ampliada del sombrero a la cabeza entera con el ala. Publico: #1,#2,#3,#5,#8,#13,#14 caian sobre ropa, pared o brazos (borradas); #6,#9,#7 movidas/ampliadas a las cabezas reales (gorra, sombrero, hombre con la mano en la cara); #10,#12 ajustadas. Anadidas 5 cabezas que faltaban (mujer de gafas, mujer de gorra mirando abajo, hombre de gafas tras la cuerda, nina de gorra azul, mujer de amarillo)."
+d114.jpg,True,3,0,3,0,3,False,Las tres cajas cubrian solo sombrero/gorra: ampliadas a la cabeza entera hasta la barbilla (ala incluida).
+d115.jpg,True,2,1,1,0,1,False,"#1 ajustada a la cabeza con sombrero vaquero (ala incluida) hasta la barbilla; #2 estaba sobre el hombro de la persona cortada a la izquierda, cuya cabeza queda fuera de la foto (borrada)."
+d116.jpg,True,2,0,2,0,2,False,#2 cubria solo el sombrero conico: ampliada hasta la barbilla; #1 ajustada (empezaba por encima del sombrero). La tercera persona detras tiene la cabeza tapada por el sombrero de la mujer (no se anota).
+d117.jpg,True,1,0,1,0,1,False,#1 cubria solo el sombrero y la frente: ampliada hasta la barbilla.
+d118.jpg,True,1,0,0,0,1,False,"sin cambios (sombrero conico y cara tapada con panuelo hasta la barbilla, bien ajustada; las figuras del fondo no son reconocibles)."
+d119.jpg,True,4,0,4,0,4,False,#3 y #4 cubrian solo el sombrero conico (ampliadas con el ala hasta la barbilla); #1 y #2 eran demasiado grandes/desplazadas (ajustadas a la cabeza). La figura diminuta del fondo a la izquierda (~5 px) no se anota.
+d120.jpg,True,11,1,9,0,10,False,#6 ampliada del sombrero conico a la cabeza entera; #8 y #1 ajustadas; #2 estaba en el hombro: movida a la cabeza del hombre sonriente del centro (no tenia caja); #4 movida de la camisa azul a la cabeza de esa persona; #9/#11 duplicadas (se deja #9 ajustada); #10 movida de la camisa blanca a la cabeza con panuelo rosa; #3 y #7 ajustadas; #5 sin cambios.
+d121.jpg,True,1,0,1,0,1,False,#1 dejaba fuera gran parte del ala del sombrero: ampliada al sombrero entero con ala hasta la barbilla.
+d122.jpg,True,2,0,2,1,3,False,"#1 cubria solo la cara: ampliada al sombrero conico entero con el ala (sale por arriba y por la derecha) hasta la barbilla; #2 cubria solo el sombrero de la mujer del panuelo rojo: ampliada hasta la barbilla. Anadida la cabeza del hombre de la derecha (sombrero conico, barbilla tapada por el hombro del de delante)."
+d123.jpg,True,2,0,1,0,2,False,#2 cubria la espalda de la mujer inclinada y dejaba fuera el sombrero: movida al sombrero conico y la cabeza. #1 bien.
+d124.jpg,True,1,0,1,0,1,False,#1 algo holgada: ajustada al sombrero conico y la barbilla.
+d125.jpg,True,1,0,1,0,1,False,#1 algo holgada: ajustada al sombrero conico y la cabeza inclinada (cara bajo el ala).
+d126.jpg,True,1,0,1,0,1,False,"#1 holgada: ajustada al sombrero de paja (la cabeza, inclinada, queda debajo del ala)."
+d127.jpg,True,3,0,3,0,3,False,Las tres cajas cubrian solo el sombrero conico: ampliadas hasta la barbilla/nuca bajo el ala. La figura borrosa del fondo a la derecha no es reconocible.
+d128.jpg,True,1,0,1,0,1,False,#1 cubria solo el centro del sombrero y la cara: ampliada al sombrero conico entero hasta la barbilla. El reflejo en el agua no se anota.
+d130.jpg,True,1,0,1,0,1,False,#1 cubria solo la cara: ampliada al sombrero de ala ancha entero (de borde a borde) hasta la barbilla.
+d131.jpg,True,1,0,1,0,1,False,"#1 cortaba el ala derecha y terminaba en la nariz: ampliada al sombrero entero hasta la barbilla/barba. Criterio unificado: caja hasta la barbilla, sin la barba larga."
+d132.jpg,True,1,0,1,0,1,False,#1 terminaba en la boca: ampliada hasta la barbilla/barba (sombrero con ala incluido).
+d133.jpg,True,1,0,1,0,1,False,#1 cubria solo el sombrero (persona de espaldas): ampliada hasta la mandibula/barba.
+d134.jpg,True,1,0,1,0,1,False,#1 cubria solo parte del sombrero y la frente: ampliada al sombrero con ala hasta la barbilla (la parte izquierda queda tras el poste).
+d135.jpg,True,1,0,1,0,1,False,#1 terminaba en los ojos y cortaba el ala derecha: ampliada al sombrero entero hasta la barbilla.
+d136.jpg,True,1,0,1,0,1,False,#1 cubria solo el sombrero: ampliada (ala derecha incluida) hasta la barbilla. Las figuras desenfocadas del fondo no son reconocibles.
+d137.jpg,True,2,0,2,0,2,False,#1 bajaba hasta el hombro/brazo: ajustada a la cabeza con gorra (de espaldas) hasta la mandibula; #2 ajustada al sombrero de la mujer (la cabeza queda bajo el ala). Las figuras diminutas de las rocas no son reconocibles.
+d138.jpg,True,1,0,1,0,1,False,"#1 cubria solo el sombrero (y cortaba el ala derecha): ampliada hasta la barbilla/barba. Criterio unificado: caja hasta la barbilla, sin la barba larga."
+d139.jpg,True,1,0,1,0,1,False,#1 cubria solo el sombrero de pescador: ampliada hasta la barbilla (cara cubierta con panuelo).
+d140.jpg,True,1,0,1,0,1,False,#1 cortaba lo alto del gorro de piel y sobraba a la derecha: ajustada del gorro a la barbilla (gorro de pelo = cabeza descubierta).
+d141.jpg,True,1,0,1,0,1,False,"#1 terminaba en la nariz: ampliada a la cabeza calva entera hasta la barbilla (desde el craneo, sin contar las gafas de sol apoyadas encima)."
+d142.jpg,True,1,0,1,0,1,False,#1 estaba sobre las gafas de sol de la coronilla: ampliada a la cabeza calva entera hasta la barbilla.
+d143.jpg,True,3,0,3,0,3,False,"#1 y #3 bajaban hasta el torso (ajustadas a la cabeza, de pelo a barbilla); #2 dejaba fuera la parte trasera del pelo (ajustada de oreja a nuca)."
+d144.jpg,True,8,4,4,3,7,False,"Faltaban las cabezas de los dos hombres principales (canoso con gafas y calvo) y la del canoso de espaldas a la derecha; #4 era un espejo/ojo de buey, #7/#8 duplicados sobre el espejo; #3 duplicaba #5; ajustadas #1,#2,#5,#6 hasta la barbilla. La camarera del borde izquierdo está cortada a la mitad (no se anota)."
+d145.jpg,True,1,0,1,0,1,False,#1 solo cubría la parte alta derecha; ajustada a la cabeza calva entera hasta la barba.
+d146.jpg,True,1,0,1,0,1,False,#1 incluía hombros y torso; ajustada a la cabeza.
+d147.jpg,True,4,0,4,0,4,False,Las 4 cabezas estaban; #1 y #3 incluían torso y #2/#4 cortaban la barbilla: ajustadas. #1 lleva gorra (cabeza descubierta).
+d148.jpg,True,1,0,1,0,1,False,#1 bajaba hasta el cuello de la camisa y sobraba por la derecha; ajustada a la cabeza.
+d149.jpg,True,1,0,1,0,1,False,#1 cortaba a la altura de los ojos; ampliada hasta la barbilla.
+d150.jpg,True,1,0,1,0,1,False,#1 algo holgada (incluía cuello); ajustada a la cabeza.
+d151.jpg,True,1,0,1,0,1,False,#1 solo cubría frente y ojos; ampliada a la cabeza entera de oreja a oreja hasta la barbilla estimada (se excluye la barba larga por debajo).
+d152.jpg,True,1,0,1,0,1,False,#1 cortaba a la altura de las gafas; ampliada hasta la barbilla. El casco blanco (tipo escalada) que lleva colgado en la mano no se anota.
+d153.jpg,True,2,1,1,0,1,False,"#1 cortaba a la altura de las gafas; ampliada hasta la barbilla. #2 era una mancha desenfocada del fondo, no se distingue cabeza."
+d154.jpg,True,4,1,3,1,4,False,"#4 era cielo; ajustadas #1 (niño cortado por el borde inferior), #2 (mujer tapada en parte por el poste) y #3 (sin torso). Añadido el chaleco amarillo alta visibilidad de la persona cortada por el borde derecho (su cabeza queda fuera de la foto, no se anota)."
+d155.jpg,True,1,0,1,0,1,False,#1 cortaba a la altura de los ojos; ampliada a la cabeza entera (orejas y barbilla).
+d156.jpg,True,0,0,0,1,1,False,No había ninguna caja: añadida la cabeza calva del hombre bajo la ducha. Las figuras del fondo están borrosas tras el agua y las de los bordes tienen la cabeza fuera de la foto (no se anotan).
+d157.jpg,True,2,1,1,0,1,False,#1 y #2 duplicadas sobre la misma cabeza: se borra #1 (cortaba en la nariz) y se ajusta #2 a la cabeza sin el cuello/camiseta.
+d158.jpg,True,2,0,2,0,2,False,#2 estaba casi entera sobre el fondo: movida a la cabeza calva del corredor; #1 (mujer) solo cubría pelo y oreja: ampliada a toda la cabeza.
+d159.jpg,True,2,1,1,0,1,False,#1 cortaba en las gafas: ampliada hasta la barbilla; #2 estaba sobre la chaqueta.
+d160.jpg,True,1,0,1,0,1,False,#1 solo cubría las gafas de soldador sobre la frente: ampliada a la cabeza. El mono amarillo no es prenda reflectante (sin chaleco); las gafas no son casco.
+d161.jpg,True,1,0,1,0,1,False,"#1 casi correcta; ensanchada un poco para incluir la oreja derecha y la barba lateral (abajo hasta la barbilla estimada, sin la barba larga)."
+d162.jpg,True,1,0,1,0,1,False,#1 cortaba en las gafas: ampliada hasta la barbilla. Las gorras blancas de los bordes inferiores son de personas tapadas casi por completo (no se anotan).
+d163.jpg,True,1,0,1,0,1,False,#1 cortaba en la nariz y excluía orejas: ampliada a la cabeza entera hasta la barbilla.
+d164.jpg,True,1,0,1,0,1,False,#1 cortaba en la nariz y excluía las orejas: ampliada a la cabeza entera hasta la barbilla.
+d165.jpg,True,1,0,1,0,1,False,#1 cortaba lo alto de la cabeza y bajaba al cuello de la camisa: ajustada.
+d166.jpg,True,11,3,8,0,8,False,"#10 cubría el torso de la mujer rubia y #6 solo su frente: #6 ajustada a su cabeza, #10 borrada. #8 (figura oscura sin cara) y #11 (demasiado pequeña) borradas. Resto de cajas ajustadas a pelo+barbilla. El resto del público del fondo está demasiado tapado/pequeño."
+d167.jpg,True,3,0,3,0,3,False,"Las 3 cabezas estaban pero mal puestas: #1 cortaba en las gafas, #3 estaba sobre la cara/hombro del orador (movida al hombre de la derecha), #2 solo cubría el pelo del hombre de la izquierda (ampliada a su cabeza, cortada por el borde y tapada en parte por el orador)."
+d168.jpg,True,1,0,1,0,1,False,#1 cortaba en la nariz: ampliada hasta la barbilla y la oreja.
+d169.jpg,True,1,0,1,0,1,False,#1 dejaba fuera la oreja izquierda y la barbilla: ajustada. La persona tras el hombro derecho está casi tapada (no se anota).
+d170.jpg,True,2,0,2,0,2,False,#1 incluía el torso del hombre de la derecha: ajustada a su cabeza; #2 algo holgada: ajustada.
+d171.jpg,True,1,0,1,0,1,False,#1 cortaba en las gafas: ampliada a la cabeza entera hasta la barbilla.
+d172.jpg,True,3,1,2,2,4,False,"#1 y #2 duplicadas sobre el hombre de gafas (se borra #1, se ajusta #2); #3 estaba sobre la pared, movida a la mujer del borde izquierdo. Añadidas las cabezas de los dos hombres de perfil de la derecha (uno cortado por el borde)."
+d173.jpg,True,1,0,1,0,1,False,#1 cortaba en las gafas: ampliada a la cabeza entera hasta la barbilla.
+d174.jpg,True,1,0,1,0,1,False,#1 cortaba en la nariz y excluía la mitad izquierda: ampliada a la cabeza entera.
+d175.jpg,True,1,0,1,0,1,False,#1 cortaba en la boca y excluía el lado izquierdo: ampliada a la cabeza entera.
+d176.jpg,True,1,0,1,0,1,False,#1 cortaba en las gafas: ampliada a la cabeza entera (orejas y barbilla con perilla).
+d177.jpg,True,1,0,1,0,1,False,#1 cortaba en las gafas: ampliada hasta la barbilla.
+d178.jpg,True,1,0,1,0,1,False,#1 solo cubría la parte central de la cara: ampliada a la cabeza entera.
+d179.jpg,True,2,0,2,0,2,False,Ambas cajas cortaban a la altura de los ojos: ampliadas hasta la barbilla.
+d180.jpg,True,1,0,1,0,1,False,#1 cortaba la barbilla/barba y la oreja izquierda: ajustada a la cabeza entera.
+d181.jpg,True,1,0,1,0,1,False,#1 solo cubría la mitad superior de la cabeza: ajustada hasta la barbilla y orejas.
+d182.jpg,True,1,0,1,0,1,False,#1 solo cubría el cráneo hasta las gafas: ajustada hasta la barbilla y orejas.
+d183.jpg,True,1,0,1,0,1,False,#1 algo holgada (incluía cuello): ajustada a la cabeza.
+d184.jpg,True,2,0,2,0,2,False,"#1 incluía el torso: ajustada a la cabeza. #2 estaba sobre el follaje: movida a la cabeza del hombre de la derecha (cortado por el borde, cara visible)."
+d185.jpg,True,4,1,3,0,3,False,#1 incluía hombros y #2/#3 cortaban la cara: ajustadas a la cabeza entera. #4 era una mancha oscura borrosa en primer plano (no se reconoce cabeza): borrada.
+d186.jpg,True,2,0,2,0,2,False,#1 solo cubría la calva hasta las gafas y #2 cortaba la cara: ambas ajustadas a la cabeza entera hasta la barbilla.
+d187.jpg,True,2,0,1,0,2,False,#1 bajaba hasta el cuello/capucha: ajustada a la cabeza. Chaleco #2 correcto.
+d188.jpg,True,4,0,2,0,4,False,#1 cortaba la cara (barbilla con mascarilla): ajustada. #2 estaba sobre el brazo/bolsa: movida a la cabeza con moño de la mujer de espaldas. Chalecos correctos.
+d189.jpg,True,7,2,3,0,5,False,#1 (cardenal) y #3 (hombre de pelo rizado) incluían torso/fondo: ajustadas a la cabeza. #2 estaba sobre el pelo/hombro: movida a la cabeza del hombre de la izquierda (cortada arriba). #4 y #5 son cabezas cortadas por el borde superior a la altura de ojos/oreja: no se puede saber si llevan casco (el de la derecha lleva chaleco amarillo): borradas. Chalecos #6 y #7 correctos.
+d190.jpg,True,16,3,9,1,14,False,"#1 es un casco rojo de obra (era clase cabeza): cambiado a casco. Añadido el casco azul del trabajador tapado por el plástico. #5 (plástico), #8 (cámara/manos del fotógrafo) y #11 (estatua) borradas. #2, #4 (mujer de gafas en la cabeza), #6, #9, #10, #12, #13 ajustadas a las cabezas reales; #16 ampliado al chaleco entero."
+d191.jpg,True,2,0,1,0,2,False,#1 dejaba fuera la parte trasera del pelo/oreja e incluía fondo a la derecha: ajustada. Chaleco (peto reflectante) #2 correcto.
+d192.jpg,True,2,0,2,0,2,False,#1 cortaba la coleta: ampliada. #2 bajaba hasta el pantalón corto: recortado al peto reflectante.
+d193.jpg,True,8,2,5,0,6,False,"#1 estaba sobre el cuello/espalda del chico de la derecha: movida a su cabeza. #4 (cabeza sobre el chaleco) borrada; #7 era la parte alta del mismo chaleco que #5: borrada y #5 ampliado a todo el chaleco. #2, #3 ajustadas a la cabeza completa; #8 recortado a la parte visible del chaleco de la chica (no solapa el del chico)."
+d194.jpg,True,4,0,2,0,4,False,#1 cortaba nariz y barbilla y #2 solo cubría la mitad derecha del pelo de la chica de espaldas: ambas ajustadas a la cabeza entera. Chalecos correctos.
+d195.jpg,True,4,0,2,0,4,False,#1 solo llegaba a las gafas y #2 cortaba la barbilla (mirando abajo): ajustadas hasta la barbilla. Chalecos correctos.
+d196.jpg,True,6,1,4,0,5,False,"#6 era el maillot rosa/blanco del ciclista (no reflectante): borrado. #3 cabeza con casco de ciclista (sigue clase 2) ampliada hasta la barbilla; #1 (gorra), #2 y #4 ajustadas a la cabeza entera hasta la barbilla. Chaleco #5 correcto."
+d197.jpg,True,18,0,8,0,18,False,"Ocho voluntarios de espaldas (gorros de lana = clase 2): cajas de cabeza ajustadas, sobre todo #4 (desplazada) y #3/#6/#1 (cortadas). #9 y #10 son peatones lejanos sin casco (se dejan). Los 8 chalecos correctos."
+d198.jpg,True,4,2,2,0,2,False,"#1 (trabajador con gorra plana, clase 2) movida y ajustada a la cabeza. #4 chaleco ajustado al torso. #2 era un peatón lejano borroso (no se distingue la cabeza) y #3 ropa de una persona cortada por el borde derecho sin cabeza: borradas."
+d199.jpg,True,31,2,17,3,32,False,"Foto de grupo: casi todas las cajas de cabeza estaban desplazadas o cortadas (solo cubrían frente/pelo); reajustadas cara a cara. #1 (fondo vacío) y #20 (fragmento duplicado de la cabeza de #19) borradas. Añadidas la cabeza del hombre de camiseta gris (sin caja), la del hombre de azul cortado por el borde derecho y el chaleco naranja del hombre de camisa blanca de la izquierda. #10 es el hombre de gorra (clase 2). Chalecos existentes correctos."
+d200.jpg,True,14,2,9,0,12,False,Gorras y gorra de revisor = clase 2. #1 (barbudo) y #4 (hombre de gorra caqui) solo cubrían la gorra: ampliadas hasta la barbilla; #11 (gorra negra de revisor) ampliada a toda la cabeza; resto de cabezas ajustadas. #10 estaba sobre el pecho/bufanda rosa y #14 sobre la chaqueta rosa con bolso (no es chaleco): borradas. Chalecos #12 y #13 correctos.
+d201.jpg,True,19,2,8,2,19,False,"Nadie lleva casco de obra; #10 es casco de ciclista (clase 2). #13 duplicaba a #11 (persona de gafas tras el joven): borrada. #17 estaba sobre el fardo de chalecos que lleva en la mano el hombre del fondo: borrado. Añadidos el chaleco naranja del ciclista y el de la chica rubia del fondo. #1 (solo frente), #4 (bajaba al cuello), #7 (desplazada) y demás cabezas ajustadas hasta la barbilla."
+d202.jpg,True,14,1,7,3,16,False,"Cuatro personas de espaldas: #1 y #2 eran enormes (incluían espalda): ajustadas a las cabezas de la derecha y del de gafas; #10 estaba sobre el codo: movida a la cabeza de la chica de la izquierda; añadida la cabeza del tercero (sin caja). Fondo: gente pequeña y borrosa; #4 (zona oscura sin cabeza clara) borrada, #7 ajustada, añadidas dos cabezas del fondo. Chalecos correctos."
+d203.jpg,True,2,0,0,0,2,False,sin cambios
+d204.jpg,True,6,0,0,0,6,False,sin cambios
+d205.jpg,True,23,1,0,1,23,False,"#11 era un objeto naranja del fondo (no es casco): borrada. Añadido el casco blanco de la persona entre #9 y #12 (tapado por la etiqueta, sin caja). Resto de cascos y chalecos correctos."
+d206.jpg,True,11,1,2,1,11,False,Faltaba el casco blanco de ala ancha de la mujer de delante: añadido. #6 duplicaba a #5 (casco de la persona de detrás): borrada y #5 ajustada. #11 subía hasta el chaleco de la persona de detrás: ajustado al chaleco de la mujer. El casco cortado por el borde derecho (detrás de #3) está tapado en más de la mitad: no se anota.
+d207.jpg,True,2,0,2,0,2,False,Gorra militar = clase 2. #1 y #2 cortaban la cara (mirando abajo): ampliadas hasta la barbilla.
+d208.jpg,True,14,2,6,0,12,False,"Policías de espaldas: #9 lleva gorra de policía (clase 2), ajustada a toda la cabeza; #1 incluía hombro/cuello: ajustada. #10 era la cabeza de una estatua sobre la columna y #12 un punto sin cabeza reconocible: borradas. Cabezas del público del fondo (#4, #5, #6, #8) ajustadas. Chalecos correctos."
+d209.jpg,True,21,3,11,4,22,False,"Marcha ciclista: gorras y cascos de bici = clase 2. #1 (niña) solo cubría la gorra: ampliada a la cabeza; #9 y el resto de cabezas del fondo ajustadas. #12 (tronco del árbol) y #11 (cabeza tapada por el manillar) borradas; #21 abarcaba dos personas y duplicaba el chaleco #19: borrado. Añadidos el ciclista con casco de bici de la izquierda y su chaleco, y los chalecos (mitad superior visible) de los dos señores del fondo a la derecha."
+d210.jpg,True,5,2,2,1,4,False,"#5 (gorro de lana, clase 2) incluía hombro/espalda: ajustada a la cabeza. #3 era material del carrito y #4 un punto lejano sin cabeza distinguible: borradas. Añadida la cabeza con casco de moto (clase 2) del motorista de la derecha. El chaleco naranja de mototaxi no tiene bandas reflectantes visibles: no se anota como chaleco (chaleco=no)."

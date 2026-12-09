@@ -1,5 +1,5 @@
 import hashlib,collections
-E0="/run/media/ajag/F48E5C6B8E5C287E/MAESTRIA/vision por computadora/TRABAJO GRUPAL/experimento/"
+E0="/Users/agaj/Maestria/01_MAESTRIA/vision por computadora/TRABAJO GRUPAL/experimento/"
 R=E0+'dataset_unificado/'
 h=collections.defaultdict(list)
 for s in('train','val','test'):

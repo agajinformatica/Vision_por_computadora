@@ -1,0 +1,22 @@
+{
+  "id": "agajarnold/epp-verificador-s42",
+  "title": "EPP verificador s42",
+  "code_file": "epp-verificador-s42.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "agajarnold/epp-casco-chaleco-yolo26",
+    "mugheesahmad/sh17-dataset-for-ppe-detection"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "agajarnold/epp-yolo-semilla-42",
+    "agajarnold/epp-grupos-sh17"
+  ],
+  "model_sources": []
+}

@@ -2,7 +2,7 @@ import os,sys,numpy as np,torch
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
 torch.set_num_threads(3)
-E0="/run/media/ajag/F48E5C6B8E5C287E/MAESTRIA/vision por computadora/TRABAJO GRUPAL/experimento/"
+E0="/Users/agaj/Maestria/01_MAESTRIA/vision por computadora/TRABAJO GRUPAL/experimento/"
 R=E0+'dataset_unificado/'
 paths=[]
 for s in('train','val','test'):

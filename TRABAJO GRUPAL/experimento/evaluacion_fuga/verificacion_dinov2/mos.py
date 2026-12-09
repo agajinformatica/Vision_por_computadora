@@ -1,6 +1,6 @@
 import json,numpy as np
 from PIL import Image,ImageDraw
-E0="/run/media/ajag/F48E5C6B8E5C287E/MAESTRIA/vision por computadora/TRABAJO GRUPAL/experimento/"
+E0="/Users/agaj/Maestria/01_MAESTRIA/vision por computadora/TRABAJO GRUPAL/experimento/"
 R=E0+'dataset_unificado/'
 d=json.load(open('res.json'));P=d['paths'];SP=['train','val','test']
 def mosaic(pairs,out,cols=3,w=200):

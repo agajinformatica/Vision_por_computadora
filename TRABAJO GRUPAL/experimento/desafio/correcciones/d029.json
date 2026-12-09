@@ -1,0 +1,10 @@
+{"borrar": [9, 10],
+ "cambiar": {"2": [2, 100, 1172, 198, 1262],
+             "3": [0, 512, 365, 572, 412],
+             "4": [2, 81, 1107, 92, 1120],
+             "5": [2, 1080, 1111, 1096, 1131],
+             "6": [2, 1022, 1110, 1038, 1132],
+             "7": [2, 59, 1098, 70, 1112],
+             "8": [2, 1105, 1143, 1172, 1215]},
+ "anadir": [],
+ "nota": "Los peatones y el chico de la sudadera no llevan casco: #2, #4, #5, #6, #7 y #8 pasan a cabeza descubierta (clase 2) y se ajustan; #9 y #10 borrados (cabezas del fondo irreconocibles). #3 ajustado al casco blanco del de la escalera (el objeto amarillo de al lado no es un casco)."}

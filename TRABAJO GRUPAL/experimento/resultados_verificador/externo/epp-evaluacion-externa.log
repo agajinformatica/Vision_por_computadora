@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":15.431230863,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":15.431285446,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":15.43129484,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings\n"}
+,{"stream_name":"stdout","time":18.542532082,"data":"[   0.0 min] SH17: /kaggle/input/datasets/mugheesahmad/sh17-dataset-for-ppe-detection | grupos: /kaggle/input/notebooks/agajarnold/epp-grupos-sh17 | desafío: /kaggle/input/epp-desafio-cabezas | corpus: /kaggle/input/datasets/agajarnold/epp-casco-chaleco-yolo26\n"}
+,{"stream_name":"stdout","time":27.54244101,"data":"[   0.2 min] A · candidatos de la prueba de SH17, semilla 42\n"}
+,{"stream_name":"stdout","time":526.055471612,"data":"[   8.5 min] matriz [[94, 11], [31, 294]] | publicada [[94, 11], [31, 294]]\n"}
+,{"stream_name":"stdout","time":527.06962827,"data":"[   8.5 min] A listo\n"}
+,{"stream_name":"stdout","time":2403.141632956,"data":"[  39.8 min] fuga desafío↔corpus: 6 de 210 (corpus: 20944 imágenes)\n"}
+,{"stream_name":"stdout","time":2403.419371143,"data":"[  39.8 min] E3 · semilla 42\n"}
+,{"stream_name":"stdout","time":2426.05824679,"data":"[  40.2 min] E3 42 {'sin_verificador': {'n': 451, 'tasa': 0.30376940133037694}, 'con_verificador': {'n': 451, 'tasa': 0.06208425720620843}, 'umbral_alto': {'n': 451, 'tasa': 0.29490022172949004}}\n"}
+,{"stream_name":"stdout","time":2428.322262857,"data":"[  40.2 min] E3 · semilla 7\n"}
+,{"stream_name":"stdout","time":2437.629448827,"data":"[  40.4 min] E3 7 {'sin_verificador': {'n': 451, 'tasa': 0.30598669623059865}, 'con_verificador': {'n': 451, 'tasa': 0.050997782705099776}, 'umbral_alto': {'n': 451, 'tasa': 0.29711751662971175}}\n"}
+,{"stream_name":"stdout","time":2439.496080621,"data":"[  40.4 min] E3 · semilla 123\n"}
+,{"stream_name":"stdout","time":2448.82668889,"data":"[  40.5 min] E3 123 {'sin_verificador': {'n': 451, 'tasa': 0.31042128603104213}, 'con_verificador': {'n': 451, 'tasa': 0.04656319290465632}, 'umbral_alto': {'n': 451, 'tasa': 0.31042128603104213}}\n"}
+,{"stream_name":"stdout","time":2450.665878868,"data":"[  40.6 min] E3 · semilla 2026\n"}
+,{"stream_name":"stdout","time":2460.295781507,"data":"[  40.7 min] E3 2026 {'sin_verificador': {'n': 451, 'tasa': 0.3215077605321508}, 'con_verificador': {'n': 451, 'tasa': 0.04656319290465632}, 'umbral_alto': {'n': 451, 'tasa': 0.3148558758314856}}\n"}
+,{"stream_name":"stdout","time":2460.351402312,"data":"[  40.7 min] listo\n"}
+,{"stream_name":"stderr","time":2467.852173565,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2467.852209812,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2468.144362161,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2468.144389852,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2469.026230739,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2470.268324087,"data":"[NbConvertApp] Writing 456395 bytes to __results__.html\n"}
+]

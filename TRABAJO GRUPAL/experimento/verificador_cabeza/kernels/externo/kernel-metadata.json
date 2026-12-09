@@ -1,0 +1,30 @@
+{
+  "id": "agajarnold/epp-evaluacion-externa",
+  "title": "EPP evaluacion externa",
+  "code_file": "epp-evaluacion-externa.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "agajarnold/epp-casco-chaleco-yolo26",
+    "mugheesahmad/sh17-dataset-for-ppe-detection",
+    "agajarnold/epp-desafio-cabezas"
+  ],
+  "kernel_sources": [
+    "agajarnold/epp-grupos-sh17",
+    "agajarnold/epp-yolo-semilla-42",
+    "agajarnold/epp-yolo-semilla-7",
+    "agajarnold/epp-yolo-semilla-123",
+    "agajarnold/epp-yolo-semilla-2026",
+    "agajarnold/epp-verificador-s42",
+    "agajarnold/epp-verificador-s7",
+    "agajarnold/epp-verificador-s123",
+    "agajarnold/epp-verificador-s2026"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

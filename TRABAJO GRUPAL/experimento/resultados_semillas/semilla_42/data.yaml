@@ -1,0 +1,8 @@
+path: /kaggle/input/datasets/agajarnold/epp-casco-chaleco-yolo26
+train: /kaggle/working/listas/train.txt
+val: /kaggle/working/listas/val.txt
+test: /kaggle/working/listas/test.txt
+nc: 2
+names:
+  0: casco
+  1: chaleco

@@ -5,7 +5,12 @@ Expone:
     GET  /salud      estado del servicio y del modelo
     POST /detectar   recibe una imagen, devuelve las detecciones en JSON
     GET  /           interfaz web de demostración
+
+Segunda etapa opcional (verificador de cabeza, experimento/verificador_cabeza): si existe
+pesos/verificador.pt y pesos/verificador.json ({"theta": θ, "semilla": S}), cada caja «casco» se
+recorta igual que en el entrenamiento y se descarta si p(sin_casco) >= θ. El detector no cambia.
 """
+import json
 import io
 import os
 import time
@@ -15,11 +20,15 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse
 
 PESOS = Path(os.getenv("PESOS", "/app/pesos/best.pt"))
+PESOS_VERIF = Path(os.getenv("PESOS_VERIFICADOR", str(PESOS.parent / "verificador.pt")))
+CONF_VERIF = PESOS_VERIF.with_suffix(".json")
+CONTEXTO, IMGSZ_CLS = 1.6, 128          # iguales que en 09_verificador_cabeza.py
 UMBRAL = float(os.getenv("UMBRAL", "0.25"))
 CLASES = {0: "casco", 1: "chaleco"}
 
 app = FastAPI(title="Detección de EPP · YOLO26", version="0.2.0")
 _modelo = None
+_verif = None
 
 
 def modelo():
@@ -33,6 +42,33 @@ def modelo():
     return _modelo
 
 
+def verificador():
+    """(modelo, θ) del verificador, o None si no está instalado."""
+    global _verif
+    if _verif is None:
+        if not (PESOS_VERIF.exists() and CONF_VERIF.exists()):
+            return None
+        from ultralytics import YOLO
+        _verif = (YOLO(str(PESOS_VERIF)), float(json.loads(CONF_VERIF.read_text())["theta"]))
+    return _verif
+
+
+def recorte(img_bgr, caja):
+    """Misma función que en el entrenamiento: cuadrado de CONTEXTO × lado mayor, relleno gris 114, 128 px."""
+    import cv2
+    import numpy as np
+    x1, y1, x2, y2 = caja
+    lado = max(x2 - x1, y2 - y1, 2) * CONTEXTO
+    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+    a, b, L = int(round(cx - lado / 2)), int(round(cy - lado / 2)), int(round(lado))
+    H, W = img_bgr.shape[:2]
+    lienzo = np.full((L, L, 3), 114, np.uint8)
+    xa, ya, xb, yb = max(a, 0), max(b, 0), min(a + L, W), min(b + L, H)
+    if xb > xa and yb > ya:
+        lienzo[ya - b:yb - b, xa - a:xb - a] = img_bgr[ya:yb, xa:xb]
+    return cv2.resize(lienzo, (IMGSZ_CLS, IMGSZ_CLS), interpolation=cv2.INTER_AREA)
+
+
 @app.get("/salud")
 def salud():
     return {
@@ -42,20 +78,22 @@ def salud():
         "modelo_cargado": _modelo is not None,
         "umbral": UMBRAL,
         "clases": CLASES,
+        "verificador": json.loads(CONF_VERIF.read_text()) if CONF_VERIF.exists() and PESOS_VERIF.exists() else None,
     }
 
 
 @app.post("/detectar")
-async def detectar(imagen: UploadFile = File(...), conf: float = Form(None)):
+async def detectar(imagen: UploadFile = File(...), conf: float = Form(None), verificar: bool = Form(True)):
     if not (imagen.content_type or "").startswith("image/"):
         raise HTTPException(400, "El archivo debe ser una imagen.")
     datos = await imagen.read()
     if not datos:
         raise HTTPException(400, "La imagen está vacía.")
 
-    from PIL import Image
+    from PIL import Image, ImageOps
     try:
-        img = Image.open(io.BytesIO(datos)).convert("RGB")
+        # exif_transpose: las fotos de celular traen la orientación en EXIF; el entrenamiento la aplicaba
+        img = ImageOps.exif_transpose(Image.open(io.BytesIO(datos))).convert("RGB")
     except Exception:
         raise HTTPException(400, "No se pudo decodificar la imagen.")
 
@@ -63,7 +101,6 @@ async def detectar(imagen: UploadFile = File(...), conf: float = Form(None)):
 
     t0 = time.perf_counter()
     res = modelo().predict(img, conf=umbral, verbose=False)[0]
-    ms = (time.perf_counter() - t0) * 1000
 
     det = []
     for c in res.boxes:
@@ -73,6 +110,22 @@ async def detectar(imagen: UploadFile = File(...), conf: float = Form(None)):
             "confianza": round(float(c.conf), 3),
             "caja": {"x1": x1, "y1": y1, "x2": x2, "y2": y2},
         })
+
+    # Segunda etapa: descartar los «casco» que el verificador ve como cabeza descubierta
+    descartadas, v = [], (verificador() if verificar else None)
+    if v and any(d["clase"] == "casco" for d in det):
+        import numpy as np
+        mod, theta = v
+        bgr = np.ascontiguousarray(np.asarray(img)[:, :, ::-1])
+        cascos = [d for d in det if d["clase"] == "casco"]
+        crops = [recorte(bgr, (d["caja"]["x1"], d["caja"]["y1"], d["caja"]["x2"], d["caja"]["y2"])) for d in cascos]
+        i_sin = {n: i for i, n in mod.names.items()}["sin_casco"]
+        for d, r in zip(cascos, mod.predict(crops, imgsz=IMGSZ_CLS, verbose=False)):
+            d["p_sin_casco"] = round(float(r.probs.data[i_sin]), 3)
+            if d["p_sin_casco"] >= theta:
+                descartadas.append(d)
+        det = [d for d in det if d not in descartadas]
+    ms = (time.perf_counter() - t0) * 1000
     det.sort(key=lambda d: -d["confianza"])
 
     return {
@@ -83,6 +136,8 @@ async def detectar(imagen: UploadFile = File(...), conf: float = Form(None)):
         "total": len(det),
         "por_clase": {v: sum(1 for d in det if d["clase"] == v) for v in CLASES.values()},
         "detecciones": det,
+        "verificador": {"activo": bool(v), "theta": v[1] if v else None,
+                        "descartadas": descartadas},
     }
 
 
@@ -397,10 +452,12 @@ PAGINA = """<!doctype html>
   }
 
   function pintarResultado(d) {
-    dibujar(d.detecciones);
+    const desc = (d.verificador && d.verificador.descartadas) || [];
+    dibujar(d.detecciones, desc);
     $('nCasco').textContent   = d.por_clase.casco ?? 0;
     $('nChaleco').textContent = d.por_clase.chaleco ?? 0;
-    $('tiempo').textContent = `${d.dimensiones.ancho}×${d.dimensiones.alto} px · ${d.ms_inferencia} ms`;
+    $('tiempo').textContent = `${d.dimensiones.ancho}×${d.dimensiones.alto} px · ${d.ms_inferencia} ms`
+      + (d.verificador && d.verificador.activo ? ` · verificador: ${desc.length} descartada(s)` : '');
 
     const lista = $('lista');
     lista.innerHTML = '';
@@ -418,7 +475,7 @@ PAGINA = """<!doctype html>
     }
   }
 
-  function dibujar(dets) {
+  function dibujar(dets, desc = []) {
     if (!imagenActual) return;
     const maxAncho = 900;
     const esc = Math.min(1, maxAncho / imagenActual.width);
@@ -431,6 +488,21 @@ PAGINA = """<!doctype html>
     ctx.lineWidth = grosor;
     ctx.font = `600 ${tam}px system-ui, sans-serif`;
     ctx.textBaseline = 'alphabetic';
+
+    // cajas que el verificador descartó (cabeza sin casco): gris punteado
+    ctx.setLineDash([grosor * 3, grosor * 2]);
+    desc.forEach(det => {
+      const x = det.caja.x1 * esc, y = det.caja.y1 * esc;
+      ctx.strokeStyle = '#9ca3af';
+      ctx.strokeRect(x, y, (det.caja.x2 - det.caja.x1) * esc, (det.caja.y2 - det.caja.y1) * esc);
+      const txt = `sin casco ${(det.p_sin_casco * 100).toFixed(0)}%`;
+      const altoTxt = tam * 1.5, yEtiq = y - altoTxt < 0 ? y : y - altoTxt;
+      ctx.fillStyle = '#6b7280';
+      ctx.fillRect(x, yEtiq, ctx.measureText(txt).width + tam * 0.7, altoTxt);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(txt, x + tam * 0.35, yEtiq + altoTxt * 0.72);
+    });
+    ctx.setLineDash([]);
 
     dets.forEach(det => {
       const c = COLOR[det.clase] || '#888';

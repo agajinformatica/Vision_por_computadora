@@ -1,0 +1,17 @@
+{
+  "id": "agajarnold/epp-grupos-sh17",
+  "title": "EPP grupos SH17",
+  "code_file": "epp-grupos-sh17.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "mugheesahmad/sh17-dataset-for-ppe-detection"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

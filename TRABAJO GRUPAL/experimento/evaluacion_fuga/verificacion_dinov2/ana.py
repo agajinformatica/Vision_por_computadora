@@ -1,5 +1,5 @@
 import glob,numpy as np,json,torch
-E0="/run/media/ajag/F48E5C6B8E5C287E/MAESTRIA/vision por computadora/TRABAJO GRUPAL/experimento/"
+E0="/Users/agaj/Maestria/01_MAESTRIA/vision por computadora/TRABAJO GRUPAL/experimento/"
 paths=[];sp=[]
 for i,s in enumerate(('train','val','test')):
     L=[l.strip() for l in open(E0+f'particiones_grupos/{s}.txt') if l.strip()];paths+=L;sp+=[i]*len(L)

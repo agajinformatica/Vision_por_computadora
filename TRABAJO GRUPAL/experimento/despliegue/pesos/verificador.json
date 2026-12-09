@@ -1,0 +1,6 @@
+{
+ "theta": 0.311076,
+ "semilla": 42,
+ "origen": "resultados_verificador/semilla_42/resultados_verificador_s42.json (umbral.theta)",
+ "hardware_entrenamiento": "Tesla T4"
+}

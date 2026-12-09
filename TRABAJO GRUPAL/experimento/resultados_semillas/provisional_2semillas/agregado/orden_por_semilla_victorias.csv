@@ -1,0 +1,3 @@
+metrica,n_semillas,victorias_yolov8n,victorias_yolo11n,victorias_yolo26n,rango_medio_yolov8n,rango_medio_yolo11n,rango_medio_yolo26n
+mAP50-95,2,0,0,2,3.0,2.0,1.0
+AP50-95_chaleco,2,0,0,2,3.0,2.0,1.0
