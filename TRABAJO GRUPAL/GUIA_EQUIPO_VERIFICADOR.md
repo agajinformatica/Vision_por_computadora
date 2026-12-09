@@ -94,7 +94,26 @@ Láminas del 2 de diciembre (`recomendaciones del docente/`). Todas se responden
   veces claro). Con verificador baja mucho pero sigue siendo el peor escenario (Tabla 7). Es lo honesto de
   decir: el verificador reduce el error, no lo elimina.
 - **«¿Y el chaleco?»** El verificador solo toca cajas de casco; el chaleco queda igual en las tres columnas
-  de la Tabla 7. Las falsas alarmas de chaleco en fotos sin chaleco siguen ahí y no las corrige esta etapa.
+  de la Tabla 7. Las falsas alarmas de chaleco en fotos sin chaleco siguen ahí y no las corrige esta etapa:
+  en el 15,6 % de las 144 fotos del desafío sin chaleco se predice al menos uno. Solo cuenta como chaleco la
+  prenda reflectante de seguridad (regla 8 de `verificador_cabeza/INSTRUCCIONES_ANOTACION_DESAFIO.md`), así que una chaqueta
+  deportiva o ropa de colores con franjas marcada como chaleco es un error, no un acierto. En la demo se ve con
+  la foto `d154`: acierta los 0 cascos y el chaleco reflectante de la derecha, pero marca como chaleco (57 %)
+  la chaqueta deportiva del hombre del centro. El modelo aprendió «color llamativo con franjas», no «material
+  reflectante».
+- **«¿Cómo lo resolverían?» (trabajo futuro)** Con un segundo verificador, igual al de cabezas pero para el
+  torso: recortar cada caja de chaleco y que un clasificador decida si es un chaleco de seguridad. Positivos:
+  recortes de chaleco del corpus. Negativos: torsos de personas sin chaleco, que SH17 permite sacar porque
+  anota persona (`person`) y chaleco (`safety-vest`) por separado. El conjunto de desafío ya tiene 215 cajas
+  de chaleco anotadas, así que sirve para medirlo sin anotar nada nuevo.
+- **«¿Cuánto costaría?»** En dinero, nada: el de cabezas se entrenó en la GPU T4 gratuita de Kaggle, unas 2,5 h
+  por semilla (148 min la semilla 42, según `epp-verificador-s42.log`), unas 10 h las cuatro, dentro de la cuota
+  semanal gratuita. En tiempo, unos 3 o 4 días: alrededor de 1 día para adaptar `09_verificador_cabeza.py`, el
+  entrenamiento de las 4 semillas, medio día para repetir E1, E2 y E3 y 1 o 2 días para actualizar el paper.
+  **El riesgo:** las prendas que confunden al modelo (chaquetas deportivas, ropa con franjas) casi no aparecen
+  en los datos de entrenamiento; si faltan ejemplos difíciles, habría que buscar y anotar fotos nuevas, y eso
+  añade días. Por eso no se hizo antes de la entrega: el error está medido y declarado, y el plan para
+  resolverlo está claro.
 - **«¿Usaron IA para anotar?»** Sí, y está declarado (método 2.7 y declaración final): revisión asistida por
   un modelo distinto del detector, con reglas escritas, y verificación humana de una muestra aleatoria.
 - **«¿La precisión del corpus es real?»** Está subestimada por la anotación parcial de Roboflow (88,4 % de
@@ -126,10 +145,11 @@ registro de cada número usado.
    evaluado en Kaggle con los cuatro verificadores sin reentrenar e integrado en el paper (2.7, 3.8, Tabla 7,
    Discusión, Limitaciones y Conclusiones). Huecos conocidos que conviene mencionar si preguntan: pocas fotos de
    calvos o sombreros con chaleco, y son fotos de Wikimedia, no de una obra concreta.
-2. **Demo: integrada en local, sin desplegar.** `despliegue/app.py` ya carga el verificador si existen
-   `pesos/verificador.pt` y `verificador.json` (θ de la semilla 42) y dibuja en gris punteado las cajas que
-   descarta. Los pesos finales ya están (`pesos/verificador.pt`, θ = `umbral.theta` de la semilla 42).
-   Subirla al servidor es decisión del equipo: los comandos están en `despliegue/LEEME.md`.
+2. **Demo: desplegada (9 dic).** El servidor (http://213.136.69.236:8090/) carga el verificador de la semilla
+   42 (θ = 0,311076) y dibuja en gris punteado las cajas que descarta. Probada con `d033` (calvo de cerca: el
+   detector marca casco y el verificador lo descarta, «sin casco 92 %») y `d154` (calvo con chaleco: ver «¿Y el
+   chaleco?»). La primera foto tarda unos 20 s porque el modelo se carga en ese momento: conviene subir una antes
+   de exponer.
 3. **Presentación.** Añadir una lámina con la Tabla 5 y otra con los peores casos (Figura 5).
 4. **Revisión del paper v4** en Word: paginación y que ninguna tabla quede separada de su título.
 5. **(Opcional) Auditar el ruido de SH17.** Revisar a ojo las cabezas «descubiertas» de la prueba que el
