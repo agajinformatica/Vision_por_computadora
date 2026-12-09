@@ -27,3 +27,21 @@ TRABAJO GRUPAL/experimento/subida_kaggle/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Entorno virtual local
+.venv/
+
+# ─── Conjunto de desafío y resultados: solo lo liviano y propio ──────
+# Las fotos del desafío (Wikimedia Commons, con personas) y sus copias dibujadas no se publican aquí:
+# están en el dataset privado de Kaggle agajarnold/epp-desafio-cabezas; el origen y la licencia de cada
+# foto están en desafio/creditos.csv. Anotaciones, correcciones y verificación humana sí se versionan.
+TRABAJO GRUPAL/experimento/desafio/images/
+TRABAJO GRUPAL/experimento/desafio/revision/
+TRABAJO GRUPAL/experimento/desafio/revision_propuesta/
+TRABAJO GRUPAL/experimento/desafio/verificacion_humana/*.jpg
+TRABAJO GRUPAL/experimento/desafio_bruto/
+TRABAJO GRUPAL/kaggle_datasets/
+# Mosaicos de imágenes de terceros y predicciones crudas (se regeneran desde los kernels de Kaggle)
+TRABAJO GRUPAL/experimento/resultados_semillas/**/*.jpg
+TRABAJO GRUPAL/experimento/resultados_verificador/**/*.jpg
+TRABAJO GRUPAL/experimento/resultados_semillas/**/*.json.gz

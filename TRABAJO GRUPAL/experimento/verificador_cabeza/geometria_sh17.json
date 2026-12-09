@@ -1,0 +1,26 @@
+{
+ "imagenes": 8099,
+ "cascos": 927,
+ "cabezas": 11985,
+ "fraccion_del_casco_dentro_de_su_cabeza": {
+  "5": 0.0,
+  "25": 0.75,
+  "50": 0.881,
+  "75": 0.972,
+  "95": 1.0
+ },
+ "cascos_con_centro_dentro_de_una_cabeza": 0.864,
+ "fraccion_de_la_cabeza_cubierta_por_casco": {
+  "5": 0.0,
+  "25": 0.395,
+  "50": 0.579,
+  "75": 0.711,
+  "95": 0.886
+ },
+ "cabezas_con_casco_segun_regla": {
+  "ioa_cabeza>=0.3 (inicial)": 751,
+  "casco_dentro_cabeza_ampliada_50%>=0.5": 751,
+  "ioa_cabeza>=0.3 o casco_en_ampliada>=0.5": 754
+ },
+ "cabezas_que_cambian_a_con_casco": 3
+}

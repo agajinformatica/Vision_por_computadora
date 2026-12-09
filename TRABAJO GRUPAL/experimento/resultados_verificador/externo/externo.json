@@ -1,0 +1,19 @@
+{
+ "figura_semilla": 42,
+ "matriz_verificada": [
+  [
+   94,
+   11
+  ],
+  [
+   31,
+   294
+  ]
+ ],
+ "n_peores": [
+  8,
+  8
+ ],
+ "e3": true,
+ "minutos": 40.736782741546634
+}

@@ -1,0 +1,51 @@
+{
+ "imagenes": 8099,
+ "grupos": 5241,
+ "aristas": {
+  "md5": 0,
+  "dhash_rms": 0,
+  "coseno": 5689
+ },
+ "criterio": {
+  "dhash_max": 8,
+  "rms_max": 0.1,
+  "coseno_min": 0.88,
+  "embedding": "ResNet50 ImageNet, max(orig\u00b7orig, flip\u00b7orig, orig\u00b7flip)"
+ },
+ "por_split": {
+  "train": 6087,
+  "val": 1066,
+  "test": 946
+ },
+ "tam_max_val": 100,
+ "grupos_grandes_a_train": [
+  1160
+ ],
+ "val_oficial_sacadas_de_prueba_por_grupo_mixto": 674,
+ "grupos_por_tamano": {
+  "1": 4518,
+  "2": 436,
+  "3": 125,
+  "4": 61,
+  "5": 28,
+  "6": 15,
+  "7": 17,
+  "8": 10,
+  "9": 6,
+  "10": 3,
+  "11": 4,
+  "13": 2,
+  "14": 1,
+  "15": 3,
+  "17": 2,
+  "18": 1,
+  "20": 2,
+  "21": 1,
+  "25": 1,
+  "31": 1,
+  "33": 2,
+  "53": 1,
+  "1160": 1
+ },
+ "mayor_grupo": 1160
+}

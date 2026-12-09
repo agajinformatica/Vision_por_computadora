@@ -1,0 +1,10 @@
+{"criterio": "16_evaluar_externo.py marca una foto del desafío si su md5 coincide o su dHash (8x9) está a <= 8 bits de una imagen del corpus (20 944). Cada marca se revisó a ojo junto a la imagen del corpus más cercana.",
+ "fecha": "2026-12-09",
+ "revisadas": {
+  "d038.jpg": {"dhash_min": 8, "mas_cercana": "roboflow__-1782-_png_jpg.rf.12c4516d8eda909987b863ed329377ec", "copia": false, "nota": "nuca calva vs zanja de obra con reflejo"},
+  "d049.jpg": {"dhash_min": 7, "mas_cercana": "roboflow__pos_632_jpg.rf.8e8d6abaf7c4c44fcc0ad725cb9de688", "copia": false, "nota": "coronilla con calvicie vs chaleco de producto sobre fondo blanco"},
+  "d091.jpg": {"dhash_min": 8, "mas_cercana": "roboflow__pos_1884_jpg.rf.4dcbadb99fabc7d68211ecd1921e1273", "copia": false, "nota": "retrato con sombrero fucsia vs carretera de noche"},
+  "d092.jpg": {"dhash_min": 5, "mas_cercana": "roboflow__003136_jpg.rf.5d1e2a8e2d042414e53c7a592e9db514", "copia": false, "nota": "hombre en la playa vs túnel con trabajador"},
+  "d135.jpg": {"dhash_min": 5, "mas_cercana": "roboflow__pos_1884_jpg.rf.4dcbadb99fabc7d68211ecd1921e1273", "copia": false, "nota": "retrato sepia con sombrero vs carretera de noche"},
+  "d140.jpg": {"dhash_min": 7, "mas_cercana": "chv__ppe_0110", "copia": false, "nota": "hombre con gorro de piel vs mujer con casco amarillo"}},
+ "conclusion": "ninguna foto del desafío es copia de una imagen del corpus"}

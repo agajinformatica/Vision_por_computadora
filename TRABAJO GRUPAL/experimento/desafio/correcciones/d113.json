@@ -1,0 +1,13 @@
+{"borrar": [1, 2, 3, 5, 8, 13, 14],
+ "cambiar": {"11": [2, 478, 107, 862, 343],
+             "6": [2, 403, 1226, 445, 1280],
+             "9": [2, 500, 1222, 560, 1282],
+             "7": [2, 560, 1222, 612, 1272],
+             "10": [2, 682, 1244, 731, 1297],
+             "12": [2, 883, 1210, 926, 1250]},
+ "anadir": [[2, 439, 1309, 492, 1365],
+            [2, 490, 1306, 555, 1382],
+            [2, 688, 1312, 736, 1368],
+            [2, 824, 1326, 875, 1382],
+            [2, 1119, 1324, 1195, 1368]],
+ "nota": "Charro: caja ampliada del sombrero a la cabeza entera con el ala. Publico: #1,#2,#3,#5,#8,#13,#14 caian sobre ropa, pared o brazos (borradas); #6,#9,#7 movidas/ampliadas a las cabezas reales (gorra, sombrero, hombre con la mano en la cara); #10,#12 ajustadas. Anadidas 5 cabezas que faltaban (mujer de gafas, mujer de gorra mirando abajo, hombre de gafas tras la cuerda, nina de gorra azul, mujer de amarillo)."}

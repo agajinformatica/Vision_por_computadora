@@ -1,0 +1,3 @@
+semilla,mAP50-95,mAP50-95_ganador,AP50-95_chaleco,AP50-95_chaleco_ganador
+42,"YOLO26n (0,504) > YOLO11n (0,494) > YOLOv8n (0,486)",yolo26n,"YOLO26n (0,486) > YOLO11n (0,470) > YOLOv8n (0,459)",yolo26n
+7,"YOLO26n (0,503) > YOLO11n (0,495) > YOLOv8n (0,487)",yolo26n,"YOLO26n (0,484) > YOLO11n (0,470) > YOLOv8n (0,460)",yolo26n

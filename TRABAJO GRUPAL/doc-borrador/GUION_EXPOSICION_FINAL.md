@@ -218,6 +218,8 @@ consulta tarda unos segundos).
 
 Se responde primero con el número y después con el porqué. Las versiones largas están en
 `CORRECCIONES_PAPER.md` §7.
+Las respuestas completas a las tres láminas del docente (detector, accuracy y segmentación), con
+tablas y figuras de respaldo, están en `RESPUESTAS_PREGUNTAS_DOCENTE.md`.
 
 **Las cuatro preguntas que anunció el docente (láminas del 2 dic):**
 

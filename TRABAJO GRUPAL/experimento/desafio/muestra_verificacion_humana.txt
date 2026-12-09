@@ -1,0 +1,32 @@
+# 30 fotos al azar (semilla 2026), elegidas ANTES de aplicar las correcciones asistidas.
+# El equipo las revisa a mano en revision/ y anota en cada una las cajas que cambiaría.
+d000.jpg
+d002.jpg
+d020.jpg
+d025.jpg
+d026.jpg
+d028.jpg
+d030.jpg
+d057.jpg
+d061.jpg
+d073.jpg
+d081.jpg
+d107.jpg
+d112.jpg
+d115.jpg
+d125.jpg
+d128.jpg
+d131.jpg
+d140.jpg
+d142.jpg
+d146.jpg
+d150.jpg
+d153.jpg
+d157.jpg
+d159.jpg
+d165.jpg
+d175.jpg
+d187.jpg
+d192.jpg
+d195.jpg
+d196.jpg

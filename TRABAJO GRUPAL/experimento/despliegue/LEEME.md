@@ -118,3 +118,30 @@ copiarlos a su sitio y `docker compose up -d`.
 Dockerfile no fija versiones. Se comprobó que da las mismas detecciones que 8.4.226 (la del entrenamiento) en
 local; la imagen de octubre, más antigua, añadía cajas de casco duplicadas de baja confianza. El `app.py`
 anterior quedó en `respaldo_parcial/`.
+
+## Verificador de cabeza (segunda etapa) — integrado en local, NO desplegado (9 dic 2026)
+
+`app.py` carga, si existen, `pesos/verificador.pt` y `pesos/verificador.json`. Cada caja «casco» se recorta
+igual que en el entrenamiento (cuadrado de 1,6 × el lado mayor, 128 px) y se descarta si p(sin casco) ≥ θ.
+El detector y el chaleco no cambian. La página dibuja en gris punteado las cajas descartadas, y la respuesta de
+`/detectar` trae `verificador: {activo, theta, descartadas}`. Para comparar, el formulario acepta
+`verificar=false`.
+
+- **Pesos:** `resultados_verificador/semilla_42/verificador_s42.pt` (misma semilla que `best.pt`), copiado como
+  `pesos/verificador.pt` (sha256 `6dfa5a18…`).
+- **θ = 0,311076:** `umbral.theta` de `resultados_verificador_s42.json`, elegido en validación (perder como
+  mucho el 1 % de los cascos reales). Está en `pesos/verificador.json`.
+- **Prueba local:** `ejemplo1.jpeg` conserva su casco; un calvo y una gorra del conjunto de desafío, que el
+  detector solo tomaba por casco, se descartan (p ≥ 0,98).
+
+Para subirlo al servidor (decisión del equipo; no se ha hecho):
+
+```bash
+# desde experimento/despliegue
+scp app.py root@213.136.69.236:/opt/epp-yolo26/
+scp pesos/verificador.pt pesos/verificador.json root@213.136.69.236:/opt/epp-yolo26/pesos/
+ssh root@213.136.69.236 "cd /opt/epp-yolo26 && docker compose up -d --build"
+ssh root@213.136.69.236 "curl -s localhost:8090/salud"   # debe mostrar "verificador": {"theta": 0.311076, ...}
+```
+
+Sin esos dos archivos la app funciona igual que antes (verificador inactivo).

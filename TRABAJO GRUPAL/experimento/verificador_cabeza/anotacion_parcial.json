@@ -1,0 +1,56 @@
+{
+ "train": {
+  "imagenes": 14660,
+  "por_tipo": {
+   "chv (anota ambas)": 917,
+   "construction-ppe (anota ambas)": 779,
+   "roboflow solo casco": 10767,
+   "roboflow solo chaleco": 2197
+  },
+  "instancias": {
+   "roboflow solo casco · cascos": 29653,
+   "roboflow solo casco · chalecos": 0,
+   "roboflow solo chaleco · cascos": 0,
+   "roboflow solo chaleco · chalecos": 4651
+  },
+  "una_sola_clase_anotada": 12964,
+  "pct_una_sola_clase": 88.4,
+  "anotacion_completa": 1696
+ },
+ "val": {
+  "imagenes": 3142,
+  "por_tipo": {
+   "chv (anota ambas)": 196,
+   "construction-ppe (anota ambas)": 167,
+   "roboflow solo casco": 2359,
+   "roboflow solo chaleco": 420
+  },
+  "instancias": {
+   "roboflow solo casco · cascos": 6429,
+   "roboflow solo casco · chalecos": 0,
+   "roboflow solo chaleco · cascos": 0,
+   "roboflow solo chaleco · chalecos": 908
+  },
+  "una_sola_clase_anotada": 2779,
+  "pct_una_sola_clase": 88.4,
+  "anotacion_completa": 363
+ },
+ "test": {
+  "imagenes": 3142,
+  "por_tipo": {
+   "chv (anota ambas)": 197,
+   "construction-ppe (anota ambas)": 167,
+   "roboflow solo casco": 2351,
+   "roboflow solo chaleco": 427
+  },
+  "instancias": {
+   "roboflow solo casco · cascos": 6346,
+   "roboflow solo casco · chalecos": 0,
+   "roboflow solo chaleco · cascos": 0,
+   "roboflow solo chaleco · chalecos": 889
+  },
+  "una_sola_clase_anotada": 2778,
+  "pct_una_sola_clase": 88.4,
+  "anotacion_completa": 364
+ }
+}
